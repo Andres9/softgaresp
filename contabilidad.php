@@ -1,31 +1,54 @@
-<?php include_once 'encabezado.php' ?>
+<?php
+require_once __DIR__ . '/auth.php';
+requerir_usuario_autenticado();
+require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/contabilidad_db.php';
+mysqli_report(MYSQLI_REPORT_OFF);
+try {
+    $ventasPatricia = consultarVentasPatricia($conn);
+} catch (RuntimeException $error) {
+    error_log($error->getMessage());
+    http_response_code(500);
+    exit('No se pudo consultar la información de contabilidad.');
+}
+include_once 'encabezado.php';
+?>
 
-<section>
+<main class="contabilidad-page">
+  <header class="contabilidad-hero">
+    <div>
+      <span class="contabilidad-eyebrow">Resumen financiero</span>
+      <h1>Contabilidad</h1>
+      <p>Consulta ventas, inversión y ganancias por categoría.</p>
+    </div>
+    <span class="contabilidad-hero-icon" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></span>
+  </header>
 
-  <h2>ventas prestamo</h2>
-  <section class="seccion" id="seccionuno">
-
-    <table class="table">
+  <section class="contabilidad-panel" aria-labelledby="contabilidad-prestamo">
+    <div class="contabilidad-panel-heading">
+      <span class="contabilidad-panel-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+      <div>
+        <p>Ventas por categoría</p>
+        <h2 id="contabilidad-prestamo">Ventas de préstamo</h2>
+      </div>
+    </div>
+    <div class="contabilidad-table-wrap">
+      <table class="table contabilidad-table">
       <thead>
         <tr>
-          <th>Categoria</th>
-          <th>Cantidad</th>
-          <th>INVERTIDO</th>
-          <th>GANANCIA</th>
+          <th scope="col">Categoría</th>
+          <th scope="col">Ventas</th>
+          <th scope="col">Invertido</th>
+          <th scope="col">Ganancia</th>
         </tr>
       </thead>
       <tbody>
         <tr>
 
-          <th>Patricia</th>
+          <th scope="row">Patricia</th>
           <th class="cantidad">
             <?php
-            $ventasTotales = "SELECT SUM(costo) FROM ventas WHERE seccion=2";
-            $resultado = mysqli_query($conn, $ventasTotales);
-            while ($mostrar = mysqli_fetch_array($resultado)) {
-              $vt  = number_format($mostrar[0], 2, '.', ',');
-              echo ("$" . $vt . PHP_EOL . "");
-            }
+            echo '$' . number_format((float) $ventasPatricia, 2, '.', ',');
 
             ?>
           </th>
@@ -54,7 +77,8 @@
         </tr>
    
 
-          <th>Total</th>
+        <tr class="contabilidad-total">
+          <th scope="row">Total</th>
           <th class="cantidad_total">
             <?php
             $ventasTotales = "SELECT SUM(costo) FROM ventas WHERE seccion=2 OR seccion=3";
@@ -90,28 +114,34 @@
           </th>
         </tr>
       </tbody>
-    </table>
+      </table>
+    </div>
   </section>
 
-  <h2>venta negocio</h2>
-  <section class="seccion">
-
-
-    <table class="table">
+  <section class="contabilidad-panel" aria-labelledby="contabilidad-negocio">
+    <div class="contabilidad-panel-heading">
+      <span class="contabilidad-panel-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span>
+      <div>
+        <p>Ventas por categoría</p>
+        <h2 id="contabilidad-negocio">Ventas del negocio</h2>
+      </div>
+    </div>
+    <div class="contabilidad-table-wrap">
+      <table class="table contabilidad-table">
 
       <thead class="thead-light">
         <tr>
-          <th>Categoria</th>
-          <th>Cantidad</th>
-          <th>INVERTIDO</th>
-          <th>GANANCIA</th>
+          <th scope="col">Categoría</th>
+          <th scope="col">Ventas</th>
+          <th scope="col">Invertido</th>
+          <th scope="col">Ganancia</th>
         </tr>
       </thead>
 
       <tbody>
         <tr>
-          <th>
-            Papeleria
+          <th scope="row">
+            Papelería
           </th>
           <th class="cantidad">
             <?php
@@ -151,7 +181,7 @@
         </tr>
 
         <tr>
-          <th>
+          <th scope="row">
             Hojas
           </th>
           <th class="cantidad">
@@ -187,7 +217,7 @@
         </tr>
 
         <tr>
-          <th>
+          <th scope="row">
             Celular
           </th>
           <th class="cantidad">
@@ -228,7 +258,7 @@
           </th>
         </tr>
         <tr>
-          <th>
+          <th scope="row">
             Negocio
           </th>
           <th class="cantidad">
@@ -270,9 +300,9 @@
           </th>
         </tr>
 
-        <tr>
+        <tr class="contabilidad-total">
 
-          <th>
+          <th scope="row">
             Total
           </th>
           <th class="cantidad_total">
@@ -321,28 +351,34 @@
       </tbody>
 
 
-    </table>
+      </table>
+    </div>
   </section>
-  <h2>otros movimientos</h2>
-  <section class="seccion">
-
-
-    <table class="table">
+  <section class="contabilidad-panel" aria-labelledby="contabilidad-otros">
+    <div class="contabilidad-panel-heading">
+      <span class="contabilidad-panel-icon" aria-hidden="true"><i class="fa-solid fa-receipt"></i></span>
+      <div>
+        <p>Ingresos complementarios</p>
+        <h2 id="contabilidad-otros">Otros movimientos</h2>
+      </div>
+    </div>
+    <div class="contabilidad-table-wrap">
+      <table class="table contabilidad-table">
 
       <thead class="thead-light">
         <tr>
-          <th>Categoria</th>
-          <th>Cantidad</th>
-          <th>INVERTIDO</th>
-          <th>GANANCIA</th>
+          <th scope="col">Categoría</th>
+          <th scope="col">Ingresos</th>
+          <th scope="col">Invertido</th>
+          <th scope="col">Ganancia</th>
         </tr>
       </thead>
 
       <tbody>
 
         <tr>
-          <th>
-            Impresion
+          <th scope="row">
+            Impresión
           </th>
           <th class="cantidad">
             <?php
@@ -376,9 +412,9 @@
           </th>
         </tr>
 
-        <tr>
+        <tr class="contabilidad-total">
 
-          <th>
+          <th scope="row">
             Total
           </th>
           <th class="cantidad_total">
@@ -427,15 +463,10 @@
       </tbody>
 
 
-    </table>
+      </table>
+    </div>
   </section>
 
-
-
-
-
-</section>
-
-
+ </main>
 
 <?php include_once 'footer.php'; ?>

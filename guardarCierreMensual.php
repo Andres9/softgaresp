@@ -4,6 +4,8 @@ requerir_usuario_autenticado();
 mysqli_report(MYSQLI_REPORT_OFF);
 require_once __DIR__ . '/conexion.php';
 require_once __DIR__ . '/cierres_mensuales_db.php';
+require_once __DIR__ . '/movimientos_db.php';
+require_once __DIR__ . '/contabilidad_db.php';
 
 function rechazarCierreMensual($mensaje)
 {
@@ -71,7 +73,7 @@ foreach ($secciones as $seccion => $nombreSeccion) {
     $importes = isset($datosSeccion['importe']) && is_array($datosSeccion['importe'])
         ? $datosSeccion['importe']
         : array();
-    $limiteConceptos = $seccion === 'fondo' ? 31 : 30;
+    $limiteConceptos = $seccion === 'fondo' ? 33 : 30;
     if (count($conceptos) > $limiteConceptos || count($conceptos) !== count($importes)) {
         rechazarCierreMensual('Revisa los conceptos de la sección "' . $nombreSeccion . '".');
     }
@@ -149,10 +151,48 @@ if (!$fondoEncontrado) {
 
 try {
     prepararTablasCierreMensual($conn);
+    date_default_timezone_set('America/Mexico_City');
+    $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
+    $importePatricia = consultarImportePatriciaCierre($conn);
 } catch (RuntimeException $error) {
     error_log($error->getMessage());
     http_response_code(500);
-    exit('No se pudo preparar el cierre mensual.');
+    exit('No se pudo preparar el cierre mensual o consultar los importes automáticos.');
+}
+
+$importeRecargas = $vendidoRecargas !== null && (float) $vendidoRecargas > 0
+    ? '-' . $vendidoRecargas : '0.00';
+if (validarImporteCierreMensual($importeRecargas) === null) {
+    rechazarCierreMensual('El importe de recargas supera el límite permitido para el fondo.');
+}
+$recargasEncontradas = false;
+foreach ($itemsValidados['fondo'] as &$itemFondo) {
+    if (strcasecmp($itemFondo['concepto'], 'Recargas') === 0) {
+        if ($recargasEncontradas) {
+            rechazarCierreMensual('Solo puede haber un concepto llamado Recargas en el fondo.');
+        }
+        $recargasEncontradas = true;
+        $itemFondo['importe'] = $importeRecargas;
+    }
+}
+unset($itemFondo);
+if (!$recargasEncontradas) {
+    rechazarCierreMensual('Falta el concepto Recargas. Recarga el formulario e inténtalo nuevamente.');
+}
+
+$patriciaEncontrada = false;
+foreach ($itemsValidados['fondo'] as &$itemFondo) {
+    if (strcasecmp($itemFondo['concepto'], 'Patricia') === 0) {
+        if ($patriciaEncontrada) {
+            rechazarCierreMensual('Solo puede haber un concepto llamado Patricia en el fondo.');
+        }
+        $patriciaEncontrada = true;
+        $itemFondo['importe'] = $importePatricia;
+    }
+}
+unset($itemFondo);
+if (!$patriciaEncontrada) {
+    rechazarCierreMensual('Falta el concepto Patricia. Recarga el formulario e inténtalo nuevamente.');
 }
 
 $usuario = isset($_SESSION['usuario']) ? (string) $_SESSION['usuario'] : '';

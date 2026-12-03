@@ -101,6 +101,17 @@ function validarImporteCierreMensual($valor)
     return ($negativo ? '-' : '') . $entero . '.' . str_pad($decimales, 2, '0');
 }
 
+function consultarImportePatriciaCierre($conn)
+{
+    $importe = validarImporteCierreMensual(consultarVentasPatricia($conn));
+    if ($importe === null) {
+        throw new RuntimeException('El total de ventas de Patricia supera el límite permitido para el fondo.');
+    }
+
+    $importe = ltrim($importe, '-');
+    return (float) $importe == 0.0 ? '0.00' : '-' . $importe;
+}
+
 function consultarCierreMensual($conn, $periodo)
 {
     $consulta = mysqli_prepare(

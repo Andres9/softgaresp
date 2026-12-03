@@ -5,6 +5,8 @@ require_once __DIR__ . '/auth.php';
 requerir_usuario_autenticado();
 require_once __DIR__ . '/conexion.php';
 require_once __DIR__ . '/cierres_mensuales_db.php';
+require_once __DIR__ . '/movimientos_db.php';
+require_once __DIR__ . '/contabilidad_db.php';
 
 if (!$conn) {
     error_log('No fue posible conectar con la base de datos para cargar los cierres mensuales.');
@@ -34,6 +36,8 @@ $periodo = $mesValidado->format('Y-m-01');
 try {
     $cierre = consultarCierreMensual($conn, $periodo);
     $cierres = listarCierresMensuales($conn);
+    $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
+    $importePatricia = consultarImportePatriciaCierre($conn);
 } catch (RuntimeException $error) {
     error_log($error->getMessage());
     http_response_code(500);
@@ -76,6 +80,8 @@ $plantillas = array(
     'deuda' => array('Teléfono', 'Papelería', 'Mamá', 'Pixal', 'Duracell', 'Copilot')
 );
 $detallesCierre = $cierre ? $cierre['detalles'] : array();
+$importeRecargas = $vendidoRecargas !== null && (float) $vendidoRecargas > 0
+    ? '-' . $vendidoRecargas : '0.00';
 $cuentasCierre = $cierre ? $cierre['cuentas'] : array();
 $totalCuentas = 0.0;
 foreach ($cuentasCierre as $cuenta) {
@@ -183,15 +189,23 @@ include_once __DIR__ . '/encabezado.php';
         );
         $totalSeccion = $sumarDetalles($detallesCierre, $seccion);
         $fondoAnterior = null;
+        $recargasAnterior = null;
+        $patriciaAnterior = null;
         if ($seccion === 'fondo') {
             foreach ($filas as $indice => $fila) {
-                if (strcasecmp(trim($fila['concepto']), 'Fondo') === 0) {
+                if ($fondoAnterior === null && strcasecmp(trim($fila['concepto']), 'Fondo') === 0) {
                     $fondoAnterior = $fila['importe'];
                     unset($filas[$indice]);
-                    break;
+                } elseif ($recargasAnterior === null && strcasecmp(trim($fila['concepto']), 'Recargas') === 0) {
+                    $recargasAnterior = $fila['importe'];
+                    unset($filas[$indice]);
+                } elseif ($patriciaAnterior === null && strcasecmp(trim($fila['concepto']), 'Patricia') === 0) {
+                    $patriciaAnterior = $fila['importe'];
+                    unset($filas[$indice]);
                 }
             }
-            $totalSeccion += $totalCuentas - (float) $fondoAnterior;
+            $totalSeccion += $totalCuentas - (float) $fondoAnterior + (float) $importeRecargas - (float) $recargasAnterior
+                + (float) $importePatricia - (float) $patriciaAnterior;
         }
     ?>
     <section class="movimiento-panel cierre-panel" data-cierre-seccion="<?= $escaparCierre($seccion) ?>">
@@ -208,11 +222,22 @@ include_once __DIR__ . '/encabezado.php';
       <?php if ($seccion === 'fondo' && $fondoAnterior !== null && (float) $fondoAnterior !== $totalCuentas) { ?>
       <p class="cierre-aviso-fondo">El fondo guardado era <?= $formatearImporte($fondoAnterior) ?>. Al guardar se actualizará con el total de cuentas.</p>
       <?php } ?>
+      <?php if ($seccion === 'fondo' && $vendidoRecargas === null) { ?>
+      <p class="cierre-aviso-fondo">No hay una compra de saldo registrada.</p>
+      <?php } ?>
       <div class="cierre-renglones" data-renglones="<?= $escaparCierre($seccion) ?>">
         <?php if ($seccion === 'fondo') { ?>
         <div class="cierre-renglon cierre-renglon-fondo" data-fondo-cuentas>
           <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Fondo" readonly></label>
           <label><span>Total de cuentas</span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" value="<?= $escaparCierre(number_format($totalCuentas, 2, '.', '')) ?>" readonly></div></label>
+        </div>
+        <div class="cierre-renglon cierre-renglon-fondo" data-fondo-recargas>
+          <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Recargas" readonly></label>
+          <label><span>Importe automático</span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" value="<?= $escaparCierre($importeRecargas) ?>" readonly></div></label>
+        </div>
+        <div class="cierre-renglon cierre-renglon-fondo" data-fondo-patricia>
+          <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Patricia" readonly></label>
+          <label><span>Ventas de Patricia</span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" value="<?= $escaparCierre($importePatricia) ?>" readonly></div></label>
         </div>
         <?php } ?>
         <?php foreach ($filas as $fila) { ?>

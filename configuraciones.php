@@ -1,6 +1,10 @@
 <?php include_once 'encabezado.php' ?>
 
 <section>
+  <h2>Usuarios</h2>
+  <p>Administra las cuentas, sus permisos y su estado. Las cuentas desactivadas conservan sus registros.</p>
+  <a class="btn btn-primary" href="usuarios.php"><i class="fa-solid fa-users-gear"></i> Administrar usuarios</a>
+
   <h2>RESPALDO</h2>
 
   <p>Descarga un respaldo de la estructura y los datos de la base de datos.</p>

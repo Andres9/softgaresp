@@ -58,8 +58,31 @@ body{
     color: #D7EFF3;
 }
 
-.user-info > span:last-child {
+.user-profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
     font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.user-profile-link:hover,
+.user-profile-link:focus-visible {
+    color: #FFF;
+    text-decoration: underline;
+}
+
+.user-profile-link:focus-visible {
+    outline: 2px solid #FFF;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.user-profile-link > span:last-child {
+    max-width: 24ch;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
 }
 
 .user-avatar {
@@ -172,6 +195,11 @@ body{
 }
 
 @media (max-width: 480px) {
+    .header-top {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
     .header-top #logo {
         width: 150px;
     }
@@ -180,8 +208,13 @@ body{
         gap: 6px;
     }
 
-    .user-info > span:last-child {
+    .user-profile-link {
+        gap: 6px;
         font-size: 0.8rem;
+    }
+
+    .user-profile-link > span:last-child {
+        max-width: 15ch;
     }
 
     .user-avatar {
@@ -641,6 +674,14 @@ table th {
     width: 100%;
     max-width: 1400px;
     margin: 12px auto 24px;
+}
+
+.ventas-pdf-card {
+    grid-column: 1 / -1;
+}
+
+.ventas-pdf-card form {
+    max-width: 760px;
 }
 
 .servicios-graficas-contenedor {

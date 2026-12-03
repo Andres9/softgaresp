@@ -2,10 +2,12 @@
 require_once __DIR__ . '/auth.php';
 requerir_usuario_autenticado();
 include_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/usuarios_perfil_db.php';
 
 date_default_timezone_set('America/Mexico_City');
 $fecha_actual = date("Y-m-d H:i:s");
 $pagina_actual = basename($_SERVER['PHP_SELF']);
+$nombreMostrar = nombreParaMostrar($conn);
 ?>
 
 <!DOCTYPE html>
@@ -23,17 +25,20 @@ $pagina_actual = basename($_SERVER['PHP_SELF']);
   <?php } ?>
   <!-- BOOTSTRAP -->
   <link href="css/bootstrap.min.css" rel="stylesheet" />
+  <?php if ($pagina_actual === 'contabilidad.php') { ?>
+  <link rel="stylesheet" href="css/contabilidad.css" />
+  <?php } ?>
 
   <!-- DATATABLES -->
   <link rel="stylesheet" href="css/datatables.min.css" />
   <link rel="stylesheet" href="css/responsive.dataTables.min.css" />
-  <?php if (in_array($pagina_actual, array('comercial.php', 'pedido.php', 'cotizacion.php', 'catalogoPixal.php', 'servicios_notas.php', 'catalogo_servicios.php', 'notaCliente.php', 'reportesnotas.php'), true)) { ?>
+  <?php if (in_array($pagina_actual, array('comercial.php', 'pedido.php', 'pedidoLista.php', 'cotizacion.php', 'catalogoPixal.php', 'servicios_notas.php', 'catalogo_servicios.php', 'notaCliente.php', 'reportesnotas.php'), true)) { ?>
   <link rel="stylesheet" href="css/comercial.css" />
   <?php } ?>
   <?php if ($pagina_actual === 'cotizacion.php') { ?>
   <link rel="stylesheet" href="css/cotizacion.css" />
   <?php } ?>
-  <?php if (in_array($pagina_actual, array('pedido.php', 'catalogoPixal.php', 'catalogo_servicios.php'), true)) { ?>
+  <?php if (in_array($pagina_actual, array('pedido.php', 'pedidoLista.php', 'catalogoPixal.php', 'catalogo_servicios.php'), true)) { ?>
   <link rel="stylesheet" href="css/pedido.css" />
   <?php } ?>
   <?php if ($pagina_actual === 'catalogo_servicios.php') { ?>
@@ -62,8 +67,18 @@ $pagina_actual = basename($_SERVER['PHP_SELF']);
         <img src="img/logos.jpg" alt="logotipo" id="logo"/>
       </a>
       <div class="user-info">
-        <span class="user-avatar"><i class="fa-solid fa-user"></i></span>
-        <span><?= htmlspecialchars($_SESSION['usuario'], ENT_QUOTES, 'UTF-8') ?></span>
+        <?php if (usuario_es_administrador()) { ?>
+        <a class="user-profile-link" href="usuarios.php" aria-label="Administrar usuarios"<?= $pagina_actual === 'usuarios.php' ? ' aria-current="page"' : '' ?>>
+        <?php } else { ?>
+        <span class="user-profile-link">
+        <?php } ?>
+          <span class="user-avatar"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+          <span><?= htmlspecialchars($nombreMostrar, ENT_QUOTES, 'UTF-8') ?></span>
+        <?php if (usuario_es_administrador()) { ?>
+        </a>
+        <?php } else { ?>
+        </span>
+        <?php } ?>
         <form action="logout.php" method="post">
           <input type="hidden" name="token_csrf" value="<?= htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8') ?>">
           <button type="submit" class="btn btn-outline-primary btn-sm">Cerrar sesión</button>
@@ -103,7 +118,7 @@ $pagina_actual = basename($_SERVER['PHP_SELF']);
             <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Notas de servicio</span></a>
         </li>
         <li>
-          <a href="comercial.php" class="<?= in_array($pagina_actual, array('comercial.php', 'pedido.php', 'catalogoPixal.php', 'guardarPedido.php', 'cotizacion.php', 'guardarCotizacion.php', 'cotizacionPDF.php'), true) ? 'active' : '' ?>" <?= $pagina_actual === 'comercial.php' ? 'aria-current="page"' : '' ?>>
+          <a href="comercial.php" class="<?= in_array($pagina_actual, array('comercial.php', 'pedido.php', 'pedidoLista.php', 'catalogoPixal.php', 'guardarPedido.php', 'cotizacion.php', 'guardarCotizacion.php', 'cotizacionPDF.php'), true) ? 'active' : '' ?>" <?= $pagina_actual === 'comercial.php' ? 'aria-current="page"' : '' ?>>
             <i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Comercial</span></a>
         </li>
         <?php if (usuario_es_administrador()) { ?>

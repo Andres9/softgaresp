@@ -283,6 +283,7 @@ include __DIR__ . '/encabezado.php';
                 <a href="pedido.php?ver=<?= (int) $pedido['id_pedido'] ?>" title="Ver pedido"><i class="fa-solid fa-eye"></i></a>
                 <a href="pedido.php?editar=<?= (int) $pedido['id_pedido'] ?>#pedido-form" title="Editar pedido" aria-label="Editar pedido <?= escaparPedido($pedido['folio']) ?>"><i class="fa-solid fa-pen"></i></a>
                 <a href="pedidoPDF.php?id=<?= (int) $pedido['id_pedido'] ?>" title="PDF del pedido" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i></a>
+                <a href="pedidoLista.php?id=<?= (int) $pedido['id_pedido'] ?>" title="Preparar PDF con código, cantidad y color" aria-label="Preparar PDF con código, cantidad y color del pedido <?= escaparPedido($pedido['folio']) ?>"><i class="fa-solid fa-list-check"></i></a>
                 <form action="guardarPedido.php" method="post" onsubmit="return confirm('¿Eliminar este pedido?');">
                   <input type="hidden" name="token_csrf" value="<?= escaparPedido(token_csrf()) ?>">
                   <input type="hidden" name="eliminar" value="<?= (int) $pedido['id_pedido'] ?>">
@@ -302,7 +303,10 @@ include __DIR__ . '/encabezado.php';
       <div><span class="pedido-step">03</span><h2><?= escaparPedido($pedidoActual['folio']) ?></h2></div>
       <p><?= escaparPedido(date('d/m/Y', strtotime($pedidoActual['fecha_pedido']))) ?> · <?= escaparPedido($pedidoActual['proveedor']) ?></p>
     </div>
-    <p><a class="btn btn-outline-primary btn-sm" href="pedidoPDF.php?id=<?= (int) $pedidoActual['id_pedido'] ?>" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Descargar PDF del pedido</a></p>
+    <p>
+      <a class="btn btn-outline-primary btn-sm" href="pedidoPDF.php?id=<?= (int) $pedidoActual['id_pedido'] ?>" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Descargar PDF del pedido</a>
+      <a class="btn btn-outline-secondary btn-sm" href="pedidoLista.php?id=<?= (int) $pedidoActual['id_pedido'] ?>"><i class="fa-solid fa-list-check"></i> Preparar PDF con colores</a>
+    </p>
     <div class="pedido-table-wrap">
       <table class="pedido-detail-table">
         <thead><tr><th>Modelo</th><th>Cantidad</th><th>Imagen</th><th>Descripción</th><th>Precio compra</th><th>Margen</th><th>Precio venta</th><th>Precio final</th><th>Total venta</th></tr></thead>

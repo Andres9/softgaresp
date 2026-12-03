@@ -3,6 +3,7 @@
 require_once __DIR__ . '/auth.php';
 mysqli_report(MYSQLI_REPORT_OFF);
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/usuarios_perfil_db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -30,7 +31,9 @@ if (!$conn) {
     exit;
 }
 
-$consulta = mysqli_prepare($conn, 'SELECT nombre, pass FROM users WHERE nombre = ? LIMIT 1');
+prepararTablaPerfil($conn);
+$sql = "SELECT u.id_usuario, u.nombre, u.pass, COALESCE(p.administrador, CASE WHEN BINARY LOWER(TRIM(u.nombre)) = 'andresge' THEN 1 ELSE 0 END), COALESCE(p.activo, 1), COALESCE(p.version_sesion, 0) FROM users u LEFT JOIN usuarios_perfil p ON p.id_usuario = u.id_usuario WHERE u.nombre = ? LIMIT 1";
+$consulta = mysqli_prepare($conn, $sql);
 if ($consulta === false) {
     error_log('No fue posible preparar la consulta de acceso: ' . mysqli_error($conn));
     $_SESSION['login_error'] = 'No se pudo validar el acceso. Inténtalo más tarde.';
@@ -54,7 +57,7 @@ if (!mysqli_stmt_execute($consulta)) {
     exit;
 }
 
-if (!mysqli_stmt_bind_result($consulta, $usuarioAlmacenado, $passwordAlmacenado)) {
+if (!mysqli_stmt_bind_result($consulta, $idUsuario, $usuarioAlmacenado, $passwordAlmacenado, $administradorPerfil, $activo, $versionSesion)) {
     error_log('No fue posible leer el resultado de la consulta de acceso: ' . mysqli_stmt_error($consulta));
     mysqli_stmt_close($consulta);
     $_SESSION['login_error'] = 'No se pudo validar el acceso. Inténtalo más tarde.';
@@ -67,14 +70,14 @@ mysqli_stmt_close($consulta);
 
 $passwordAlmacenado = $encontrado ? (string) $passwordAlmacenado : '';
 $informacionHash = password_get_info($passwordAlmacenado);
-$esPasswordHash = isset($informacionHash['algo']) && $informacionHash['algo'] !== 0;
+$esPasswordHash = $informacionHash['algoName'] !== 'unknown';
 $passwordValido = $encontrado && (
     $esPasswordHash
         ? password_verify($password, $passwordAlmacenado)
         : hash_equals($passwordAlmacenado, $password)
 );
 
-if (!$passwordValido) {
+if (!$passwordValido || !(int) $activo) {
     $_SESSION['login_error'] = 'Usuario o contraseña incorrectos.';
     header('Location: index.php');
     exit;
@@ -89,6 +92,9 @@ if (!session_regenerate_id(true)) {
 
 $_SESSION = array();
 $_SESSION['usuario'] = (string) $usuarioAlmacenado;
+$_SESSION['id_usuario'] = (int) $idUsuario;
+$_SESSION['administrador_perfil'] = (bool) $administradorPerfil;
+$_SESSION['version_sesion'] = (int) $versionSesion;
 $_SESSION['autenticado_en'] = time();
 
 header('Location: ' . pagina_inicio_usuario());

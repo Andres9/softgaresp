@@ -1,0 +1,246 @@
+.contabilidad-page {
+    width: min(100% - 40px, 1180px);
+    margin: 36px auto 64px;
+}
+
+.contabilidad-page .contabilidad-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    margin: 0 0 24px;
+    padding: 30px 34px;
+    border: 1px solid #264966;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #10243a 0%, #173f5e 100%);
+    box-shadow: 0 12px 28px rgba(16, 36, 58, 0.14);
+    color: #fff;
+}
+
+.contabilidad-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #7de0df;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.contabilidad-page .contabilidad-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.contabilidad-page .contabilidad-hero p {
+    margin: 9px 0 0;
+    color: #d3e2ec;
+    font-size: 0.94rem;
+    line-height: 1.5;
+}
+
+.contabilidad-hero-icon {
+    display: grid;
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border: 1px solid rgba(125, 224, 223, 0.32);
+    border-radius: 16px;
+    background: rgba(125, 224, 223, 0.12);
+    color: #7de0df;
+}
+
+.contabilidad-hero-icon i {
+    font-size: 1.8rem;
+}
+
+.contabilidad-page .contabilidad-panel {
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 22px 24px 12px;
+    overflow: hidden;
+    border: 1px solid #dce5ec;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 36, 58, 0.06);
+}
+
+.contabilidad-panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 18px;
+}
+
+.contabilidad-panel-icon {
+    display: grid;
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    border-radius: 12px;
+    background: #e8f6f7;
+    color: #167985;
+}
+
+.contabilidad-panel-icon i {
+    font-size: 1.2rem;
+}
+
+.contabilidad-panel-heading p {
+    margin: 0 0 3px;
+    color: #6a7d8f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.contabilidad-page .contabilidad-panel-heading h2 {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #18374f;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: left;
+    text-transform: none;
+}
+
+.contabilidad-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.contabilidad-page .contabilidad-table {
+    width: 100%;
+    min-width: 580px;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #273f53;
+}
+
+.contabilidad-page .contabilidad-table thead th {
+    padding: 13px 16px;
+    border-top: 1px solid #e6edf2;
+    border-bottom: 1px solid #dce5ec;
+    background: #f3f7fa;
+    color: #526a7e;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: right;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.contabilidad-page .contabilidad-table thead th:first-child {
+    border-left: 1px solid #e6edf2;
+    border-top-left-radius: 8px;
+    text-align: left;
+}
+
+.contabilidad-page .contabilidad-table thead th:last-child {
+    border-right: 1px solid #e6edf2;
+    border-top-right-radius: 8px;
+}
+
+.contabilidad-page .contabilidad-table tbody th,
+.contabilidad-page .contabilidad-table tbody td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #edf1f4;
+    background: #fff;
+    font-size: 0.91rem;
+    line-height: 1.45;
+}
+
+.contabilidad-page .contabilidad-table tbody th[scope="row"] {
+    color: #304c63;
+    font-weight: 600;
+    text-align: left;
+}
+
+.contabilidad-page .contabilidad-table tbody th:not([scope="row"]) {
+    color: #304c63;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.contabilidad-page .contabilidad-table tbody tr > th:nth-child(n + 2) {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.contabilidad-page .contabilidad-table tbody tr > th:last-child {
+    color: #168269;
+    font-weight: 600;
+}
+
+.contabilidad-page .contabilidad-table tbody tr:hover > th {
+    background: #f8fbfc;
+}
+
+.contabilidad-page .contabilidad-table tbody tr.contabilidad-total > th {
+    border-top: 2px solid #d5e9e5;
+    border-bottom: 0;
+    background: #fff;
+    color: #173c54;
+    font-weight: 700;
+}
+
+.contabilidad-page .contabilidad-table tbody tr.contabilidad-total > th:not([scope="row"]) {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.contabilidad-page .contabilidad-table tbody tr.contabilidad-total > th:last-child {
+    color: #11785f;
+}
+
+@media (max-width: 600px) {
+    .contabilidad-page {
+        width: calc(100% - 24px);
+        margin: 22px auto 40px;
+    }
+
+    .contabilidad-page .contabilidad-hero {
+        padding: 23px 20px;
+    }
+
+    .contabilidad-hero-icon {
+        flex-basis: 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .contabilidad-hero-icon i {
+        font-size: 1.35rem;
+    }
+
+    .contabilidad-page .contabilidad-panel {
+        padding: 18px 14px 8px;
+    }
+
+    .contabilidad-panel-heading {
+        gap: 11px;
+    }
+
+    .contabilidad-page .contabilidad-table thead th,
+    .contabilidad-page .contabilidad-table tbody th {
+        padding: 13px 12px;
+    }
+}

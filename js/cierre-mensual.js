@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let contenedorFondo = null;
     Array.prototype.forEach.call(secciones, function (contenedor) {
       const filas = borrador.secciones[contenedor.dataset.renglones];
-      const limite = contenedor.dataset.renglones === 'fondo' ? 31 : 30;
+      const limite = contenedor.dataset.renglones === 'fondo' ? 33 : 30;
       if (!Array.isArray(filas) || filas.length > limite || filas.some(function (fila) {
         return !fila || typeof fila.concepto !== 'string' || typeof fila.importe !== 'string';
       })) {
@@ -175,6 +175,8 @@ document.addEventListener('DOMContentLoaded', function () {
     Array.prototype.forEach.call(secciones, function (contenedor) {
       const seccion = contenedor.dataset.renglones;
       const fondoCuentas = contenedor.querySelector('[data-fondo-cuentas]');
+      const fondoRecargas = contenedor.querySelector('[data-fondo-recargas]');
+      const fondoPatricia = contenedor.querySelector('[data-fondo-patricia]');
       if (fondoCuentas) {
         contenedorFondo = contenedor;
       }
@@ -182,11 +184,27 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fondoCuentas) {
         contenedor.appendChild(fondoCuentas);
       }
+      if (fondoRecargas) {
+        contenedor.appendChild(fondoRecargas);
+      }
+      if (fondoPatricia) {
+        contenedor.appendChild(fondoPatricia);
+      }
       let fondoRestaurado = false;
+      let recargasRestauradas = false;
+      let patriciaRestaurada = false;
       borrador.secciones[seccion].forEach(function (fila) {
         if (fondoCuentas && !fondoRestaurado && fila.concepto.trim().toLowerCase() === 'fondo') {
           fondoRestaurado = true;
           fondoAnterior = fila.importe;
+          return;
+        }
+        if (fondoRecargas && !recargasRestauradas && fila.concepto.trim().toLowerCase() === 'recargas') {
+          recargasRestauradas = true;
+          return;
+        }
+        if (fondoPatricia && !patriciaRestaurada && fila.concepto.trim().toLowerCase() === 'patricia') {
+          patriciaRestaurada = true;
           return;
         }
         const renglon = crearRenglon(seccion);
@@ -330,7 +348,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (agregar) {
       const seccion = agregar.dataset.agregar;
       const contenedor = document.querySelector('[data-renglones="' + seccion + '"]');
-      const limite = seccion === 'fondo' ? 31 : 30;
+      const limite = seccion === 'fondo' ? 33 : 30;
       if (contenedor && contenedor.children.length < limite) {
         const renglon = crearRenglon(seccion);
         contenedor.appendChild(renglon);

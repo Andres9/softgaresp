@@ -1,15 +1,29 @@
 <?php
 require_once __DIR__ . '/auth.php';
 requerir_usuario_autenticado();
+
+date_default_timezone_set('America/Mexico_City');
+
+if (isset($_GET['mes']) || isset($_GET['anio'])) {
+    $mes = isset($_GET['mes']) ? $_GET['mes'] : null;
+    $anio = isset($_GET['anio']) ? $_GET['anio'] : null;
+    if (!is_string($mes) || !preg_match('/^(0?[1-9]|1[0-2])$/D', $mes) ||
+        !is_string($anio) || !preg_match('/^[0-9]{4}$/D', $anio) ||
+        (int) $anio < 1000 || (int) $anio > 9998) {
+        http_response_code(400);
+        exit('El mes o año solicitado no es válido.');
+    }
+    $mesInicio = DateTimeImmutable::createFromFormat('!Y-n-j', $anio . '-' . (int) $mes . '-1');
+} else {
+    $mesInicio = new DateTimeImmutable('first day of this month 00:00:00');
+}
+
 mysqli_report(MYSQLI_REPORT_OFF);
 require_once __DIR__ . '/ventas_db.php';
 require_once 'dompdf/autoload.inc.php';
 
 use Dompdf\Dompdf;
 
-date_default_timezone_set('America/Mexico_City');
-
-$mesInicio = new DateTimeImmutable('first day of this month 00:00:00');
 $mesSiguiente = $mesInicio->modify('+1 month');
 $inicio = $mesInicio->format('Y-m-d H:i:s');
 $fin = $mesSiguiente->format('Y-m-d H:i:s');
@@ -67,10 +81,12 @@ $nombresMeses = array(
     12 => 'diciembre'
 );
 $periodo = ucfirst($nombresMeses[(int) $mesInicio->format('n')]) . ' ' . $mesInicio->format('Y');
-$contenidoLogo = file_get_contents(__DIR__ . '/img/logos2.jpg');
-$logoData = $contenidoLogo === false
-    ? ''
-    : 'data:image/jpeg;base64,' . base64_encode($contenidoLogo);
+$estilosReporte = file_get_contents(__DIR__ . '/css/reporte_mensual_pdf.css');
+if ($estilosReporte === false) {
+    error_log('No fue posible leer los estilos del reporte mensual de ventas.');
+    http_response_code(500);
+    exit('No se pudo generar el reporte de ventas.');
+}
 $totalVentas = 0;
 $ventasFacturadas = 0;
 $totalFacturado = 0;
@@ -304,58 +320,65 @@ ob_start();
             text-align: right;
         }
     </style>
+    <style>
+        <?= $estilosReporte ?>
+        @page { size: letter portrait; margin: 0.4in 0.38in 0.45in; }
+    </style>
 </head>
 <body>
+  <div class="container">
     <div class="report-header">
-        <table class="header-layout">
-            <tr>
-                <td class="logo-cell">
-                    <?php if ($logoData !== '') { ?>
-                        <img class="brand-logo" src="<?php echo $logoData; ?>" alt="Garesp">
-                    <?php } else { ?>
-                        <div class="brand">GARESP</div>
-                        <div class="brand-subtitle">Servicio Informático</div>
-                    <?php } ?>
-                </td>
-                <td class="header-copy">
-                    <div class="eyebrow">Informe mensual</div>
-                    <h1>Reporte de ventas</h1>
-                    <div class="period"><?php echo escaparVentaPdf($periodo); ?></div>
-                </td>
-                <td class="header-tag">Control<br>de ventas</td>
-            </tr>
-        </table>
+    <table class="header-table">
+      <tr>
+        <td>
+          <div class="brand-title">GAR<span>E</span>SP</div>
+          <div class="brand-subtitle">SERVICIO INFORMÁTICO</div>
+        </td>
+        <td class="header-right">
+          <div class="report-main-title">INFORME MENSUAL: <span>Reporte de ventas</span></div>
+          <div class="report-period-row"><span class="report-period"><?php echo escaparVentaPdf($periodo); ?></span><span class="badge-control">CONTROL DE VENTAS</span></div>
+        </td>
+      </tr>
+    </table>
     </div>
 
-    <table class="summary">
+    <div class="content">
+    <table class="kpi-table">
         <tr>
-            <td>
-                <div class="summary-label">Operaciones</div>
-                <div class="summary-value"><?php echo count($operacionesVistas); ?></div>
+            <td class="kpi-card">
+                <table class="kpi-inner-table"><tr><td class="kpi-icon-cell"><div class="kpi-icon">#</div></td><td>
+                <div class="kpi-label">OPERACIONES:</div>
+                <div class="kpi-value"><?php echo count($operacionesVistas); ?></div>
+                </td></tr></table>
             </td>
-            <td>
-                <div class="summary-label">Total vendido</div>
-                <div class="summary-value">$<?php echo number_format($totalVentas, 2, '.', ','); ?></div>
+            <td class="kpi-card highlight">
+                <table class="kpi-inner-table"><tr><td class="kpi-icon-cell"><div class="kpi-icon">$</div></td><td>
+                <div class="kpi-label">TOTAL VENDIDO:</div>
+                <div class="kpi-value">$<?php echo number_format($totalVentas, 2, '.', ','); ?></div>
+                </td></tr></table>
             </td>
-            <td>
-                <div class="summary-label">Ventas con factura</div>
-                <div class="summary-value"><?php echo $ventasFacturadas; ?></div>
+            <td class="kpi-card">
+                <table class="kpi-inner-table"><tr><td class="kpi-icon-cell"><div class="kpi-icon">F</div></td><td>
+                <div class="kpi-label">VENTAS CON FACTURA:</div>
+                <div class="kpi-value"><?php echo $ventasFacturadas; ?></div>
+                </td></tr></table>
             </td>
         </tr>
     </table>
 
-    <h2>Detalle de ventas</h2>
-    <p>Los productos con el mismo identificador G pertenecen a una venta.</p>
-    <table class="sales">
+    <div class="section-block">
+    <h2 class="section-title">Detalle de ventas</h2>
+    <p class="section-note">Los productos con el mismo identificador G pertenecen a una venta.</p>
+    <table class="data-table sales-detail">
         <thead>
             <tr>
-                <th style="width: 7%">Venta</th>
+                <th style="width: 8%">Venta</th>
                 <th style="width: 15%">Fecha</th>
-                <th class="number" style="width: 8%">Cant.</th>
-                <th style="width: 29%">Descripción</th>
-                <th style="width: 17%">Sección</th>
-                <th class="center" style="width: 10%">Factura</th>
-                <th class="amount" style="width: 14%">Importe</th>
+                <th class="text-center" style="width: 7%">Cant.</th>
+                <th style="width: 30%">Descripción</th>
+                <th style="width: 16%">Sección</th>
+                <th class="text-center" style="width: 10%">Factura</th>
+                <th class="text-right" style="width: 14%">Importe</th>
             </tr>
         </thead>
         <tbody>
@@ -369,49 +392,55 @@ ob_start();
                 $importe = (float) $venta['costo'];
                 ?>
                 <tr>
-                    <td><?php echo $venta['id_grupo'] === null ? escaparVentaPdf($venta['id_venta']) : 'G' . escaparVentaPdf($venta['id_grupo']); ?></td>
+                    <td class="font-bold"><?php echo $venta['id_grupo'] === null ? escaparVentaPdf($venta['id_venta']) : 'G' . escaparVentaPdf($venta['id_grupo']); ?></td>
                     <td><?php echo escaparVentaPdf($venta['fecha_venta']); ?></td>
-                    <td class="number"><?php echo escaparVentaPdf($venta['cantidad']); ?></td>
-                    <td><?php echo nl2br(escaparVentaPdf($venta['descripcion'])); ?></td>
+                    <td class="text-center"><?php echo escaparVentaPdf($venta['cantidad']); ?></td>
+                    <td class="font-bold"><?php echo nl2br(escaparVentaPdf($venta['descripcion'])); ?></td>
                     <td><?php echo escaparVentaPdf($venta['descripcionSeccion'] ?: 'Sin sección'); ?></td>
-                    <td class="center <?php echo $conFactura ? 'invoice-yes' : 'invoice-no'; ?>">
-                        <?php echo $conFactura ? 'Sí' : 'No'; ?>
+                    <td class="text-center">
+                        <span class="<?php echo $conFactura ? 'pill-si' : 'pill-no'; ?>"><?php echo $conFactura ? 'Sí' : 'No'; ?></span>
                     </td>
-                    <td class="amount">$<?php echo number_format($importe, 2, '.', ','); ?></td>
+                    <td class="text-right font-bold">$<?php echo number_format($importe, 2, '.', ','); ?></td>
                 </tr>
             <?php } ?>
         </tbody>
     </table>
+    </div>
 
-    <h2>Resumen de facturación</h2>
-    <table class="invoice-summary">
+    <div class="section-block billing-section">
+    <h2 class="section-title">Resumen de facturación</h2>
+    <p class="section-note">Desglose general de ventas con y sin factura en el periodo.</p>
+    <table class="data-table billing-summary">
         <thead>
             <tr>
-                <th>Tipo de venta</th>
-                <th>Operaciones</th>
-                <th class="amount">Importe</th>
+                <th style="width: 45%">Tipo de venta</th>
+                <th class="text-center" style="width: 25%">Operaciones</th>
+                <th class="text-right" style="width: 30%">Importe</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>Con factura</td>
-                <td><?php echo $ventasFacturadas; ?></td>
-                <td class="amount">$<?php echo number_format($totalFacturado, 2, '.', ','); ?></td>
+                <td class="text-center"><?php echo $ventasFacturadas; ?></td>
+                <td class="text-right">$<?php echo number_format($totalFacturado, 2, '.', ','); ?></td>
             </tr>
             <tr>
                 <td>Sin factura</td>
-                <td><?php echo $ventasSinFactura; ?></td>
-                <td class="amount">$<?php echo number_format($totalSinFactura, 2, '.', ','); ?></td>
+                <td class="text-center"><?php echo $ventasSinFactura; ?></td>
+                <td class="text-right">$<?php echo number_format($totalSinFactura, 2, '.', ','); ?></td>
             </tr>
             <tr class="total-row">
-                <th>Total</th>
-                <th><?php echo count($operacionesVistas); ?></th>
-                <th class="amount">$<?php echo number_format($totalVentas, 2, '.', ','); ?></th>
+                <td>Total</td>
+                <td class="text-center"><?php echo count($operacionesVistas); ?></td>
+                <td class="text-right">$<?php echo number_format($totalVentas, 2, '.', ','); ?></td>
             </tr>
         </tbody>
     </table>
+    </div>
+    </div>
 
-    <div class="footer">Garesp Servicio Informático · Reporte generado el <?php echo date('d/m/Y H:i'); ?></div>
+    <div class="footer"><strong>Garesp Servicio Informático</strong> &middot; Reporte generado el <?php echo date('d/m/Y H:i'); ?></div>
+  </div>
 </body>
 </html>
 <?php
@@ -420,5 +449,5 @@ $dompdf = new Dompdf();
 $dompdf->loadHtml($html, 'UTF-8');
 $dompdf->setPaper('letter', 'portrait');
 $dompdf->render();
-$dompdf->stream('ventas-' . $mesInicio->format('Y-m') . '.pdf', array('Attachment' => false));
+$dompdf->stream('ventas-' . $mesInicio->format('Y-m') . '.pdf', array('Attachment' => isset($_GET['descargar']) && $_GET['descargar'] === '1'));
 ?>

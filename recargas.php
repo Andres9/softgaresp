@@ -19,7 +19,8 @@ try {
     exit('No se pudo preparar el registro de recargas.');
 }
 
-$hoy = new DateTimeImmutable('today');
+$ahora = new DateTimeImmutable('now');
+$hoy = $ahora->setTime(0, 0);
 $desde = isset($_GET['desde']) && is_string($_GET['desde']) ? $_GET['desde'] : $hoy->modify('first day of this month')->format('Y-m-d');
 $hasta = isset($_GET['hasta']) && is_string($_GET['hasta']) ? $_GET['hasta'] : $hoy->format('Y-m-d');
 $fechaDesde = DateTimeImmutable::createFromFormat('!Y-m-d', $desde);
@@ -60,6 +61,14 @@ if (!$consulta || !mysqli_stmt_bind_param($consulta, 'ssss', $inicio, $fin, $ini
     exit('No se pudo consultar el resumen de recargas.');
 }
 mysqli_stmt_close($consulta);
+
+try {
+    $vendidoDesdeCompra = consultarVendidoDesdeUltimaCompra($conn, $ahora);
+} catch (RuntimeException $error) {
+    error_log($error->getMessage());
+    http_response_code(500);
+    exit('No se pudo consultar lo vendido desde la última compra de saldo.');
+}
 
 $consulta = mysqli_prepare($conn, "SELECT fecha, tipo, concepto, cantidad, importe, origen, fecha_estimada
     FROM ($origenes) AS recargas ORDER BY fecha DESC, concepto LIMIT 500");
@@ -108,31 +117,35 @@ include_once __DIR__ . '/encabezado.php';
   <div class="alert <?= isset($mensaje['tipo']) && $mensaje['tipo'] === 'error' ? 'alert-danger' : 'alert-success' ?>" role="status"><?= $escapar(isset($mensaje['texto']) ? $mensaje['texto'] : '') ?></div>
   <?php } ?>
 
-  <section class="movimiento-resumen" aria-label="Resumen de recargas">
+  <section class="movimiento-resumen movimiento-resumen-diario" aria-label="Resumen de recargas">
     <article class="movimiento-resumen-card movimiento-recargas">
       <span><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Recargas vendidas</span>
       <strong><?= $dinero($ventas) ?></strong>
-      <small>Separadas de los ingresos generales</small>
     </article>
     <article class="movimiento-resumen-card movimiento-ganancia">
       <span><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i> Ganancia de recargas</span>
       <strong><?= $dinero((float) $ventas * 0.06) ?></strong>
-      <small>6% de las recargas vendidas en el periodo</small>
     </article>
     <article class="movimiento-resumen-card movimiento-egresos">
       <span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Compras y salidas</span>
       <strong><?= $dinero($compras) ?></strong>
-      <small>Incluidas en los gastos</small>
+    </article>
+    <article class="movimiento-resumen-card movimiento-recargas">
+      <span><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Vendido desde la última compra</span>
+      <?php if ($vendidoDesdeCompra !== null) { ?>
+      <strong><?= $dinero($vendidoDesdeCompra) ?></strong>
+      <?php } else { ?>
+      <strong>Sin compra</strong>
+      <?php } ?>
     </article>
     <article class="movimiento-resumen-card movimiento-ganancia">
       <span><i class="fa-solid fa-list" aria-hidden="true"></i> Operaciones</span>
       <strong><?= number_format((int) $cantidadOperaciones) ?></strong>
-      <small>En el periodo seleccionado</small>
     </article>
   </section>
 
   <section class="movimiento-panel movimiento-filtros">
-    <div class="movimiento-panel-titulo"><div><h2>Consultar periodo</h2><p>El resumen y el detalle utilizan las mismas fechas.</p></div></div>
+    <div class="movimiento-panel-titulo"><div><h2>Consultar periodo</h2><p>El detalle y las tarjetas del periodo utilizan las mismas fechas. Lo vendido desde la última compra se calcula hasta hoy.</p></div></div>
     <form method="get" action="recargas.php" class="movimiento-formulario-filtros recargas-filtros">
       <div><label for="recargas-desde">Desde</label><input id="recargas-desde" class="form-control" type="date" name="desde" value="<?= $escapar($desde) ?>" required></div>
       <div><label for="recargas-hasta">Hasta</label><input id="recargas-hasta" class="form-control" type="date" name="hasta" value="<?= $escapar($hasta) ?>" required></div>

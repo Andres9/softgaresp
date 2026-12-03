@@ -63,3 +63,53 @@ function validarDecimalMovimiento($valor, $maximoEntero = 11)
 
     return $partes[1] . '.' . str_pad(isset($partes[2]) ? $partes[2] : '', 2, '0');
 }
+
+function consultarVendidoDesdeUltimaCompra($conn, DateTimeImmutable $ahora)
+{
+    prepararTablaMovimientos($conn);
+    if (!mysqli_query($conn, "SET time_zone = '" . $ahora->format('P') . "'")) {
+        throw new RuntimeException('No fue posible configurar la zona horaria de recargas: ' . mysqli_error($conn));
+    }
+
+    $ultimaCompra = null;
+    $idUltimaCompra = null;
+    $consulta = mysqli_prepare($conn, "SELECT id_movimiento, creado_en FROM movimientos
+        WHERE categoria = 'Recargas' AND tipo = 'gasto' AND fuente = 'manual'
+        ORDER BY id_movimiento DESC LIMIT 1");
+    if (!$consulta || !mysqli_stmt_execute($consulta) ||
+        !mysqli_stmt_bind_result($consulta, $idUltimaCompra, $ultimaCompra) ||
+        mysqli_stmt_fetch($consulta) === false) {
+        $error = $consulta ? mysqli_stmt_error($consulta) : mysqli_error($conn);
+        if ($consulta) mysqli_stmt_close($consulta);
+        throw new RuntimeException('No fue posible consultar la última compra de saldo: ' . $error);
+    }
+    mysqli_stmt_close($consulta);
+
+    if ($ultimaCompra === null) {
+        return null;
+    }
+
+    $fechaCompra = substr($ultimaCompra, 0, 10);
+    $fechaActual = $ahora->format('Y-m-d');
+    $fechaHoraActual = $ahora->format('Y-m-d H:i:s');
+    $consulta = mysqli_prepare($conn, "SELECT COALESCE(SUM(importe), 0) FROM (
+        SELECT m.importe FROM movimientos m
+        WHERE m.categoria = 'Recargas' AND m.tipo = 'ingreso' AND (
+            (m.fuente = 'manual' AND m.id_movimiento > ? AND m.creado_en <= ?)
+            OR (m.fuente = 'excel' AND m.fecha_movimiento > ? AND m.fecha_movimiento <= ?)
+        )
+        UNION ALL
+        SELECT v.costo FROM ventas v INNER JOIN seccion s ON v.seccion = s.id_seccion
+        WHERE s.descripcionSeccion = 'Recargas' AND v.costo >= 0
+          AND v.fecha_venta > ? AND v.fecha_venta <= ?
+    ) AS ventas_posteriores");
+    if (!$consulta || !mysqli_stmt_bind_param($consulta, 'isssss', $idUltimaCompra, $fechaHoraActual, $fechaCompra, $fechaActual, $ultimaCompra, $fechaHoraActual) ||
+        !mysqli_stmt_execute($consulta) || !mysqli_stmt_bind_result($consulta, $vendido) ||
+        !mysqli_stmt_fetch($consulta)) {
+        $error = $consulta ? mysqli_stmt_error($consulta) : mysqli_error($conn);
+        if ($consulta) mysqli_stmt_close($consulta);
+        throw new RuntimeException('No fue posible consultar lo vendido desde la última compra de saldo: ' . $error);
+    }
+    mysqli_stmt_close($consulta);
+    return $vendido;
+}

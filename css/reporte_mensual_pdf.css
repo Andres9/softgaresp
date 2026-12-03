@@ -1,0 +1,265 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: #1e293b;
+    background: #fff;
+    font-family: DejaVu Sans, Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.35;
+}
+
+.container {
+    width: 100%;
+    background: #fff;
+}
+
+.report-header {
+    margin: 0;
+    padding: 16px 20px;
+    border-bottom: 4px solid #3b82f6;
+    background: #152232;
+}
+
+.header-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.header-table td {
+    vertical-align: middle;
+}
+
+.brand-title {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.1;
+}
+
+.brand-title span {
+    color: #3b82f6;
+}
+
+.brand-subtitle {
+    margin-top: 4px;
+    color: #cbd5e1;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    text-align: right;
+}
+
+.report-main-title {
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.report-main-title span {
+    color: #e2e8f0;
+    font-weight: normal;
+}
+
+.report-period-row {
+    margin-top: 6px;
+}
+
+.report-period {
+    color: #93c5fd;
+    font-size: 11px;
+}
+
+.badge-control {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    color: #152232;
+    background: #fff;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.content {
+    padding: 16px 20px 0;
+}
+
+.kpi-table {
+    width: 100%;
+    margin-bottom: 16px;
+    border-collapse: separate;
+    border-spacing: 5px 0;
+    page-break-inside: avoid;
+}
+
+.kpi-card {
+    width: 33.33%;
+    padding: 10px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: #f8fafc;
+    vertical-align: middle;
+}
+
+.kpi-card.highlight {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+.kpi-inner-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.kpi-icon-cell {
+    width: 32px;
+    vertical-align: middle;
+}
+
+.kpi-icon {
+    width: 27px;
+    height: 27px;
+    border-radius: 5px;
+    color: #334155;
+    background: #e2e8f0;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 27px;
+    text-align: center;
+}
+
+.highlight .kpi-icon {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+.kpi-label {
+    color: #64748b;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.kpi-value {
+    margin-top: 2px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.highlight .kpi-value {
+    color: #1d4ed8;
+}
+
+h2.section-title {
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+    color: #0f172a;
+    font-size: 13px;
+    page-break-after: avoid;
+}
+
+.section-note {
+    margin-bottom: 8px;
+    color: #64748b;
+    font-size: 9px;
+    page-break-after: avoid;
+}
+
+.data-table {
+    width: 100%;
+    margin-bottom: 16px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.data-table thead {
+    display: table-header-group;
+}
+
+.data-table th {
+    padding: 5px;
+    border-top: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    color: #334155;
+    background: #f1f5f9;
+    font-size: 10px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.data-table td {
+    padding: 5px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+    font-size: 10px;
+    line-height: 1.25;
+    vertical-align: top;
+    word-wrap: break-word;
+}
+
+.data-table tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+.data-table tr {
+    page-break-inside: avoid;
+}
+
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+.font-bold { font-weight: bold; }
+
+.pill-no,
+.pill-si {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 10px;
+    color: #475569;
+    background: #e2e8f0;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.pill-si {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.data-table .total-row td {
+    border-top: 2px solid #93c5fd;
+    border-bottom: 2px solid #93c5fd;
+    color: #0f172a;
+    background: #eff6ff;
+    font-weight: bold;
+}
+
+.empty {
+    color: #64748b;
+    text-align: center;
+}
+
+.billing-section {
+    page-break-inside: avoid;
+}
+
+.footer {
+    margin: 0;
+    padding: 10px 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    background: #f8fafc;
+    font-size: 9px;
+    text-align: center;
+}
+
+.footer strong {
+    color: #334155;
+}

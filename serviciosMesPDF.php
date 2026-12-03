@@ -116,10 +116,12 @@ $nombresMeses = array(
     12 => 'diciembre'
 );
 $periodo = ucfirst($nombresMeses[(int) $inicioMes->format('n')]) . ' ' . $inicioMes->format('Y');
-$contenidoLogo = file_get_contents(__DIR__ . '/img/logos2.jpg');
-$logoData = $contenidoLogo === false
-    ? ''
-    : 'data:image/jpeg;base64,' . base64_encode($contenidoLogo);
+$estilosReporte = file_get_contents(__DIR__ . '/css/reporte_mensual_pdf.css');
+if ($estilosReporte === false) {
+    error_log('No fue posible leer los estilos del reporte mensual de servicios.');
+    http_response_code(500);
+    exit('No se pudo generar el reporte de servicios.');
+}
 
 ob_start();
 ?>
@@ -255,54 +257,69 @@ ob_start();
             text-align: right;
         }
     </style>
+    <style>
+        <?= $estilosReporte ?>
+        @page { size: letter landscape; margin: 0.4in 0.38in 0.45in; }
+        .services-table th,
+        .services-table td { font-size: 10px; }
+    </style>
 </head>
 <body>
+  <div class="container">
     <div class="report-header">
-        <table class="header-layout">
-            <tr>
-                <td class="logo-cell">
-                    <?php if ($logoData !== '') { ?>
-                        <img class="brand-logo" src="<?php echo $logoData; ?>" alt="Garesp">
-                    <?php } ?>
-                </td>
-                <td>
-                    <h1 class="report-title">Reporte mensual de servicios</h1>
-                    <div class="report-period"><?php echo escaparServicioPdf($periodo); ?></div>
-                </td>
-            </tr>
-        </table>
+    <table class="header-table">
+      <tr>
+        <td>
+          <div class="brand-title">GAR<span>E</span>SP</div>
+          <div class="brand-subtitle">SERVICIO INFORMÁTICO</div>
+        </td>
+        <td class="header-right">
+          <div class="report-main-title">INFORME MENSUAL: <span>Reporte de servicios</span></div>
+          <div class="report-period-row"><span class="report-period"><?php echo escaparServicioPdf($periodo); ?></span><span class="badge-control">CONTROL DE SERVICIOS</span></div>
+        </td>
+      </tr>
+    </table>
     </div>
 
-    <table class="summary">
+    <div class="content">
+    <table class="kpi-table">
         <tr>
-            <td>
-                <div class="summary-label">Servicios registrados</div>
-                <div class="summary-value"><?php echo count($servicios); ?></div>
+            <td class="kpi-card">
+                <table class="kpi-inner-table"><tr><td class="kpi-icon-cell"><div class="kpi-icon">#</div></td><td>
+                <div class="kpi-label">SERVICIOS REGISTRADOS:</div>
+                <div class="kpi-value"><?php echo count($servicios); ?></div>
+                </td></tr></table>
             </td>
-            <td>
-                <div class="summary-label">Monto total</div>
-                <div class="summary-value">$<?php echo number_format($montoTotal, 2, '.', ','); ?></div>
+            <td class="kpi-card highlight">
+                <table class="kpi-inner-table"><tr><td class="kpi-icon-cell"><div class="kpi-icon">$</div></td><td>
+                <div class="kpi-label">MONTO TOTAL:</div>
+                <div class="kpi-value">$<?php echo number_format($montoTotal, 2, '.', ','); ?></div>
+                </td></tr></table>
             </td>
-            <td>
-                <div class="summary-label">Ganancias</div>
-                <div class="summary-value">$<?php echo number_format($gananciaTotal, 2, '.', ','); ?></div>
+            <td class="kpi-card">
+                <table class="kpi-inner-table"><tr><td class="kpi-icon-cell"><div class="kpi-icon">G</div></td><td>
+                <div class="kpi-label">GANANCIAS:</div>
+                <div class="kpi-value">$<?php echo number_format($gananciaTotal, 2, '.', ','); ?></div>
+                </td></tr></table>
             </td>
         </tr>
     </table>
 
-    <h2>Detalle de servicios</h2>
-    <table class="services">
+    <div class="section-block">
+    <h2 class="section-title">Detalle de servicios</h2>
+    <p class="section-note">Notas de servicio registradas en el periodo seleccionado.</p>
+    <table class="data-table services-table">
         <thead>
             <tr>
                 <th style="width: 6%">Nota</th>
-                <th style="width: 10%">Fecha</th>
-                <th style="width: 16%">Cliente</th>
-                <th style="width: 11%">Servicio</th>
-                <th style="width: 18%">Descripción</th>
-                <th style="width: 11%">Equipo</th>
+                <th style="width: 11%">Fecha</th>
+                <th style="width: 15%">Cliente</th>
+                <th style="width: 12%">Servicio</th>
+                <th style="width: 19%">Descripción</th>
+                <th style="width: 12%">Equipo</th>
                 <th style="width: 8%">Estado</th>
-                <th class="amount" style="width: 10%">Monto</th>
-                <th class="amount" style="width: 10%">Ganancia</th>
+                <th class="text-right" style="width: 9%">Monto</th>
+                <th class="text-right" style="width: 8%">Ganancia</th>
             </tr>
         </thead>
         <tbody>
@@ -313,21 +330,24 @@ ob_start();
             <?php } ?>
             <?php foreach ($servicios as $servicio) { ?>
                 <tr>
-                    <td><?php echo escaparServicioPdf($servicio['id_nota']); ?></td>
+                    <td class="font-bold"><?php echo escaparServicioPdf($servicio['id_nota']); ?></td>
                     <td><?php echo escaparServicioPdf($servicio['fecha_alta']); ?></td>
                     <td><?php echo escaparServicioPdf($servicio['cliente']); ?></td>
                     <td><?php echo escaparServicioPdf($servicio['tipoServicio']); ?></td>
                     <td><?php echo escaparServicioPdf($servicio['descripcionServicio']); ?></td>
                     <td><?php echo escaparServicioPdf($servicio['equipo']); ?></td>
                     <td><?php echo escaparServicioPdf($servicio['estadoServicio']); ?></td>
-                    <td class="amount">$<?php echo number_format($servicio['costoServicio'], 2, '.', ','); ?></td>
-                    <td class="amount">$<?php echo number_format($servicio['ganancia'], 2, '.', ','); ?></td>
+                    <td class="text-right font-bold">$<?php echo number_format($servicio['costoServicio'], 2, '.', ','); ?></td>
+                    <td class="text-right font-bold">$<?php echo number_format($servicio['ganancia'], 2, '.', ','); ?></td>
                 </tr>
             <?php } ?>
         </tbody>
     </table>
+    </div>
+    </div>
 
-    <div class="footer">Garesp Servicio Informático · Reporte generado el <?php echo date('d/m/Y H:i'); ?></div>
+    <div class="footer"><strong>Garesp Servicio Informático</strong> &middot; Reporte generado el <?php echo date('d/m/Y H:i'); ?></div>
+  </div>
 </body>
 </html>
 <?php

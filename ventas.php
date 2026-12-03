@@ -856,6 +856,31 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
       </button>
     </div>
     <div id="ventas-graficas-contenedor" class="ventas-graficas-contenedor" hidden>
+    <div class="ventas-semana-card ventas-pdf-card">
+      <div class="ventas-semana-encabezado">
+        <div>
+          <h2>Descargar ventas en PDF</h2>
+          <p>Selecciona el mes y año del reporte.</p>
+        </div>
+      </div>
+      <form method="get" action="ventasMesPDF.php" class="row g-3 align-items-end">
+        <div class="col-sm-5">
+          <label for="ventas-pdf-mes" class="form-label">Mes</label>
+          <select id="ventas-pdf-mes" name="mes" class="form-select" required>
+            <?php foreach ($nombresMesesGrafica as $indiceMesPdf => $nombreMesPdf) { ?>
+              <option value="<?= $indiceMesPdf + 1 ?>"<?= $indiceMesPdf + 1 === (int) $inicioMes->format('n') ? ' selected' : '' ?>><?= htmlspecialchars($nombreMesPdf, ENT_QUOTES, 'UTF-8') ?></option>
+            <?php } ?>
+          </select>
+        </div>
+        <div class="col-sm-4">
+          <label for="ventas-pdf-anio" class="form-label">Año</label>
+          <input id="ventas-pdf-anio" type="number" name="anio" class="form-control" min="1000" max="9998" step="1" value="<?= $inicioMes->format('Y') ?>" required>
+        </div>
+        <div class="col-sm-auto">
+          <button type="submit" name="descargar" value="1" class="btn btn-primary"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Descargar PDF</button>
+        </div>
+      </form>
+    </div>
     <div class="ventas-semana-card">
       <div class="ventas-semana-encabezado">
         <div>
