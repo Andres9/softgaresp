@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 if (!usuario_es_administrador()) {
     http_response_code(403);

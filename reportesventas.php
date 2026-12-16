@@ -1,4 +1,4 @@
-<?php include_once 'encabezado.php'?>
+<?php include_once 'includes/encabezado.php'?>
 
   <section>
 
@@ -10,4 +10,4 @@
 
   </section>
 
-  <?php include_once 'footer.php'; ?>
+  <?php include_once 'includes/footer.php'; ?>

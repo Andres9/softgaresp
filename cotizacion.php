@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/cotizaciones_db.php';
+require_once __DIR__ . '/includes/cotizaciones_db.php';
 
 $errorCotizacion = isset($_SESSION['cotizacion_error']) ? $_SESSION['cotizacion_error'] : '';
 unset($_SESSION['cotizacion_error']);
@@ -156,7 +156,7 @@ function escaparCotizacion($valor)
     return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
 }
 
-include __DIR__ . '/encabezado.php';
+include __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="cotizacion-page">
   <section class="cotizacion-intro">
@@ -202,7 +202,7 @@ include __DIR__ . '/encabezado.php';
     <section class="cotizacion-conversion">
       <h2>Convertir <?= escaparCotizacion($cotizacionParaVenta['folio']) ?> en venta</h2>
       <p>Cliente: <?= escaparCotizacion($cotizacionParaVenta['cliente_nombre']) ?> · Total: <?= escaparCotizacion($cotizacionParaVenta['moneda']) ?> $<?= number_format((float) $cotizacionParaVenta['total'], 2) ?></p>
-      <form action="guardarVentaCotizacion.php" method="post">
+      <form action="acciones/guardarVentaCotizacion.php" method="post">
         <input type="hidden" name="token_csrf" value="<?= escaparCotizacion(token_csrf()) ?>">
         <input type="hidden" name="id_cotizacion" value="<?= (int) $cotizacionParaVenta['id_cotizacion'] ?>">
         <label>Anticipo inicial
@@ -214,7 +214,7 @@ include __DIR__ . '/encabezado.php';
     </section>
   <?php } ?>
 
-  <?php include __DIR__ . '/cotizacion_formulario.php'; ?>
+  <?php include __DIR__ . '/app/Views/cotizacion_formulario.php'; ?>
 
   <section class="cotizacion-panel cotizacion-history">
     <div class="cotizacion-panel-heading">
@@ -245,7 +245,7 @@ include __DIR__ . '/encabezado.php';
                 <?php if ($fila['id_venta']) { ?>
                   <a class="cotizacion-sale-link" href="ventaPDF.php?id=<?= (int) $fila['id_venta'] ?>" target="_blank" rel="noopener">PDF venta</a>
                   <?php if ((float) $fila['saldo'] > 0) { ?>
-                  <form class="cotizacion-payment-form" action="guardarAbonoVenta.php" method="post">
+                  <form class="cotizacion-payment-form" action="acciones/guardarAbonoVenta.php" method="post">
                     <input type="hidden" name="token_csrf" value="<?= escaparCotizacion(token_csrf()) ?>">
                     <input type="hidden" name="id_venta" value="<?= (int) $fila['id_venta'] ?>">
                     <input type="number" name="abono" min="0.01" max="<?= escaparCotizacion($fila['saldo']) ?>" step="0.01" placeholder="Abono" required aria-label="Abono a la venta <?= escaparCotizacion($fila['folio_venta']) ?>">
@@ -264,4 +264,4 @@ include __DIR__ . '/encabezado.php';
   </section>
 </main>
 <script src="js/cotizacion.js"></script>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

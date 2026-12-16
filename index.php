@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 
 if (usuario_autenticado()) {
     requerir_usuario_autenticado();
@@ -10,8 +10,8 @@ if (usuario_autenticado()) {
 
 header('Cache-Control: no-store, private');
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/usuarios_perfil_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/usuarios_perfil_db.php';
 if (!$conn || !mysqli_set_charset($conn, 'utf8mb4')) {
     error_log('No se pudo conectar para consultar los usuarios activos.');
     http_response_code(500);

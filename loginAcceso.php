@@ -1,9 +1,9 @@
 <?php
 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/usuarios_perfil_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/usuarios_perfil_db.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);

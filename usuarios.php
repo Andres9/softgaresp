@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 if (!usuario_es_administrador()) {
     http_response_code(403);
@@ -7,8 +7,8 @@ if (!usuario_es_administrador()) {
 }
 header('Cache-Control: no-store, private');
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/usuarios_perfil_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/usuarios_perfil_db.php';
 prepararTablaPerfil($conn);
 
 function errorUsuarios($conn, $detalle)
@@ -219,7 +219,7 @@ if (!$resultado) {
 }
 $usuarios = mysqli_fetch_all($resultado, MYSQLI_ASSOC);
 mysqli_free_result($resultado);
-include __DIR__ . '/encabezado.php';
+include __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="container py-4">
   <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -267,4 +267,4 @@ include __DIR__ . '/encabezado.php';
     </div>
   </div>
 </main>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

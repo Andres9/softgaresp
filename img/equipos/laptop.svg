@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150">
+  <rect width="360" height="150" fill="#ffffff"/>
+  <g stroke="#1e293b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vista Abierta (Pantalla + Teclado) -->
+    <text x="90" y="14" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#475569" stroke="none" text-anchor="middle">PANTALLA Y TECLADO</text>
+    <!-- Marco Pantalla -->
+    <rect x="34" y="22" width="112" height="64" rx="3" fill="#f8fafc"/>
+    <rect x="39" y="27" width="102" height="54" fill="#ffffff"/>
+    <circle cx="90" cy="24.5" r="1" fill="#1e293b"/>
+    <!-- Bisagras -->
+    <rect x="44" y="86" width="14" height="3" fill="#cbd5e1"/>
+    <rect x="122" y="86" width="14" height="3" fill="#cbd5e1"/>
+    <!-- Base Teclado -->
+    <path d="M 34 89 L 146 89 L 156 132 L 24 132 Z" fill="#f8fafc"/>
+    <!-- Area Teclas -->
+    <path d="M 41 93 L 139 93 L 144 113 L 36 113 Z" fill="#ffffff"/>
+    <line x1="40" y1="98" x2="140" y2="98" stroke="#94a3b8" stroke-width="0.9"/>
+    <line x1="39" y1="103" x2="141" y2="103" stroke="#94a3b8" stroke-width="0.9"/>
+    <line x1="38" y1="108" x2="142" y2="108" stroke="#94a3b8" stroke-width="0.9"/>
+    <!-- Touchpad -->
+    <path d="M 74 116 L 106 116 L 108 128 L 72 128 Z" fill="#ffffff"/>
+
+    <!-- Vista Tapa Superior e Inferior -->
+    <text x="270" y="14" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#475569" stroke="none" text-anchor="middle">TAPA Y BASE INFERIOR</text>
+    <!-- Tapa Superior -->
+    <rect x="212" y="22" width="116" height="48" rx="4" fill="#f8fafc"/>
+    <circle cx="270" cy="46" r="8" stroke="#94a3b8" stroke-dasharray="2,2"/>
+    <text x="270" y="64" font-family="Arial, sans-serif" font-size="7" fill="#64748b" stroke="none" text-anchor="middle">Tapa Superior / Carcasa</text>
+    <!-- Base Inferior -->
+    <rect x="212" y="78" width="116" height="54" rx="4" fill="#ffffff"/>
+    <!-- Rejillas ventilacion -->
+    <rect x="230" y="86" width="80" height="10" rx="1.5" fill="#f1f5f9"/>
+    <line x1="236" y1="91" x2="304" y2="91" stroke="#94a3b8" stroke-dasharray="3,2"/>
+    <!-- Gomas y Tornillos -->
+    <circle cx="220" cy="84" r="2" fill="#cbd5e1"/>
+    <circle cx="320" cy="84" r="2" fill="#cbd5e1"/>
+    <circle cx="220" cy="126" r="2" fill="#cbd5e1"/>
+    <circle cx="320" cy="126" r="2" fill="#cbd5e1"/>
+    <rect x="248" y="114" width="44" height="10" rx="1" stroke="#94a3b8" stroke-dasharray="2,1"/>
+  </g>
+</svg>

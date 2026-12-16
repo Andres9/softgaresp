@@ -1,4 +1,4 @@
-<?php include_once 'encabezado.php'; ?>
+<?php include_once 'includes/encabezado.php'; ?>
 
   <section>
     <div class="seccion reportes-resumen">
@@ -24,7 +24,7 @@
       <div class="col-md-5">
         <h2>Registro</h2>
         <div id="registro" class="container">
-          <form action="registroimpresion.php" method="post">
+          <form action="acciones/registroimpresion.php" method="post">
             <div class="row">
               <div class="col-md-12" style="display: none">
                 <div class="row">
@@ -99,5 +99,5 @@
 
   </section>
 
-  <?php include_once 'footer.php'; ?>
+  <?php include_once 'includes/footer.php'; ?>
 </body>

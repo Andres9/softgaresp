@@ -1,13 +1,13 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 header('Cache-Control: no-store, private');
 ob_start();
 
-include('conexion.php');
-require_once __DIR__ . '/notas_recepcion.php';
+include('includes/conexion.php');
+require_once __DIR__ . '/includes/notas_recepcion.php';
 prepararRecepcionNotas($conn);
-require_once __DIR__ . '/notas_servicios.php';
+require_once __DIR__ . '/includes/notas_servicios.php';
 prepararServiciosNota($conn);
 
 $idNota = isset($_GET['idNota']) ? filter_var($_GET['idNota'], FILTER_VALIDATE_INT) : false;
@@ -43,7 +43,7 @@ if (!$dataNota) {
 }
 $serviciosNota = serviciosDeNota($conn, $dataNota);
 $equiposNota = equiposDeNota($conn, $dataNota);
-$contenidoLogo = file_get_contents(__DIR__ . '/img/logonegro-reporte.jpg');
+$contenidoLogo = file_get_contents(__DIR__ . '/img/logos2.jpg');
 $estilosReporte = file_get_contents(__DIR__ . '/css/estilos_nota_garesp.css');
 $contenidoQr = file_get_contents(__DIR__ . '/img/qr-whatsapp.svg');
 if ($contenidoLogo === false || $estilosReporte === false || $contenidoQr === false) {
@@ -67,13 +67,53 @@ $contenidoExtenso = count($serviciosNota) > 2 || count($equiposNota) > 1 || mb_s
     + mb_strlen($descripcionTexto, 'UTF-8') > 160 || $descripcionConMuchosSaltos;
 $cargadorRegistrado = $dataNota['cargador'] !== null;
 $cargadorIncluido = $cargadorRegistrado && (int) $dataNota['cargador'] === 1;
-$esquemaEquipo = '<svg xmlns="http://www.w3.org/2000/svg" width="140" height="46" viewBox="0 0 140 46" fill="none" stroke="#1c2541" stroke-width="1.2">
-<rect x="6" y="4" width="52" height="32" rx="2" fill="#ffffff"/>
-<rect x="9" y="7" width="46" height="26" stroke="#94a3b8" stroke-width="0.8"/>
-<polygon points="2,36 62,36 66,43 0,43" fill="#e2e8f0"/>
-<rect x="78" y="6" width="56" height="35" rx="3" fill="#ffffff"/>
-<circle cx="106" cy="23.5" r="4" stroke="#94a3b8" stroke-width="1"/></svg>';
-$esquemaEquipoData = 'data:image/svg+xml;base64,' . base64_encode($esquemaEquipo);
+$diagramasDisponibles = array(
+    'aio' => __DIR__ . '/img/equipos/aio.svg',
+    'celular' => __DIR__ . '/img/equipos/celular.svg',
+    'impresora' => __DIR__ . '/img/equipos/impresora.svg',
+    'laptop' => __DIR__ . '/img/equipos/laptop.svg',
+    'miniprinter' => __DIR__ . '/img/equipos/miniprinter.svg',
+    'pc' => __DIR__ . '/img/equipos/pc.svg',
+    'tablet' => __DIR__ . '/img/equipos/tablet.svg',
+);
+
+function tipoDiagramaEquipoNota($descripcion)
+{
+    $tipos = array(
+        'miniprinter' => '/mini[\s-]?printer|mini[\s-]?impresora|t[eé]rmica|ticketera/iu',
+        'aio' => '/\b(?:aio|all[\s-]?in[\s-]?one|todo en uno)\b/iu',
+        'laptop' => '/\b(?:laptop|port[aá]til|notebook)\b/iu',
+        'tablet' => '/\b(?:tablet|tableta)\b/iu',
+        'celular' => '/\b(?:celular|tel[eé]fono|smartphone|m[oó]vil)\b/iu',
+        'impresora' => '/\b(?:impresora|printer)\b/iu',
+        'pc' => '/\b(?:pc|computadora|ordenador|desktop|escritorio|cpu)\b/iu',
+    );
+    foreach ($tipos as $tipo => $patron) {
+        if (preg_match($patron, (string) $descripcion) === 1) {
+            return $tipo;
+        }
+    }
+    return null;
+}
+
+$diagramasEquipos = array();
+foreach ($equiposNota as $equipoNota) {
+    $tipoDiagrama = tipoDiagramaEquipoNota($equipoNota['descripcion']);
+    $diagrama = null;
+    if ($tipoDiagrama !== null) {
+        $contenidoDiagrama = file_get_contents($diagramasDisponibles[$tipoDiagrama]);
+        if ($contenidoDiagrama === false) {
+            error_log('No se pudo cargar el diagrama del equipo: ' . $tipoDiagrama);
+            http_response_code(500);
+            exit('No se pudo generar la nota de entrada.');
+        }
+        $diagrama = 'data:image/svg+xml;base64,' . base64_encode($contenidoDiagrama);
+    }
+    $diagramasEquipos[] = array(
+        'descripcion' => $equipoNota['descripcion'],
+        'imagen' => $diagrama,
+    );
+}
 
 function escaparNotaPdf($valor)
 {
@@ -92,22 +132,23 @@ function escaparNotaPdf($valor)
 body { display: block; padding: 0; background: #fff; color: #0f172a; }
 .doc-sheet { display: block; width: auto; height: auto; padding: 10px 12px; border: 1px solid #cbd5e1; box-shadow: none; overflow: visible; }
 .header-top, .sub-bar, .section-bar, .grid-client, .equipment-split, .footer-split, .bottom-auth { display: table; width: 100%; table-layout: fixed; }
-.header-top { background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: 3px solid #b45309; padding: 7px 8px; }
+.top-stripe { height: 3.5px; margin-bottom: 7px; border-radius: 2px; background: #1e3a8a; }
+.header-top { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 7px 8px; }
 .brand-lockup, .order-meta, .sub-bar > div, .section-bar > *, .grid-client > div, .equipment-split > div, .footer-split > div, .bottom-auth > div { display: table-cell; vertical-align: top; }
 .brand-lockup { width: 65%; }
 .brand-logo { display: block; width: 1.4in; height: auto; }
 .brand-details .sub { color: #b45309; font-size: 8.5px; }
 .brand-contact { color: #475569; font-size: 8.8px; }
-.order-meta { width: 35%; border-left: 2px solid #cbd5e1; padding-left: 9px; vertical-align: middle; }
+.order-meta { width: 35%; border: 1px solid #cbd5e1; border-top: 2.5px solid #d97706; border-radius: 5px; padding: 5px 8px; background: #fff; text-align: right; vertical-align: middle; }
 .order-tag, .section-bar span { color: #475569; }
 .order-tag { font-size: 8px; }
 .order-folio, .section-bar h2 { color: #0b132b; }
 .order-folio { font-size: 20px; }
 .order-folio span { color: #b45309; }
 .order-date { color: #0f172a; font-size: 9px; }
-.sub-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; color: #1c2541; }
-.sub-bar > div:last-child { text-align: right; }
-.section-bar { border-bottom: 1px solid #0b132b; }
+.status-pill { display: inline-block; margin-top: 4px; padding: 2px 7px; border: 1px solid #6ee7b7; border-radius: 10px; background: #ecfdf5; color: #047857; font-size: 7px; font-weight: 700; text-transform: uppercase; }
+.sub-bar { margin: 6px 0 7px; padding: 4px 6px; border: 1px solid #dbeafe; border-radius: 4px; background: #eff6ff; color: #1e40af; font-size: 8px; font-weight: 700; text-align: center; }
+.section-bar { margin: 6px 0 5px; padding: 4px 7px; border-bottom: 1px solid #dbeafe; background: #f1f5f9; }
 .section-bar span { text-align: right; }
 .grid-client > div:first-child { width: 62%; }
 .grid-client > div:last-child { width: 38%; }
@@ -157,6 +198,7 @@ body { display: block; padding: 0; background: #fff; color: #0f172a; }
 <body>
 <div class="doc-sheet<?= $contenidoExtenso ? ' compacto' : '' ?>">
   <div>
+    <div class="top-stripe"></div>
     <div class="header-top">
       <div class="brand-lockup">
         <img class="brand-logo" src="<?= escaparNotaPdf($logoData) ?>" alt="GARESP Servicio Informático">
@@ -169,11 +211,11 @@ body { display: block; padding: 0; background: #fff; color: #0f172a; }
         <div class="order-tag">Orden de Servicio</div>
         <div class="order-folio"><span>#</span><?= escaparNotaPdf($folioNota) ?></div>
         <div class="order-date"><strong>Ingreso:</strong> <?= escaparNotaPdf($fechaNotaFormateada) ?></div>
+        <div class="status-pill"><?= escaparNotaPdf($dataNota['estadoServicio']) ?></div>
       </div>
     </div>
     <div class="sub-bar">
-      <div>Cómputo &bull; Impresoras &bull; Cotizaciones &bull; Web</div>
-      <div>Estado: <?= escaparNotaPdf($dataNota['estadoServicio']) ?></div>
+      <div>Cómputo &bull; Impresoras &bull; Cotizaciones &bull; Web &bull; Soporte Técnico</div>
     </div>
 
     <div class="section-bar"><h2>I. Información del Cliente</h2><span>Datos de contacto</span></div>
@@ -212,7 +254,20 @@ body { display: block; padding: 0; background: #fff; color: #0f172a; }
       </div>
       <div class="inspection-box">
         <div class="insp-title">Marcar Golpes / Rayones</div>
-        <div class="diagram-wrap"><img src="<?= escaparNotaPdf($esquemaEquipoData) ?>" alt="Esquema de equipo para marcar golpes o rayones"></div>
+        <?php if (count($diagramasEquipos) === 1) { ?>
+          <div class="diagram-wrap">
+            <div class="diagram-card">
+              <div class="diagram-head"><?= escaparNotaPdf($diagramasEquipos[0]['descripcion']) ?></div>
+              <?php if ($diagramasEquipos[0]['imagen'] !== null) { ?>
+                <img src="<?= escaparNotaPdf($diagramasEquipos[0]['imagen']) ?>" alt="Diagrama de <?= escaparNotaPdf($diagramasEquipos[0]['descripcion']) ?> para marcar daños">
+              <?php } else { ?>
+                <div class="diagram-unavailable">Diagrama no disponible</div>
+              <?php } ?>
+            </div>
+          </div>
+        <?php } else { ?>
+          <div class="diagram-unavailable">Los diagramas individuales se muestran abajo.</div>
+        <?php } ?>
         <div class="acc-grid"><div class="acc-item"><span class="box-chk<?= $cargadorIncluido ? ' checked' : '' ?>"><?= $cargadorIncluido ? 'X' : '&nbsp;' ?></span> Cargador: <?= $cargadorRegistrado ? ($cargadorIncluido ? 'Sí' : 'No') : 'Sin indicar' ?></div></div>
         <?php if (!$contenidoExtenso) { ?>
           <div class="reception-detail"><strong>Estado físico:</strong> <?= escaparNotaPdf($estadoFisico !== '' ? $estadoFisico : 'No registrado') ?></div>
@@ -220,6 +275,27 @@ body { display: block; padding: 0; background: #fff; color: #0f172a; }
         <?php } ?>
       </div>
     </div>
+    <?php if (count($diagramasEquipos) > 1) { ?>
+      <table class="diagram-grid">
+        <?php foreach (array_chunk($diagramasEquipos, 3) as $filaDiagramas) { ?>
+        <tr>
+          <?php foreach ($filaDiagramas as $diagramaEquipo) { ?>
+          <td>
+            <div class="diagram-card">
+              <div class="diagram-head"><?= escaparNotaPdf($diagramaEquipo['descripcion']) ?></div>
+              <?php if ($diagramaEquipo['imagen'] !== null) { ?>
+                <img src="<?= escaparNotaPdf($diagramaEquipo['imagen']) ?>" alt="Diagrama de <?= escaparNotaPdf($diagramaEquipo['descripcion']) ?> para marcar daños">
+              <?php } else { ?>
+                <div class="diagram-unavailable">Diagrama no disponible</div>
+              <?php } ?>
+            </div>
+          </td>
+          <?php } ?>
+          <?php for ($columna = count($filaDiagramas); $columna < 3; $columna++) { ?><td></td><?php } ?>
+        </tr>
+        <?php } ?>
+      </table>
+    <?php } ?>
     <?php if ($contenidoExtenso) { ?>
       <div class="reception-details-wide">
         <div class="reception-detail"><strong>Estado físico:</strong> <?= escaparNotaPdf($estadoFisico !== '' ? $estadoFisico : 'No registrado') ?></div>

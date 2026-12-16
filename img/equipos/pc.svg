@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150">
+  <rect width="360" height="150" fill="#ffffff"/>
+  <g stroke="#1e293b" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vista Frontal Gabinete -->
+    <text x="65" y="14" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#475569" stroke="none" text-anchor="middle">FRONTAL</text>
+    <rect x="37" y="22" width="56" height="114" rx="3" fill="#f8fafc"/>
+    <rect x="43" y="28" width="44" height="12" rx="1" fill="#ffffff"/>
+    <!-- Boton Power y USB frontales -->
+    <circle cx="65" cy="48" r="4" fill="#e2e8f0"/>
+    <rect x="51" y="57" width="8" height="3" fill="#94a3b8"/>
+    <rect x="63" y="57" width="8" height="3" fill="#94a3b8"/>
+    <circle cx="77" cy="58.5" r="1.5" fill="#94a3b8"/>
+    <!-- Rejilla frontal -->
+    <rect x="44" y="68" width="42" height="58" rx="1.5" fill="#ffffff"/>
+    <line x1="48" y1="76" x2="82" y2="76" stroke="#cbd5e1"/>
+    <line x1="48" y1="86" x2="82" y2="86" stroke="#cbd5e1"/>
+    <line x1="48" y1="96" x2="82" y2="96" stroke="#cbd5e1"/>
+    <line x1="48" y1="106" x2="82" y2="106" stroke="#cbd5e1"/>
+    <line x1="48" y1="116" x2="82" y2="116" stroke="#cbd5e1"/>
+
+    <!-- Vista Lateral (Tapa / Cristal) -->
+    <text x="180" y="14" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#475569" stroke="none" text-anchor="middle">LATERAL / TAPA</text>
+    <rect x="122" y="22" width="116" height="114" rx="3" fill="#ffffff"/>
+    <rect x="130" y="30" width="100" height="98" rx="2" fill="#f8fafc" stroke="#64748b"/>
+    <circle cx="126" cy="27" r="1.5" fill="#1e293b"/>
+    <circle cx="234" cy="27" r="1.5" fill="#1e293b"/>
+    <circle cx="126" cy="131" r="1.5" fill="#1e293b"/>
+    <circle cx="234" cy="131" r="1.5" fill="#1e293b"/>
+    <text x="180" y="82" font-family="Arial, sans-serif" font-size="7.5" fill="#94a3b8" stroke="none" text-anchor="middle">Panel Lateral / Cristal</text>
+
+    <!-- Vista Trasera / Conectores -->
+    <text x="295" y="14" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#475569" stroke="none" text-anchor="middle">TRASERA / I/O</text>
+    <rect x="267" y="22" width="56" height="114" rx="3" fill="#f8fafc"/>
+    <!-- Panel Motherboard I/O -->
+    <rect x="273" y="28" width="14" height="44" fill="#ffffff"/>
+    <!-- Ventilador trasero -->
+    <circle cx="304" cy="48" r="12" fill="#ffffff"/>
+    <circle cx="304" cy="48" r="4" stroke="#94a3b8"/>
+    <!-- Slots PCIe -->
+    <rect x="273" y="78" width="44" height="24" fill="#ffffff"/>
+    <line x1="276" y1="84" x2="314" y2="84" stroke="#94a3b8"/>
+    <line x1="276" y1="90" x2="314" y2="90" stroke="#94a3b8"/>
+    <line x1="276" y1="96" x2="314" y2="96" stroke="#94a3b8"/>
+    <!-- Fuente de poder -->
+    <rect x="273" y="107" width="44" height="23" fill="#e2e8f0"/>
+    <rect x="278" y="113" width="14" height="10" fill="#ffffff"/>
+  </g>
+</svg>

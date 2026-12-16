@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/pedidos_db.php';
+require_once __DIR__ . '/includes/pedidos_db.php';
 
 header('Content-Type: application/json; charset=utf-8');
 $proveedor = isset($_GET['proveedor']) && is_string($_GET['proveedor']) ? trim($_GET['proveedor']) : '';

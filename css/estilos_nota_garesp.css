@@ -286,6 +286,56 @@ body {
   padding: 2px 0;
 }
 
+.diagram-wrap img {
+  display: block;
+  width: 1.3in;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-card {
+  border: 1px dashed var(--border-dark);
+  border-radius: 3px;
+  padding: 3px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.diagram-head {
+  margin-bottom: 2px;
+  color: var(--slate-dark);
+  font-size: 7px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.diagram-unavailable {
+  padding: 6px 2px;
+  color: var(--text-secondary);
+  font-size: 7px;
+  text-align: center;
+}
+
+.diagram-grid {
+  width: 100%;
+  margin-top: 4px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.diagram-grid td {
+  width: 33.33%;
+  padding: 0;
+  vertical-align: top;
+}
+
+.diagram-grid .diagram-card img {
+  width: 1.3in;
+  max-width: 100%;
+  height: auto;
+}
+
 .acc-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;

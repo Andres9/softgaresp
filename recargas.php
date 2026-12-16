@@ -1,10 +1,10 @@
 <?php
 date_default_timezone_set('America/Mexico_City');
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/movimientos_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/movimientos_db.php';
 
 if (!$conn) {
     error_log('No fue posible conectar con la base de datos de recargas.');
@@ -38,12 +38,12 @@ if ($fechaDesde === false || $fechaHasta === false ||
 $inicio = $desde . ' 00:00:00';
 $fin = $fechaHasta->modify('+1 day')->format('Y-m-d') . ' 00:00:00';
 $origenes = "SELECT m.fecha_movimiento AS fecha, m.tipo, m.concepto, m.cantidad, m.importe,
-                    CASE WHEN m.fuente = 'excel' THEN 'Excel' ELSE 'Manual' END AS origen, m.fecha_estimada
+                    CASE WHEN m.fuente = 'excel' THEN 'Excel' ELSE 'Manual' END AS origen, m.fecha_estimada, m.id_movimiento AS id
              FROM movimientos m
              WHERE m.categoria = 'Recargas' AND m.fecha_movimiento >= ? AND m.fecha_movimiento < ?
              UNION ALL
              SELECT v.fecha_venta, CASE WHEN v.costo < 0 THEN 'gasto' ELSE 'ingreso' END,
-                    v.descripcion, COALESCE(v.cantidad, 0), ABS(v.costo), 'Venta', 0
+                    v.descripcion, COALESCE(v.cantidad, 0), ABS(v.costo),                     'Venta', 0, 0
              FROM ventas v INNER JOIN seccion s ON v.seccion = s.id_seccion
              WHERE s.descripcionSeccion = 'Recargas' AND v.fecha_venta >= ? AND v.fecha_venta < ?";
 
@@ -70,11 +70,11 @@ try {
     exit('No se pudo consultar lo vendido desde la última compra de saldo.');
 }
 
-$consulta = mysqli_prepare($conn, "SELECT fecha, tipo, concepto, cantidad, importe, origen, fecha_estimada
+$consulta = mysqli_prepare($conn, "SELECT fecha, tipo, concepto, cantidad, importe, origen, fecha_estimada, id
     FROM ($origenes) AS recargas ORDER BY fecha DESC, concepto LIMIT 500");
 if (!$consulta || !mysqli_stmt_bind_param($consulta, 'ssss', $inicio, $fin, $inicio, $fin) ||
     !mysqli_stmt_execute($consulta) ||
-    !mysqli_stmt_bind_result($consulta, $fecha, $tipo, $concepto, $cantidad, $importe, $origen, $fechaEstimada)) {
+    !mysqli_stmt_bind_result($consulta, $fecha, $tipo, $concepto, $cantidad, $importe, $origen, $fechaEstimada, $idMovimiento)) {
     $error = $consulta ? mysqli_stmt_error($consulta) : mysqli_error($conn);
     error_log('No fue posible consultar el detalle de recargas: ' . $error);
     if ($consulta) mysqli_stmt_close($consulta);
@@ -86,7 +86,7 @@ while (mysqli_stmt_fetch($consulta)) {
     $operaciones[] = array(
         'fecha' => $fecha, 'tipo' => $tipo, 'concepto' => $concepto,
         'cantidad' => $cantidad, 'importe' => $importe, 'origen' => $origen,
-        'fecha_estimada' => (int) $fechaEstimada
+        'fecha_estimada' => (int) $fechaEstimada, 'id' => (int) $idMovimiento
     );
 }
 if (mysqli_stmt_errno($consulta) !== 0) {
@@ -101,7 +101,7 @@ $mensaje = isset($_SESSION['recarga_mensaje']) && is_array($_SESSION['recarga_me
 unset($_SESSION['recarga_mensaje']);
 $escapar = function ($valor) { return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8'); };
 $dinero = function ($valor) { return '$' . number_format((float) $valor, 2, '.', ','); };
-include_once __DIR__ . '/encabezado.php';
+include_once __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="movimiento-page">
   <section class="movimiento-hero">
@@ -157,14 +157,20 @@ include_once __DIR__ . '/encabezado.php';
     <div class="movimiento-panel-titulo">
       <div><h2>Registrar operación</h2><p>Las ventas se muestran por separado y las compras de saldo se incluyen en los gastos del registro diario.</p></div>
     </div>
-    <form action="guardarMovimiento.php" method="post" class="movimiento-formulario recargas-formulario">
+    <form action="acciones/guardarMovimiento.php" method="post" class="movimiento-formulario recargas-formulario">
       <input type="hidden" name="token_csrf" value="<?= $escapar(token_csrf()) ?>">
       <input type="hidden" name="origen_formulario" value="recargas">
       <input type="hidden" name="categoria" value="Recargas">
       <div><label for="recarga-fecha">Fecha</label><input id="recarga-fecha" class="form-control" type="date" name="fecha" value="<?= $escapar($hoy->format('Y-m-d')) ?>" required></div>
       <div><label for="recarga-tipo">Operación</label><select id="recarga-tipo" class="form-control" name="tipo" required><option value="ingreso">Venta a cliente</option><option value="gasto">Compra de saldo</option></select></div>
-      <div class="movimiento-formulario-concepto"><label for="recarga-concepto">Concepto</label><input id="recarga-concepto" class="form-control" type="text" name="concepto" maxlength="150" required></div>
-      <div><label for="recarga-cantidad">Cantidad <span>(opcional)</span></label><input id="recarga-cantidad" class="form-control" type="number" name="cantidad" min="0" step="0.01" value="0"></div>
+      <div class="movimiento-formulario-concepto"><label for="recarga-concepto">Concepto</label>
+        <select id="recarga-compania" class="form-control" name="concepto" required>
+          <?php foreach (array('Telcel', 'Movistar', 'AT&T', 'Unefon', 'Bait', 'Virgin Mobile', 'Weex', 'Pillofon', 'Otra') as $compania) { ?>
+          <option value="<?= $escapar($compania) ?>"><?= $escapar($compania) ?></option>
+          <?php } ?>
+        </select>
+        <input id="recarga-concepto" class="form-control" type="text" name="concepto" maxlength="150" required hidden disabled>
+      </div>
       <div><label for="recarga-importe">Importe ($)</label><input id="recarga-importe" class="form-control" type="number" name="importe" min="0.01" step="0.01" required></div>
       <div class="movimiento-formulario-accion"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Guardar</button></div>
     </form>
@@ -173,8 +179,8 @@ include_once __DIR__ . '/encabezado.php';
   <section class="movimiento-panel movimiento-tabla-panel">
     <div class="movimiento-panel-titulo"><div><h2>Detalle de recargas</h2><p>Incluye operaciones manuales, importadas y registradas en ventas.</p></div><span class="movimiento-contador"><?= count($operaciones) ?> registros</span></div>
     <div class="table-responsive">
-      <table class="table movimiento-tabla">
-        <thead><tr><th>Fecha</th><th>Operación</th><th>Concepto</th><th>Cantidad</th><th>Importe</th><th>Origen</th></tr></thead>
+      <table id="tabla-recargas" class="table movimiento-tabla" style="width:100%">
+        <thead><tr><th>Fecha</th><th>Operación</th><th>Concepto</th><th>Cantidad</th><th>Importe</th><th>Origen</th><th>Acciones</th></tr></thead>
         <tbody>
           <?php foreach ($operaciones as $operacion) { ?>
           <tr>
@@ -184,13 +190,53 @@ include_once __DIR__ . '/encabezado.php';
             <td><?= number_format((float) $operacion['cantidad'], 2, '.', ',') ?></td>
             <td><?= $dinero($operacion['importe']) ?></td>
             <td><?= $escapar($operacion['origen']) ?></td>
+            <td>
+              <?php if ($operacion['id'] > 0) { ?>
+              <button type="button" class="btn btn-sm btn-primary recarga-editar" title="Editar"
+                data-id="<?= (int) $operacion['id'] ?>" data-fecha="<?= $escapar(date('Y-m-d', strtotime($operacion['fecha']))) ?>"
+                data-tipo="<?= $escapar($operacion['tipo']) ?>" data-concepto="<?= $escapar($operacion['concepto']) ?>"
+                data-cantidad="<?= $escapar($operacion['cantidad']) ?>" data-importe="<?= $escapar($operacion['importe']) ?>"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+              <form action="acciones/eliminarRecarga.php" method="post" class="d-inline recarga-eliminar" data-confirmar="¿Deseas eliminar esta operación? Esta acción no se puede deshacer.">
+                <input type="hidden" name="token_csrf" value="<?= $escapar(token_csrf()) ?>">
+                <input type="hidden" name="id" value="<?= (int) $operacion['id'] ?>">
+                <input type="hidden" name="desde" value="<?= $escapar($desde) ?>">
+                <input type="hidden" name="hasta" value="<?= $escapar($hasta) ?>">
+                <button type="submit" class="btn btn-sm btn-danger" title="Eliminar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+              </form>
+              <?php } else { ?><small>Se edita en Ventas</small><?php } ?>
+            </td>
           </tr>
           <?php } ?>
-          <?php if (!$operaciones) { ?><tr><td colspan="6">No hay operaciones en este periodo.</td></tr><?php } ?>
         </tbody>
       </table>
     </div>
     <?php if ($cantidadOperaciones > 500) { ?><p class="movimiento-limite">Se muestran las 500 operaciones más recientes. Ajusta el rango para consultar un periodo menor.</p><?php } ?>
   </section>
 </main>
-<?php include_once __DIR__ . '/footer.php'; ?>
+
+<div class="modal fade" id="modal-editar-recarga" tabindex="-1" aria-labelledby="modal-editar-recarga-titulo" aria-hidden="true">
+  <div class="modal-dialog">
+    <form class="modal-content" action="acciones/editarRecarga.php" method="post">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-editar-recarga-titulo">Editar operación</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" data-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="token_csrf" value="<?= $escapar(token_csrf()) ?>">
+        <input type="hidden" name="id" id="editar-recarga-id">
+        <input type="hidden" name="desde" value="<?= $escapar($desde) ?>">
+        <input type="hidden" name="hasta" value="<?= $escapar($hasta) ?>">
+        <div class="mb-2"><label for="editar-recarga-fecha">Fecha</label><input id="editar-recarga-fecha" class="form-control" type="date" name="fecha" required></div>
+        <div class="mb-2"><label for="editar-recarga-tipo">Operación</label><select id="editar-recarga-tipo" class="form-control" name="tipo" required><option value="ingreso">Venta a cliente</option><option value="gasto">Compra de saldo</option></select></div>
+        <div class="mb-2"><label for="editar-recarga-concepto">Concepto</label><input id="editar-recarga-concepto" class="form-control" type="text" name="concepto" maxlength="150" required></div>
+        <div class="mb-2"><label for="editar-recarga-cantidad">Cantidad</label><input id="editar-recarga-cantidad" class="form-control" type="number" name="cantidad" min="0" step="0.01"></div>
+        <div class="mb-2"><label for="editar-recarga-importe">Importe ($)</label><input id="editar-recarga-importe" class="form-control" type="number" name="importe" min="0.01" step="0.01" required></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+<?php include_once __DIR__ . '/includes/footer.php'; ?>

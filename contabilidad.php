@@ -1,17 +1,23 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/contabilidad_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/contabilidad_db.php';
 mysqli_report(MYSQLI_REPORT_OFF);
 try {
     $ventasPatricia = consultarVentasPatricia($conn);
+    prepararFechasAjustesContabilidad($conn);
+    $fechasAjustes = consultarFechasAjustesContabilidad($conn);
 } catch (RuntimeException $error) {
     error_log($error->getMessage());
     http_response_code(500);
     exit('No se pudo consultar la información de contabilidad.');
 }
-include_once 'encabezado.php';
+$mostrarFechaAjuste = function ($seccion) use ($fechasAjustes) {
+    $fecha = isset($fechasAjustes[$seccion]) ? $fechasAjustes[$seccion] : 'Sin fecha registrada';
+    return htmlspecialchars($fecha, ENT_QUOTES, 'UTF-8');
+};
+include_once 'includes/encabezado.php';
 ?>
 
 <main class="contabilidad-page">
@@ -45,7 +51,7 @@ include_once 'encabezado.php';
       <tbody>
         <tr>
 
-          <th scope="row">Patricia</th>
+          <th scope="row">Patricia <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(2) ?></small></th>
           <th class="cantidad">
             <?php
             echo '$' . number_format((float) $ventasPatricia, 2, '.', ',');
@@ -142,6 +148,7 @@ include_once 'encabezado.php';
         <tr>
           <th scope="row">
             Papelería
+            <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(5) ?></small>
           </th>
           <th class="cantidad">
             <?php
@@ -183,6 +190,7 @@ include_once 'encabezado.php';
         <tr>
           <th scope="row">
             Hojas
+            <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(6) ?></small>
           </th>
           <th class="cantidad">
             <?php
@@ -219,6 +227,7 @@ include_once 'encabezado.php';
         <tr>
           <th scope="row">
             Celular
+            <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(4) ?></small>
           </th>
           <th class="cantidad">
             <?php
@@ -260,6 +269,7 @@ include_once 'encabezado.php';
         <tr>
           <th scope="row">
             Negocio
+            <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(1) ?></small>
           </th>
           <th class="cantidad">
             <?php
@@ -379,6 +389,7 @@ include_once 'encabezado.php';
         <tr>
           <th scope="row">
             Impresión
+            <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(7) ?></small>
           </th>
           <th class="cantidad">
             <?php
@@ -469,4 +480,4 @@ include_once 'encabezado.php';
 
  </main>
 
-<?php include_once 'footer.php'; ?>
+<?php include_once 'includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/pedidos_db.php';
+require_once __DIR__ . '/includes/pedidos_db.php';
 
 function escaparPrepararListaPedido($valor)
 {
@@ -81,7 +81,7 @@ if (!$consultaDetalles->execute()) {
 $detalles = $consultaDetalles->get_result()->fetch_all(MYSQLI_ASSOC);
 $consultaDetalles->close();
 
-include __DIR__ . '/encabezado.php';
+include __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="pedido-page">
   <section class="pedido-panel">
@@ -121,4 +121,4 @@ include __DIR__ . '/encabezado.php';
     </div>
   </section>
 </main>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

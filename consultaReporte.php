@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -18,7 +18,7 @@ if (!usuario_es_administrador() && $_POST['tabla'] !== 'notas') {
   exit('No tienes permiso para consultar este reporte.');
 }
 
-include_once 'conexion.php';
+include_once 'includes/conexion.php';
 
 if (!$conn) {
   http_response_code(500);

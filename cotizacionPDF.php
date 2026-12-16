@@ -1,9 +1,9 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/cotizaciones_db.php';
+require_once __DIR__ . '/includes/cotizaciones_db.php';
 require_once __DIR__ . '/dompdf/autoload.inc.php';
-require_once __DIR__ . '/comercial_pdf.php';
+require_once __DIR__ . '/includes/comercial_pdf.php';
 
 use Dompdf\Dompdf;
 

@@ -1,0 +1,558 @@
+.facturacion-page {
+    width: min(1500px, calc(100% - 32px));
+    margin: 28px auto 48px;
+    color: #23384D;
+}
+
+.facturacion-hero,
+.facturacion-panel-heading,
+.facturacion-resumen-acciones,
+.facturacion-importar-form {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.facturacion-hero {
+    margin-bottom: 22px;
+    padding: 26px 30px;
+    border-radius: 16px;
+    color: #F7FBFF;
+    background: linear-gradient(120deg, #10243A, #1B5267);
+    box-shadow: 0 10px 24px rgba(16, 36, 58, 0.14);
+}
+
+.facturacion-eyebrow,
+.facturacion-panel-kicker {
+    display: block;
+    margin-bottom: 5px;
+    color: #55D3D3;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.facturacion-hero h1 {
+    margin: 0 0 7px;
+    color: #FFF;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 700;
+}
+
+.facturacion-hero p,
+.facturacion-panel-heading p {
+    margin: 0;
+    color: #D5E4ED;
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+.facturacion-ejercicio {
+    min-width: 235px;
+}
+
+.facturacion-ejercicio > label,
+.facturacion-importar-form > label,
+.facturacion-resumen-acciones > label {
+    display: block;
+    margin-bottom: 6px;
+    color: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.facturacion-ejercicio > div {
+    display: flex;
+    gap: 8px;
+}
+
+.facturacion-ejercicio .form-control {
+    min-width: 112px;
+}
+
+.facturacion-ejercicio small {
+    display: block;
+    margin-top: 6px;
+    color: #C4DAE4;
+    font-size: 0.68rem;
+}
+
+.facturacion-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 6px;
+    border: 1px solid #E0E8EF;
+    border-radius: 12px;
+    background: #FFF;
+}
+
+.facturacion-pestanas[hidden],
+.facturacion-page [role="tabpanel"][hidden] {
+    display: none;
+}
+
+.facturacion-pestanas button {
+    flex: 1 1 180px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    color: #526B7E;
+    background: transparent;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.facturacion-pestanas button i {
+    margin-right: 6px;
+    font-size: inherit;
+}
+
+.facturacion-pestanas button:hover,
+.facturacion-pestanas button[aria-selected="true"] {
+    color: #FFF;
+    background: #126B7A;
+}
+
+.facturacion-pestanas button:focus-visible {
+    outline: 3px solid #16828A;
+    outline-offset: 2px;
+}
+
+.facturacion-indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 0 0 10px;
+}
+
+.facturacion-indicadores article {
+    display: flex;
+    min-height: 126px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 18px 20px;
+    border: 1px solid #E1E9F0;
+    border-radius: 12px;
+    background: #FFF;
+    box-shadow: 0 4px 14px rgba(27, 57, 82, 0.05);
+}
+
+.facturacion-indicadores article span {
+    color: #627587;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.facturacion-indicadores article strong {
+    color: #173A55;
+    font-size: 1.28rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.facturacion-indicadores article small {
+    color: #8091A0;
+    font-size: 0.66rem;
+}
+
+.facturacion-indicadores .facturacion-indicador-positivo {
+    border-color: #B8E5D2;
+    background: #F2FBF7;
+}
+
+.facturacion-indicadores .facturacion-indicador-negativo {
+    border-color: #F1C6BF;
+    background: #FFF7F5;
+}
+
+.facturacion-indicador-positivo strong {
+    color: #08744C !important;
+}
+
+.facturacion-indicador-negativo strong,
+.facturacion-texto-negativo {
+    color: #B33325 !important;
+}
+
+.facturacion-aviso {
+    margin: 0 0 22px;
+    color: #6C7E8C;
+    font-size: 0.7rem;
+}
+
+.facturacion-panel {
+    margin: 0 0 22px;
+    padding: 22px;
+    border: 1px solid #E0E8EF;
+    border-radius: 14px;
+    background: #FFF;
+    box-shadow: 0 5px 18px rgba(27, 57, 82, 0.055);
+}
+
+.facturacion-panel-heading {
+    margin-bottom: 18px;
+}
+
+.facturacion-panel-heading h2 {
+    margin: 0 0 5px;
+    color: #173A55;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.facturacion-panel-heading p {
+    color: #6F8191;
+    font-size: 0.74rem;
+}
+
+.facturacion-panel-icon {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #0D7581;
+    background: #E5F7F6;
+}
+
+.facturacion-panel-icon i {
+    font-size: 1.1rem;
+}
+
+.facturacion-panel-kicker {
+    margin-bottom: 4px;
+    color: #16828A;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+}
+
+.facturacion-tabla {
+    width: 100%;
+    margin: 0;
+    color: #334B60;
+    font-size: 0.69rem;
+    vertical-align: middle;
+}
+
+.facturacion-tabla thead th {
+    border-bottom: 1px solid #DCE6ED;
+    color: #5B7183;
+    background: #F4F8FA;
+    font-size: 0.64rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.facturacion-tabla td,
+.facturacion-tabla th {
+    padding: 10px 9px;
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.facturacion-tabla tbody th {
+    font-weight: 700;
+}
+
+.facturacion-tabla tbody th a {
+    color: #126B7A;
+    font-size: inherit;
+    text-decoration: none;
+}
+
+.facturacion-tabla tbody th a:hover {
+    text-decoration: underline;
+}
+
+.facturacion-tabla tfoot th,
+.facturacion-tabla tfoot td {
+    border-top: 2px solid #CAD8E2;
+    color: #153B55;
+    background: #F6F9FB;
+    font-weight: 700;
+}
+
+.facturacion-resumen-campo {
+    min-width: 90px;
+    width: 100px;
+    padding: 5px 7px;
+    font-size: 0.69rem;
+}
+
+.facturacion-resumen-acciones {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    margin: 16px 0 8px;
+}
+
+.facturacion-resumen-acciones > label {
+    margin: 0;
+    color: #425B70;
+}
+
+.facturacion-resumen-acciones .form-control {
+    width: 170px;
+}
+
+.facturacion-tabla-nota {
+    color: #708391;
+    font-size: 0.67rem;
+}
+
+.facturacion-importar-form {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.facturacion-importar-form > label {
+    margin: 0;
+    color: #425B70;
+}
+
+.facturacion-importar-form .form-control {
+    width: auto;
+    min-width: 180px;
+    max-width: 100%;
+    font-size: 0.72rem;
+}
+
+.facturacion-importar-form small {
+    flex-basis: 100%;
+    color: #708391;
+    font-size: 0.68rem;
+}
+
+.facturacion-periodo {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    margin: 0 0 18px;
+    padding: 4px 2px 10px;
+}
+
+.facturacion-periodo a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid #D9E4EB;
+    border-radius: 20px;
+    color: #526B7E;
+    background: #FFF;
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.facturacion-periodo a span {
+    display: inline-flex;
+    min-width: 19px;
+    height: 19px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #0F6571;
+    background: #E6F5F5;
+    font-size: 0.6rem;
+}
+
+.facturacion-periodo a.active,
+.facturacion-periodo a:hover {
+    border-color: #126B7A;
+    color: #FFF;
+    background: #126B7A;
+}
+
+.facturacion-periodo a.active span,
+.facturacion-periodo a:hover span {
+    color: #126B7A;
+    background: #FFF;
+}
+
+.facturacion-formularios {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.facturacion-formulario {
+    padding: 18px;
+    border: 1px solid #E0E8EF;
+    border-radius: 12px;
+    background: #FBFCFD;
+}
+
+.facturacion-formulario h3,
+.facturacion-detalle-grupo h3 {
+    margin: 0 0 14px;
+    color: #153B55;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.facturacion-formulario h3 i {
+    margin-right: 5px;
+    color: #16828A;
+}
+
+.facturacion-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.facturacion-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: #50677A;
+    font-size: 0.67rem;
+    font-weight: 700;
+}
+
+.facturacion-form-grid .form-control {
+    min-width: 0;
+    padding: 7px 9px;
+    font-size: 0.72rem;
+    font-weight: 400;
+}
+
+.facturacion-formulario > .btn,
+.facturacion-resumen-acciones > .btn,
+.facturacion-importar-form > .btn {
+    font-size: 0.72rem;
+}
+
+.facturacion-detalle-grupo {
+    margin-top: 22px;
+}
+
+.facturacion-detalle-grupo h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.facturacion-detalle-grupo h3 span {
+    display: inline-flex;
+    min-width: 22px;
+    height: 22px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #126B7A;
+    background: #E6F5F5;
+    font-size: 0.65rem;
+}
+
+.facturacion-tabla-detalle {
+    min-width: 920px;
+}
+
+.facturacion-tabla-detalle form {
+    margin: 0;
+}
+
+.facturacion-tabla-detalle .btn {
+    font-size: 0.68rem;
+}
+
+.facturacion-vacio {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed #CDD9E2;
+    border-radius: 10px;
+    color: #718392;
+    background: #FAFCFD;
+    font-size: 0.76rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .facturacion-formularios {
+        grid-template-columns: 1fr;
+    }
+
+    .facturacion-tabla-resumen {
+        min-width: 1100px;
+    }
+}
+
+@media (max-width: 620px) {
+    .facturacion-page {
+        width: min(100% - 20px, 1500px);
+        margin-top: 16px;
+    }
+
+    .facturacion-hero {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .facturacion-ejercicio {
+        min-width: 0;
+    }
+
+    .facturacion-panel {
+        padding: 16px 12px;
+    }
+
+    .facturacion-resumen-acciones {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .facturacion-resumen-acciones .form-control {
+        width: 100%;
+    }
+
+    .facturacion-formulario {
+        padding: 14px 11px;
+    }
+}
+
+@media (max-width: 420px) {
+    .facturacion-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Texto blanco en todas las zonas oscuras del encabezado */
+.facturacion-hero,
+.facturacion-hero h1,
+.facturacion-hero p,
+.facturacion-eyebrow,
+.facturacion-ejercicio,
+.facturacion-ejercicio label,
+.facturacion-ejercicio small {
+    color: #FFF !important;
+}
+
+.facturacion-ejercicio input[type="number"],
+.facturacion-ejercicio input[type="number"]::placeholder {
+    width: 112px;
+    min-width: 112px;
+    max-width: 112px;
+    height: 38px;
+    border-color: rgba(255, 255, 255, 0.72) !important;
+    background-color: rgba(8, 36, 58, 0.72) !important;
+    color: #FFF !important;
+    -webkit-text-fill-color: #FFF;
+}
+
+.facturacion-panel-heading h2 {
+    color: #FFF !important;
+}

@@ -1,10 +1,10 @@
 <?php
 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/notas_servicios.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/notas_servicios.php';
 require_once __DIR__ . '/dompdf/autoload.inc.php';
 
 use Dompdf\Dompdf;

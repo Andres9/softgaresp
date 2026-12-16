@@ -2,7 +2,7 @@
 
 $(document).ready(function () {
 
-    $('#tablaclientes,#tablaventas,#myTable,#myTable2,#tablacontabilidad,#tabla-catalogo-servicios').DataTable({
+    $('#tablaclientes,#tablaventas,#myTable,#myTable2,#tablacontabilidad,#tabla-catalogo-servicios,#tabla-notas-cliente').DataTable({
         language:{
             "processing": "Procesando...",
             "lengthMenu": "Mostrar _MENU_ registros",
@@ -248,6 +248,23 @@ $(document).ready(function () {
             "infoThousands": "."
         },
         responsive: true,
+        footerCallback: function () {
+            var tabla = this.api();
+            if (tabla.table().node().id !== 'tabla-notas-cliente') {
+                return;
+            }
+
+            [7, 11, 12, 13, 14].forEach(function (indice) {
+                var total = tabla.column(indice, { search: 'applied' }).data().reduce(function (suma, valor) {
+                    var importe = parseFloat(String(valor).replace(/[^0-9.-]/g, ''));
+                    return suma + (isNaN(importe) ? 0 : importe);
+                }, 0);
+                $(tabla.column(indice).footer()).text('$' + total.toLocaleString('es-MX', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }));
+            });
+        },
 
     });
 

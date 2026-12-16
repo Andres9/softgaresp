@@ -1,12 +1,13 @@
 <?php
 date_default_timezone_set('America/Mexico_City');
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/cierres_mensuales_db.php';
-require_once __DIR__ . '/movimientos_db.php';
-require_once __DIR__ . '/contabilidad_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/cierres_mensuales_db.php';
+require_once __DIR__ . '/includes/movimientos_db.php';
+require_once __DIR__ . '/includes/contabilidad_db.php';
+require_once __DIR__ . '/includes/inventario_db.php';
 
 if (!$conn) {
     error_log('No fue posible conectar con la base de datos para cargar los cierres mensuales.');
@@ -38,6 +39,10 @@ try {
     $cierres = listarCierresMensuales($conn);
     $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
     $importePatricia = consultarImportePatriciaCierre($conn);
+    $inventarioActual = validarImporteCierreMensual(consultarValorInventarioActual($conn));
+    if ($inventarioActual === null) {
+        throw new RuntimeException('El valor actual del inventario supera el límite permitido para el cierre.');
+    }
 } catch (RuntimeException $error) {
     error_log($error->getMessage());
     http_response_code(500);
@@ -90,10 +95,10 @@ foreach ($cuentasCierre as $cuenta) {
 $valoresCierre = array(
     'local_adeudo_ganancia' => $cierre ? $cierre['local_adeudo_ganancia'] : '0.00',
     'local_ganancia' => $cierre ? $cierre['local_ganancia'] : '0.00',
-    'inventario_actual' => $cierre ? $cierre['inventario_actual'] : '0.00',
+    'inventario_actual' => $inventarioActual,
     'inventario_deuda' => $cierre ? $cierre['inventario_deuda'] : '0.00'
 );
-include_once __DIR__ . '/encabezado.php';
+include_once __DIR__ . '/includes/encabezado.php';
 ?>
 
 <main class="movimiento-page cierre-mensual-page">
@@ -122,6 +127,17 @@ include_once __DIR__ . '/encabezado.php';
   <?php } ?>
 
   <section class="movimiento-panel cierre-selector">
+    <div class="cierre-selector-heading">
+      <span class="cierre-selector-icono"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
+      <div>
+        <h2>Periodo a trabajar</h2>
+        <p>Selecciona un mes para capturar o revisar su información financiera.</p>
+      </div>
+      <span class="cierre-estado <?= $cierre ? 'cierre-estado-guardado' : 'cierre-estado-pendiente' ?>">
+        <i class="fa-solid <?= $cierre ? 'fa-circle-check' : 'fa-circle-exclamation' ?>" aria-hidden="true"></i>
+        <?= $cierre ? 'Cierre guardado' : 'Pendiente de captura' ?>
+      </span>
+    </div>
     <form method="get" action="cierre_mensual.php">
       <div>
         <label for="cierre-mes">Periodo del cierre</label>
@@ -136,7 +152,7 @@ include_once __DIR__ . '/encabezado.php';
     <span></span>
     <button type="button" class="btn btn-sm btn-outline-secondary" id="cierre-descartar-borrador" hidden>Descartar borrador</button>
   </div>
-  <form action="guardarCierreMensual.php" method="post" class="cierre-formulario"
+  <form action="acciones/guardarCierreMensual.php" method="post" class="cierre-formulario"
     data-borrador-clave="<?= $escaparCierre(hash('sha256', strtolower(trim($_SESSION['usuario'])))) ?>-<?= $escaparCierre($mes) ?>"
     data-borrador-guardado="<?= $escaparCierre(isset($mensajeCierre['borrador_guardado']) ? $mensajeCierre['borrador_guardado'] : '') ?>">
     <input type="hidden" name="token_csrf" value="<?= $escaparCierre(token_csrf()) ?>">
@@ -279,7 +295,7 @@ include_once __DIR__ . '/encabezado.php';
       </div>
       <div class="cierre-inventario-campos">
         <label for="cierre-inventario-actual">Inventario actual
-          <div class="cierre-importe-input"><span>$</span><input id="cierre-inventario-actual" class="form-control" type="number" name="inventario_actual" min="0" step="0.01" value="<?= $escaparCierre($valoresCierre['inventario_actual']) ?>" required data-calculo="inventario-actual"></div>
+          <div class="cierre-importe-input"><span>$</span><input id="cierre-inventario-actual" class="form-control" type="number" name="inventario_actual" min="0" step="0.01" value="<?= $escaparCierre($valoresCierre['inventario_actual']) ?>" required readonly data-calculo="inventario-actual"></div>
         </label>
         <label for="cierre-inventario-deuda">Deuda
           <div class="cierre-importe-input"><span>$</span><input id="cierre-inventario-deuda" class="form-control" type="number" name="inventario_deuda" min="0" step="0.01" value="<?= $escaparCierre($valoresCierre['inventario_deuda']) ?>" required data-calculo="inventario-deuda"></div>
@@ -333,4 +349,4 @@ include_once __DIR__ . '/encabezado.php';
   </section>
 </main>
 
-<?php include_once __DIR__ . '/footer.php'; ?>
+<?php include_once __DIR__ . '/includes/footer.php'; ?>

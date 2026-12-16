@@ -1,11 +1,11 @@
 <?php 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 header('Cache-Control: no-store, private');
-include('conexion.php');
-require_once __DIR__ . '/notas_recepcion.php';
+include('includes/conexion.php');
+require_once __DIR__ . '/includes/notas_recepcion.php';
 prepararRecepcionNotas($conn);
-require_once __DIR__ . '/notas_servicios.php';
+require_once __DIR__ . '/includes/notas_servicios.php';
 prepararServiciosNota($conn);
 
 $idNota = isset($_GET['updNotas']) ? filter_var($_GET['updNotas'], FILTER_VALIDATE_INT) : false;
@@ -79,7 +79,7 @@ if (canalSeguroNota()) {
 
 
 <div id="registro" class="container">
-  <form action="actualizarNotas.php" method="post" class="nota-formulario">
+  <form action="acciones/actualizarNotas.php" method="post" class="nota-formulario">
     <input type="hidden" name="token_csrf" value="<?= htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8') ?>">
     <div class="row">
       <div class="col-12 col-sm-12">
@@ -144,11 +144,11 @@ if (canalSeguroNota()) {
       </div>
     </div>
 
-    <?php include __DIR__ . '/nota_equipos_formulario.php'; ?>
+    <?php include __DIR__ . '/app/Views/nota_equipos_formulario.php'; ?>
 
-    <?php include __DIR__ . '/nota_recepcion_formulario.php'; ?>
+    <?php include __DIR__ . '/app/Views/nota_recepcion_formulario.php'; ?>
 
-    <?php include __DIR__ . '/nota_servicios_formulario.php'; ?>
+    <?php include __DIR__ . '/app/Views/nota_servicios_formulario.php'; ?>
 
     <fieldset>
       <legend>Estado del equipo</legend>

@@ -1,11 +1,12 @@
 <?php
 $mostrarGraficosEnReportes = defined('SOFTGARESP_REPORTE_GRAFICOS_VENTAS');
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/ventas_db.php';
+require_once __DIR__ . '/includes/ventas_db.php';
+require_once __DIR__ . '/includes/inventario_db.php';
 if (!$mostrarGraficosEnReportes) {
-  include_once 'encabezado.php';
+  include_once __DIR__ . '/includes/encabezado.php';
 }
 
 if (!$conn) {
@@ -15,7 +16,7 @@ if (!$conn) {
 }
 
 if ($mostrarGraficosEnReportes) {
-require_once __DIR__ . '/notas_servicios.php';
+require_once __DIR__ . '/includes/notas_servicios.php';
 prepararResumenServiciosNota($conn);
 $inicioSemana = (new DateTimeImmutable('today'))->modify('monday this week');
 $finSemana = $inicioSemana->modify('+7 days');
@@ -665,7 +666,18 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
 ?>
 
 <?php if (!$mostrarGraficosEnReportes) { ?>
-  <section>
+  <section class="ventas-page ventas-operacion">
+    <header class="ventas-operacion-encabezado">
+      <div>
+        <span>Operación diaria</span>
+        <h1>Punto de venta</h1>
+      </div>
+      <div class="ventas-operacion-fecha" aria-label="Fecha actual">
+        <i class="fa-solid fa-calendar-day" aria-hidden="true"></i>
+        <span><?= date('d/m/Y') ?></span>
+      </div>
+    </header>
+
     <div class="seccion reportes-resumen">
       <article class="reportes-resumen-card reportes-resumen-card-total">
         <div class="reportes-resumen-cabecera">
@@ -693,9 +705,12 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
       </article>
     </div>
 
-    <div class="row">
-      <div class="col-md-6">
-        <h2>Registro Ventas</h2>
+    <div class="row ventas-operacion-layout">
+      <div class="col-md-6 ventas-operacion-panel ventas-formulario-panel">
+        <div class="ventas-panel-cabecera">
+          <h2>Registro Ventas</h2>
+          <span>Venta activa</span>
+        </div>
         <div id="registro" class="container">
           <?php
           $borradorVenta = isset($_SESSION['venta_borrador']) ? $_SESSION['venta_borrador'] : array();
@@ -711,8 +726,16 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
             exit('No se pudieron cargar las secciones de ventas.');
           }
           $seccionesVenta = mysqli_fetch_all($resultadoSecciones, MYSQLI_ASSOC);
+          $inventarioVenta = array();
+          try {
+            prepararInventario($conn);
+            $resultadoInventario = mysqli_query($conn, 'SELECT id_producto, codigo, nombre, precio_venta, precio_costo, existencia FROM inventario_productos WHERE activo = 1 ORDER BY nombre');
+            $inventarioVenta = $resultadoInventario ? mysqli_fetch_all($resultadoInventario, MYSQLI_ASSOC) : array();
+          } catch (RuntimeException $errorInventario) {
+            error_log($errorInventario->getMessage());
+          }
           $escaparVenta = function ($valor) { return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8'); };
-          $mostrarProductoVenta = function ($indice, $producto) use ($seccionesVenta, $escaparVenta) {
+          $mostrarProductoVenta = function ($indice, $producto) use ($seccionesVenta, $inventarioVenta, $escaparVenta) {
             $valor = function ($campo, $defecto = '') use ($producto, $escaparVenta) {
               return $escaparVenta(isset($producto[$campo]) && is_scalar($producto[$campo]) ? $producto[$campo] : $defecto);
             };
@@ -720,6 +743,20 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
             <fieldset class="border rounded p-3 mb-3 venta-producto">
               <legend class="float-none w-auto px-2 fs-6">Producto</legend>
               <div class="row">
+                <?php if ($inventarioVenta) { ?>
+                <div class="col-12">
+                  <label class="w-100">Producto del inventario (opcional)</label>
+                  <select name="productos[<?= $indice ?>][id_producto]" class="select venta-inventario">
+                    <option value="">Venta libre (sin inventario)</option>
+                    <?php foreach ($inventarioVenta as $itemInventario) { ?>
+                      <option value="<?= (int) $itemInventario['id_producto'] ?>"
+                        data-nombre="<?= $escaparVenta($itemInventario['nombre']) ?>" data-precio="<?= $escaparVenta($itemInventario['precio_venta']) ?>"
+                        data-costo="<?= $escaparVenta($itemInventario['precio_costo']) ?>" data-existencia="<?= (int) $itemInventario['existencia'] ?>"
+                        <?= isset($producto['id_producto']) && is_scalar($producto['id_producto']) && (string) $producto['id_producto'] === (string) $itemInventario['id_producto'] ? 'selected' : '' ?>><?= $escaparVenta($itemInventario['codigo'] . ' - ' . $itemInventario['nombre'] . ' (existencia: ' . $itemInventario['existencia'] . ')') ?></option>
+                    <?php } ?>
+                  </select>
+                </div>
+                <?php } ?>
                 <div class="col-md-2 col-xs-12">
                   <label>Cant.
                     <input type="number" min="1" max="2147483647" step="1" required name="productos[<?= $indice ?>][cantidad]" value="<?= $valor('cantidad', '1') ?>" class="form-control venta-cantidad">
@@ -766,32 +803,44 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
           ?>
           <?php if ($errorVenta !== '') { ?><div class="alert alert-danger" role="alert"><?= $escaparVenta($errorVenta) ?></div><?php } ?>
           <?php if ($mensajeVenta !== '') { ?><div class="alert alert-success" role="status"><?= $escaparVenta($mensajeVenta) ?></div><?php } ?>
-          <form action="functions.php" method="post" id="formulario-venta">
+          <form action="acciones/functions.php" method="post" id="formulario-venta">
             <input type="hidden" name="token_csrf" value="<?= $escaparVenta(token_csrf()) ?>">
             <div id="productos-venta">
               <?php foreach (array_values($productosVenta) as $indice => $producto) { $mostrarProductoVenta($indice, is_array($producto) ? $producto : array()); } ?>
             </div>
             <template id="plantilla-producto-venta"><?php $mostrarProductoVenta('__INDEX__', array('cantidad' => '1')); ?></template>
-            <button type="button" id="agregar-producto-venta" class="btn btn-outline-primary mb-3">Añadir producto</button>
-            <div class="row">
-              <div class="col-md-4 col-xs-12">
-                <label>Facturar</label>
-                <select name="factura" class="select">
+            <button type="button" id="agregar-producto-venta" class="btn btn-outline-primary mb-3 ventas-agregar-boton">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>Añadir producto</span>
+            </button>
+            <div class="ventas-checkout-bar">
+              <div class="ventas-facturar">
+                <label for="venta-facturar">Facturar</label>
+                <select id="venta-facturar" name="factura" class="select">
                   <option value="no" <?= !isset($borradorVenta['factura']) || $borradorVenta['factura'] !== 'factura' ? 'selected' : '' ?>>No</option>
                   <option value="factura" <?= isset($borradorVenta['factura']) && $borradorVenta['factura'] === 'factura' ? 'selected' : '' ?>>Sí</option>
                 </select>
               </div>
-              <div class="col-md-8 col-xs-12"><label>Total de la venta</label><output id="total-venta" class="form-control">$0.00</output></div>
+              <div class="venta-total-panel">
+                <div>
+                  <span class="venta-total-etiqueta">Total de la venta</span>
+                  <output id="total-venta" class="venta-total-importe">$0.00</output>
+                </div>
+                <button type="submit" class="btn btn-primary ventas-registrar-boton">
+                  <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  <span>Registrar venta</span>
+                </button>
+              </div>
             </div>
-            <button type="submit" class="btn btn-primary mt-3">
-              <i class="fa-solid fa-floppy-disk"></i> Registrar
-            </button>
           </form>
         </div>
       </div>
 
-      <div class="col-md-6">
-        <h2>Movimientos</h2>
+      <div class="col-md-6 ventas-operacion-panel ventas-movimientos-panel">
+        <div class="ventas-panel-cabecera">
+          <h2>Movimientos</h2>
+          <span>Historial del día</span>
+        </div>
         <table id="tablaventas" class="display responsive nowrap" style="width: 100%">
           <thead>
             <tr>
@@ -2117,6 +2166,6 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
 <?php } ?>
 
 <?php if (!$mostrarGraficosEnReportes) { ?>
-  <?php include_once 'footer.php'; ?>
+  <?php include_once __DIR__ . '/includes/footer.php'; ?>
 </body>
 <?php } ?>

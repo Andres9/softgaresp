@@ -1,4 +1,4 @@
-<?php include_once 'encabezado.php'?>
+<?php include_once 'includes/encabezado.php'?>
 
   <section>
     <div class="seccion reportes-resumen">
@@ -24,7 +24,7 @@
       <div class="col-md-6">
         <h2>Registro Cliente</h2>
         <div id="registro" class="container">
-          <form action="registroClientes.php" method="post">
+          <form action="acciones/registroClientes.php" method="post">
             <div class="row" style="display:none">
               <label for="">Fecha Registro</label>
               <input type="datetime" name="fechaRegistro" value="<?php echo $fecha_actual ?>" class="form-control">
@@ -121,4 +121,4 @@
 
   </section>
 
-  <?php include_once 'footer.php'; ?>
+  <?php include_once 'includes/footer.php'; ?>

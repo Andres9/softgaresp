@@ -167,6 +167,14 @@
     text-align: left;
 }
 
+.contabilidad-fecha-ajuste {
+    display: block;
+    margin-top: 3px;
+    color: #6a7d8f;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
 .contabilidad-page .contabilidad-table tbody th:not([scope="row"]) {
     color: #304c63;
     font-weight: 500;

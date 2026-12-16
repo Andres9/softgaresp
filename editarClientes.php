@@ -1,7 +1,7 @@
 <?php 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-include('conexion.php');
+include('includes/conexion.php');
 
 if (isset($_GET['updCliente'])) $idCliente= $_GET['updCliente'];
 
@@ -41,7 +41,7 @@ $dataCliente     = mysqli_fetch_array($queryCliente);
 <body>
 <h2 style="  text-align: center;">Editar Cliente</h2>
         <div id="registro" class="container">
-            <form action="actualizarClientes.php" method="post">
+            <form action="acciones/actualizarClientes.php" method="post">
             <div class="col-12">
         <fieldset>
           <legend>ID Cliente</legend>

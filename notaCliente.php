@@ -1,9 +1,9 @@
 <?php
 header('Cache-Control: no-store, private');
-include_once 'encabezado.php';
-require_once __DIR__ . '/notas_recepcion.php';
+include_once 'includes/encabezado.php';
+require_once __DIR__ . '/includes/notas_recepcion.php';
 prepararRecepcionNotas($conn);
-require_once __DIR__ . '/notas_servicios.php';
+require_once __DIR__ . '/includes/notas_servicios.php';
 prepararResumenServiciosNota($conn);
 $notaMensaje = $_SESSION['nota_mensaje'] ?? '';
 unset($_SESSION['nota_mensaje']);
@@ -111,7 +111,7 @@ unset($_SESSION['nota_mensaje']);
       <div class="col-md-8">
         <h2>Registro Notas</h2>
         <div id="registro2" class="container">
-          <form action="registroNotas.php" method="post" class="nota-formulario">
+          <form action="acciones/registroNotas.php" method="post" class="nota-formulario">
             <input type="hidden" name="token_csrf" value="<?= htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8') ?>">
             <div class="row" style="display: none">
               <div class="col-12">
@@ -149,11 +149,11 @@ unset($_SESSION['nota_mensaje']);
               </div>
             </div>
 
-            <?php include __DIR__ . '/nota_equipos_formulario.php'; ?>
+            <?php include __DIR__ . '/app/Views/nota_equipos_formulario.php'; ?>
 
-            <?php include __DIR__ . '/nota_recepcion_formulario.php'; ?>
+            <?php include __DIR__ . '/app/Views/nota_recepcion_formulario.php'; ?>
 
-            <?php include __DIR__ . '/nota_servicios_formulario.php'; ?>
+            <?php include __DIR__ . '/app/Views/nota_servicios_formulario.php'; ?>
 
             <fieldset>
               <legend>Estado del equipo</legend>
@@ -215,7 +215,7 @@ unset($_SESSION['nota_mensaje']);
       <div class="col-md-4">
         <h2>Movimientos</h2>
         <noscript><p class="alert alert-warning">Activa JavaScript para confirmar la eliminación de notas.</p></noscript>
-        <table id="myTable" class="display responsive nowrap" style="width: 100%">
+        <table id="tabla-notas-cliente" class="display responsive nowrap" style="width: 100%">
           <thead>
             <tr>
               <th>ID</th>
@@ -277,7 +277,7 @@ unset($_SESSION['nota_mensaje']);
                   <a href="editarNotas.php?updNotas=<?= (int) $mostrar['id_nota'] ?>"><i class="fa-solid fa-pen"></i></a>
                 </td>
                 <td>
-                  <form action="eliminarNota.php" method="post" class="nota-eliminar">
+                  <form action="acciones/eliminarNota.php" method="post" class="nota-eliminar">
                     <input type="hidden" name="token_csrf" value="<?= escaparRecepcionHtml(token_csrf()) ?>">
                     <input type="hidden" name="id_nota" value="<?= (int) $mostrar['id_nota'] ?>">
                     <input type="hidden" name="origen" value="notaCliente">
@@ -289,6 +289,28 @@ unset($_SESSION['nota_mensaje']);
             }
             ?>
           </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Totales filtrados</th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+              <th></th>
+            </tr>
+          </tfoot>
         </table>
 </section>
 </div>
@@ -298,4 +320,4 @@ unset($_SESSION['nota_mensaje']);
 
 
 
-<?php include_once 'footer.php'; ?>
+<?php include_once 'includes/footer.php'; ?>

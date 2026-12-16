@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 
 date_default_timezone_set('America/Mexico_City');
@@ -19,7 +19,7 @@ if (isset($_GET['mes']) || isset($_GET['anio'])) {
 }
 
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/ventas_db.php';
+require_once __DIR__ . '/includes/ventas_db.php';
 require_once 'dompdf/autoload.inc.php';
 
 use Dompdf\Dompdf;

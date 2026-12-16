@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/ventas_db.php';
+require_once __DIR__ . '/includes/ventas_db.php';
 ?>
 
       <!-- SECCION DE VENTAS -->

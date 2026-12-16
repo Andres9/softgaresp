@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-include __DIR__ . '/encabezado.php';
+include __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="comercial-page">
   <section class="comercial-hero">
@@ -30,4 +30,4 @@ include __DIR__ . '/encabezado.php';
     </a>
   </div>
 </main>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/notas_servicios.php';
+require_once __DIR__ . '/includes/notas_servicios.php';
 prepararResumenServiciosNota($conn);
 $notaMensaje = $_SESSION['nota_mensaje'] ?? '';
 unset($_SESSION['nota_mensaje']);
@@ -131,7 +131,7 @@ $escaparNotaReporte = static function ($valor) {
               <a href="editarNotas.php?updNotas=<?= (int) $mostrar['id_nota'] ?>"><i class="fa-solid fa-pen"></i></a>
             </td>
             <td>
-              <form action="eliminarNota.php" method="post" class="nota-eliminar">
+              <form action="acciones/eliminarNota.php" method="post" class="nota-eliminar">
                 <input type="hidden" name="token_csrf" value="<?= $escaparNotaReporte(token_csrf()) ?>">
                 <input type="hidden" name="id_nota" value="<?= (int) $mostrar['id_nota'] ?>">
                 <input type="hidden" name="origen" value="reportesnotas">

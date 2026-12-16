@@ -1,10 +1,10 @@
 <?php
 date_default_timezone_set('America/Mexico_City');
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/conexion.php';
-require_once __DIR__ . '/movimientos_db.php';
+require_once __DIR__ . '/includes/conexion.php';
+require_once __DIR__ . '/includes/movimientos_db.php';
 
 if (!$conn) {
     error_log('No fue posible conectar con la base de datos para cargar los movimientos.');
@@ -172,7 +172,7 @@ $escaparMovimiento = function ($valor) {
     return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
 };
 
-include_once __DIR__ . '/encabezado.php';
+include_once __DIR__ . '/includes/encabezado.php';
 ?>
 
 <main class="movimiento-page">
@@ -274,7 +274,7 @@ include_once __DIR__ . '/encabezado.php';
         <p>Las ventas, notas de servicio e impresiones se consultan directamente de sus módulos. Registra las recargas en <a href="recargas.php">Recargas</a>.</p>
       </div>
     </div>
-    <form action="guardarMovimiento.php" method="post" class="movimiento-formulario">
+    <form action="acciones/guardarMovimiento.php" method="post" class="movimiento-formulario">
       <input type="hidden" name="token_csrf" value="<?= $escaparMovimiento(token_csrf()) ?>">
       <div>
         <label for="nuevo-movimiento-fecha">Fecha</label>
@@ -323,7 +323,7 @@ include_once __DIR__ . '/encabezado.php';
       </div>
       <span class="movimiento-importar-icono"><i class="fa-solid fa-file-import" aria-hidden="true"></i></span>
     </div>
-    <form action="importarMovimiento.php" method="post" enctype="multipart/form-data" class="movimiento-formulario-importar" onsubmit="return confirm('Se importarán los movimientos de las hojas mensuales. Los registros duplicados se omitirán. ¿Continuar?');">
+    <form action="acciones/importarMovimiento.php" method="post" enctype="multipart/form-data" class="movimiento-formulario-importar" data-confirmar="Se importarán los movimientos de las hojas mensuales. Los registros duplicados se omitirán. ¿Continuar?">
       <input type="hidden" name="token_csrf" value="<?= $escaparMovimiento(token_csrf()) ?>">
       <input class="form-control" type="file" name="archivo_excel" accept=".xlsx" required aria-label="Seleccionar libro Excel">
       <button class="btn btn-outline-primary" type="submit"><i class="fa-solid fa-upload" aria-hidden="true"></i> Importar XLSX</button>
@@ -378,4 +378,4 @@ include_once __DIR__ . '/encabezado.php';
   </section>
 </main>
 
-<?php include_once __DIR__ . '/footer.php'; ?>
+<?php include_once __DIR__ . '/includes/footer.php'; ?>

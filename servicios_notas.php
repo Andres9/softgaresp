@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-include __DIR__ . '/encabezado.php';
+include __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="comercial-page">
   <section class="comercial-hero">
@@ -14,6 +14,12 @@ include __DIR__ . '/encabezado.php';
   </section>
 
   <?php include __DIR__ . '/app/Views/notas_subnav.php'; ?>
+
+  <form action="buscar.php" method="get" class="d-flex gap-2 my-3" role="search">
+    <label for="busqueda-global" class="visually-hidden">Búsqueda global</label>
+    <input id="busqueda-global" type="search" name="q" class="form-control" placeholder="Buscar clientes, notas<?= usuario_es_administrador() ? ' o ventas' : '' ?>" minlength="2" maxlength="100" required>
+    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Buscar</button>
+  </form>
 
   <div class="comercial-opciones">
     <a class="comercial-opcion" href="notaCliente.php">
@@ -33,4 +39,4 @@ include __DIR__ . '/encabezado.php';
     </a>
   </div>
 </main>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

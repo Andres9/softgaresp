@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', function () {
   let conflictoBorrador = false;
   let almacenamientoDisponible = true;
   let tieneSeccionesRetiradas = false;
+  let confirmadoEnvio = false;
 
   const mensajeSeccionesRetiradas = ' El borrador incluye datos de movimientos o gastos que ya no se guardarán desde este formulario.';
 
@@ -214,7 +215,7 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
     Array.prototype.forEach.call(formulario.querySelectorAll('input:not([type="hidden"])'), function (input) {
-      if (!input.name.startsWith('items[') && typeof borrador.campos[input.name] === 'string') {
+      if (!input.name.startsWith('items[') && !input.readOnly && typeof borrador.campos[input.name] === 'string') {
         input.value = borrador.campos[input.name];
       }
     });
@@ -256,7 +257,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
       Array.prototype.forEach.call(formulario.querySelectorAll('input:not([type="hidden"])'), function (input) {
-        if (input.name && !input.name.startsWith('items[')) {
+        if (input.name && !input.name.startsWith('items[') && !input.readOnly) {
           borrador.campos[input.name] = input.value;
         }
       });
@@ -300,11 +301,20 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   formulario.addEventListener('submit', function (evento) {
-    if (tieneSeccionesRetiradas && !window.confirm(
-      'El borrador contiene datos sin guardar de movimientos o gastos, que ya no se incluyen en el formulario. ' +
-      'Si guardas este cierre, esos datos del borrador se descartarán. Los datos ya guardados se conservarán. ¿Continuar?'
-    )) {
+    if (tieneSeccionesRetiradas && !confirmadoEnvio) {
       evento.preventDefault();
+      window.confirmarModal(
+        'El borrador contiene datos sin guardar de movimientos o gastos, que ya no se incluyen en el formulario. ' +
+        'Si guardas este cierre, esos datos del borrador se descartarán. Los datos ya guardados se conservarán. ¿Continuar?',
+        function () {
+          confirmadoEnvio = true;
+          if (formulario.requestSubmit) {
+            formulario.requestSubmit();
+          } else {
+            formulario.submit();
+          }
+        }
+      );
       return;
     }
     guardarBorrador();
@@ -314,9 +324,10 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   descartarBorrador.addEventListener('click', function () {
-    if (!window.confirm('¿Descartar el borrador de este mes y recuperar los datos guardados?')) {
-      return;
-    }
+    window.confirmarModal('¿Descartar el borrador de este mes y recuperar los datos guardados?', descartarBorradorConfirmado);
+  });
+
+  function descartarBorradorConfirmado() {
     try {
       const existente = leerBorrador();
       if (!existente || existente.revision !== revisionActual) {
@@ -329,7 +340,7 @@ document.addEventListener('DOMContentLoaded', function () {
     } catch (error) {
       avisarErrorBorrador(error);
     }
-  });
+  }
 
   document.addEventListener('input', function (evento) {
     if (evento.target.matches('.cierre-renglon input, [data-calculo], [data-cuenta-saldo]')) {

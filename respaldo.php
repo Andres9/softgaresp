@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -15,7 +15,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $dump = null;
 
 try {
-    require_once 'conexion.php';
+    require_once 'includes/conexion.php';
     mysqli_set_charset($conn, 'utf8mb4');
 
     $databaseResult = mysqli_query($conn, 'SELECT DATABASE()');

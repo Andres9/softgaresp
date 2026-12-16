@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/pedidos_db.php';
+require_once __DIR__ . '/includes/pedidos_db.php';
 
 $errorPedido = isset($_SESSION['pedido_error']) ? $_SESSION['pedido_error'] : '';
 unset($_SESSION['pedido_error']);
@@ -98,7 +98,7 @@ function imagenDetallePedido($nombre, $proveedor)
     return 'data:' . $tipo . ';base64,' . base64_encode($contenido);
 }
 
-include __DIR__ . '/encabezado.php';
+include __DIR__ . '/includes/encabezado.php';
 ?>
 <main class="pedido-page">
   <section class="pedido-hero">
@@ -136,7 +136,7 @@ include __DIR__ . '/encabezado.php';
       <p>Los totales y el margen se calculan automáticamente.</p>
     </div>
 
-    <form action="guardarPedido.php" method="post" class="pedido-form" id="pedido-form" data-user="<?= escaparPedido($_SESSION['usuario']) ?>" data-editar="<?= $editando ? (int) $pedidoActual['id_pedido'] : 0 ?>">
+    <form action="acciones/guardarPedido.php" method="post" class="pedido-form" id="pedido-form" data-user="<?= escaparPedido($_SESSION['usuario']) ?>" data-editar="<?= $editando ? (int) $pedidoActual['id_pedido'] : 0 ?>">
       <input type="hidden" name="token_csrf" value="<?= escaparPedido(token_csrf()) ?>">
       <?php if ($editando) { ?><input type="hidden" name="id_pedido" value="<?= (int) $pedidoActual['id_pedido'] ?>"><?php } ?>
       <div class="pedido-data-grid">
@@ -284,7 +284,7 @@ include __DIR__ . '/encabezado.php';
                 <a href="pedido.php?editar=<?= (int) $pedido['id_pedido'] ?>#pedido-form" title="Editar pedido" aria-label="Editar pedido <?= escaparPedido($pedido['folio']) ?>"><i class="fa-solid fa-pen"></i></a>
                 <a href="pedidoPDF.php?id=<?= (int) $pedido['id_pedido'] ?>" title="PDF del pedido" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i></a>
                 <a href="pedidoLista.php?id=<?= (int) $pedido['id_pedido'] ?>" title="Preparar PDF con código, cantidad y color" aria-label="Preparar PDF con código, cantidad y color del pedido <?= escaparPedido($pedido['folio']) ?>"><i class="fa-solid fa-list-check"></i></a>
-                <form action="guardarPedido.php" method="post" onsubmit="return confirm('¿Eliminar este pedido?');">
+                <form action="acciones/guardarPedido.php" method="post" data-confirmar="¿Eliminar este pedido?">
                   <input type="hidden" name="token_csrf" value="<?= escaparPedido(token_csrf()) ?>">
                   <input type="hidden" name="eliminar" value="<?= (int) $pedido['id_pedido'] ?>">
                   <button type="submit" title="Eliminar pedido"><i class="fa-solid fa-trash"></i></button>
@@ -341,4 +341,4 @@ include __DIR__ . '/encabezado.php';
   window.pedidoEditItems = <?= $editando ? json_encode($detalles, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) : 'null' ?>;
 </script>
 <script src="js/pedido.js"></script>
-<?php include __DIR__ . '/footer.php'; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>

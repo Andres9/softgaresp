@@ -1,8 +1,16 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
 mysqli_report(MYSQLI_REPORT_OFF);
-require_once __DIR__ . '/ventas_db.php';
+require_once __DIR__ . '/includes/ventas_db.php';
+require_once __DIR__ . '/includes/inventario_db.php';
+try {
+  prepararInventario($conn);
+} catch (RuntimeException $error) {
+  error_log($error->getMessage());
+  http_response_code(500);
+  exit('No se pudo preparar el inventario.');
+}
 
 $idVenta = filter_input(INPUT_GET, 'updVenta', FILTER_VALIDATE_INT, array('options' => array('min_range' => 1)));
 if (!$idVenta) {
@@ -28,6 +36,12 @@ if (!$dataVenta) {
   exit('No se encontró la venta.');
 }
 $escapar = function ($valor) { return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8'); };
+if (!empty($dataVenta['cancelada'])) {
+  http_response_code(409);
+  exit('Una venta cancelada no se puede editar.');
+}
+$resultadoInventario = mysqli_query($conn, 'SELECT id_producto, codigo, nombre, existencia FROM inventario_productos ORDER BY nombre');
+$inventarioVenta = $resultadoInventario ? mysqli_fetch_all($resultadoInventario, MYSQLI_ASSOC) : array();
 
 ?>
 
@@ -63,7 +77,7 @@ $escapar = function ($valor) { return htmlspecialchars((string) $valor, ENT_QUOT
 <body>
   <h2 style="  text-align: center;">Editar Ventas</h2>
   <div id="registro" class="container">
-    <form action="actualizarVentas.php" method="post">
+    <form action="acciones/actualizarVentas.php" method="post">
       <input type="hidden" name="token_csrf" value="<?= $escapar(token_csrf()) ?>">
       <div class="row">
         <div class="col-12">
@@ -81,8 +95,17 @@ $escapar = function ($valor) { return htmlspecialchars((string) $valor, ENT_QUOT
               class="form-control datepicker">
           </div>
         </div>
+        <div class="col-12">
+          <label for="">Producto del inventario</label>
+          <select name="id_producto" class="select">
+            <option value="">Venta libre (sin inventario)</option>
+            <?php foreach ($inventarioVenta as $item) { ?>
+              <option value="<?= (int) $item['id_producto'] ?>" <?= (string) $dataVenta['id_producto'] === (string) $item['id_producto'] ? 'selected' : '' ?>><?= $escapar($item['codigo'] . ' - ' . $item['nombre'] . ' (existencia: ' . $item['existencia'] . ')') ?></option>
+            <?php } ?>
+          </select>
+          <small>Al cambiar cantidad o producto, la existencia se ajusta automáticamente.</small>
+        </div>
         <div class="col-2">
-
           <label for="">Cantidad</label>
           <input type="number" min="1" step="1" required value="<?= $escapar($dataVenta['cantidad']) ?>" name="cantidad" class="form-control">
         </div>

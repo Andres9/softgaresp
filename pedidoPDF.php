@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/includes/auth.php';
 requerir_usuario_autenticado();
-require_once __DIR__ . '/pedidos_db.php';
+require_once __DIR__ . '/includes/pedidos_db.php';
 require_once __DIR__ . '/dompdf/autoload.inc.php';
 
 use Dompdf\Dompdf;
