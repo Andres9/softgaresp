@@ -1,0 +1,76 @@
+body:has(.consultas-page) { background: #f3f6f7; }
+.consultas-page { width: min(1380px, calc(100% - 40px)); margin: 24px auto 48px; color: #233346; }
+.consultas-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 4px 0 22px; border-bottom: 1px solid #d5dfe2; }
+.consultas-eyebrow, .consultas-section-kicker { color: #145789; font-size: .7rem; font-weight: 800; text-transform: uppercase; }
+.consultas-header h1 { margin: 4px 0; color: #192b3a; font-size: 1.8rem; font-weight: 800; }
+.consultas-header p { margin: 0; color: #647580; font-size: .9rem; }
+.consultas-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.consultas-fecha { color: #657882; font-size: .82rem; font-weight: 600; }
+.consultas-fecha i { margin-right: 5px; }
+.consultas-report-link { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 13px; border: 1px solid #cad7db; border-radius: 6px; background: #fff; color: #254759; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.consultas-report-link:hover { border-color: #6c9fc4; color: #145789; }
+.consultas-page .consultas-resumen { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 22px 0; border-bottom: 1px solid #d5dfe2; }
+.consultas-indicador { min-width: 0; padding: 0 20px; border-left: 1px solid #d5dfe2; }
+.consultas-indicador:first-child { padding-left: 0; border-left: 0; }
+.consultas-indicador span, .consultas-indicador small { display: block; color: #687a82; font-size: .76rem; }
+.consultas-indicador span { font-weight: 700; }
+.consultas-indicador strong { display: block; margin: 7px 0 3px; color: #1b2d3e; font-size: 1.48rem; line-height: 1.2; overflow-wrap: anywhere; }
+.consultas-indicador-reinversion strong { color: #145789; }
+.consultas-accesos { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; border-bottom: 1px solid #d5dfe2; }
+.consultas-accesos a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: #526e78; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.consultas-accesos a:hover { color: #145789; }
+.consultas-accesos a:focus-visible { outline: 3px solid #8db9d9; outline-offset: 3px; }
+.consultas-page .consultas-reinversion { width: 100%; margin: 28px 0 0; padding: 0 0 24px; border-bottom: 1px solid #d5dfe2; }
+.consultas-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.consultas-heading-title { display: flex; align-items: center; gap: 12px; }
+.consultas-heading-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 6px; background: #e4f0f8; color: #145789; }
+.consultas-page .consultas-section-heading h2 { margin: 1px 0 0; padding: 0; background: none; color: #203342; font-size: 1.15rem; line-height: 1.3; text-align: left; text-transform: none; }
+.consultas-periodo { color: #647580; font-size: .8rem; font-weight: 600; }
+.consultas-reinversion-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .7fr); gap: 16px 32px; align-items: end; }
+.consultas-filtros { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.consultas-filtros > div { flex: 1 1 150px; min-width: 0; }
+.consultas-filtros label { display: block; margin-bottom: 6px; color: #526674; font-size: .76rem; font-weight: 700; }
+.consultas-filtros .form-control { min-width: 0; min-height: 42px; border-color: #c9d6da; border-radius: 6px; color: #263d4a; font-size: .86rem; }
+.consultas-filtros .consultas-filter-button { min-height: 42px; padding: 9px 16px; border: 1px solid #145789; border-radius: 6px; background: #145789; color: #fff; font-size: .83rem; font-weight: 700; }
+.consultas-filtros .consultas-filter-button:hover { background: #173c66; color: #fff; }
+.consultas-reinversion-resultado { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; padding-left: 24px; border-left: 3px solid #7daed0; }
+.consultas-reinversion-resultado span { display: block; color: #687a82; font-size: .75rem; }
+.consultas-reinversion-resultado strong { display: block; margin-top: 3px; color: #145789; font-size: 1.55rem; line-height: 1.2; overflow-wrap: anywhere; }
+.consultas-productos strong { color: #334b58; font-size: 1.1rem; }
+.consultas-aviso, .consultas-nota { grid-column: 1 / -1; margin: 0; font-size: .78rem; line-height: 1.5; }
+.consultas-aviso { padding: 10px 12px; border-left: 3px solid #d6a247; background: #fff8e9; color: #74531a; }
+.consultas-nota { color: #71818a; }
+.consultas-page .consultas-graficas > section { width: 100%; margin: 0; }
+.consultas-page .ventas-graficas-controles { max-width: none; min-height: 62px; margin-top: 24px; padding: 12px 0; border-bottom: 1px solid #d5dfe2; border-radius: 0; background: transparent; }
+.consultas-page .ventas-graficas-controles h2 { margin: 0; padding: 0; background: none; color: #203342; font-size: 1.12rem; text-align: left; text-transform: none; }
+.consultas-page .ventas-graficas-toggle { width: 38px; height: 38px; flex-basis: 38px; border: 1px solid #cbd9dc; border-radius: 6px; background: #fff; color: #365869; clip-path: none; transform: none; }
+.consultas-page .ventas-graficas-toggle::before { content: "\f077"; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+.consultas-page .ventas-graficas-toggle[aria-expanded="false"]::before { content: "\f078"; }
+.consultas-page .ventas-graficas-toggle:hover { background: #eaf3fa; }
+.consultas-page .ventas-graficas-contenedor, .consultas-page .servicios-graficas-contenedor { max-width: none; margin-top: 16px; gap: 14px; }
+.consultas-page .ventas-graficas-contenedor[hidden], .consultas-page .servicios-graficas-contenedor[hidden] { display: none; }
+.consultas-page :is(.ventas-semana-card, .ventas-mes-card, .ventas-categoria-card, .ventas-productos-card, .ventas-anual-card, .servicios-semana-card) { border-color: #dbe5e7; border-radius: 6px; box-shadow: none; }
+.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) { border-bottom: 1px solid #e4eced; border-radius: 6px 6px 0 0; background: #f8faf9; }
+.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) h2 { margin: 0 0 4px; padding: 0; background: transparent; color: #233b48; font-size: 1rem; text-align: left; text-transform: none; }
+.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) p { color: #70818a; font-size: .78rem; }
+.consultas-page :is(.ventas-semana-total, .servicios-semana-resumen) { color: #70818a; }
+.consultas-page :is(.ventas-semana-total, .servicios-semana-resumen) strong { color: #145789; font-size: 1.2rem; }
+.consultas-page :is(.ventas-anual-filtro, .ventas-productos-filtros) label { color: #526674; }
+.consultas-page .ventas-semana-seleccion { border-radius: 5px; background: #edf4fa; color: #145789; font-size: .8rem; }
+.consultas-page .ventas-semana-scroll { max-width: 100%; }
+@media (max-width: 900px) {
+  .consultas-page .consultas-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+  .consultas-indicador:nth-child(3) { padding-left: 0; border-left: 0; }
+  .consultas-reinversion-content { grid-template-columns: 1fr; }
+  .consultas-reinversion-resultado { padding: 4px 0 4px 14px; }
+}
+@media (max-width: 575px) {
+  .consultas-page { width: calc(100% - 28px); margin-top: 16px; }
+  .consultas-header { align-items: flex-start; flex-direction: column; }
+  .consultas-header h1 { font-size: 1.5rem; }
+  .consultas-header-actions { width: 100%; justify-content: space-between; }
+  .consultas-indicador { padding: 0 12px; }
+  .consultas-indicador strong { font-size: .88rem; }
+  .consultas-filtros > div { flex-basis: 100%; }
+  .consultas-filtros .consultas-filter-button { width: 100%; }
+}

@@ -669,16 +669,21 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
   <section class="ventas-page ventas-operacion">
     <header class="ventas-operacion-encabezado">
       <div>
-        <span>Operación diaria</span>
         <h1>Punto de venta</h1>
       </div>
+      <form class="ventas-encabezado-buscar" action="buscar.php" method="get" role="search">
+        <label class="visually-hidden" for="ventas-buscar">Buscar</label>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input id="ventas-buscar" type="search" name="q" placeholder="" minlength="2">
+      </form>
       <div class="ventas-operacion-fecha" aria-label="Fecha actual">
         <i class="fa-solid fa-calendar-day" aria-hidden="true"></i>
         <span><?= date('d/m/Y') ?></span>
       </div>
+      <span class="ventas-operacion-avatar" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr((string) $nombreMostrar, 0, 1)), ENT_QUOTES, 'UTF-8') ?></span>
     </header>
 
-    <div class="seccion reportes-resumen">
+    <div class="seccion reportes-resumen" hidden>
       <article class="reportes-resumen-card reportes-resumen-card-total">
         <div class="reportes-resumen-cabecera">
           <span class="reportes-resumen-etiqueta">Venta de hoy</span>
@@ -744,7 +749,7 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
               <legend class="float-none w-auto px-2 fs-6">Producto</legend>
               <div class="row">
                 <?php if ($inventarioVenta) { ?>
-                <div class="col-12">
+                <div class="col-md-8 col-xs-12">
                   <label class="w-100">Producto del inventario (opcional)</label>
                   <select name="productos[<?= $indice ?>][id_producto]" class="select venta-inventario">
                     <option value="">Venta libre (sin inventario)</option>
@@ -755,6 +760,12 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
                         <?= isset($producto['id_producto']) && is_scalar($producto['id_producto']) && (string) $producto['id_producto'] === (string) $itemInventario['id_producto'] ? 'selected' : '' ?>><?= $escaparVenta($itemInventario['codigo'] . ' - ' . $itemInventario['nombre'] . ' (existencia: ' . $itemInventario['existencia'] . ')') ?></option>
                     <?php } ?>
                   </select>
+                </div>
+                <div class="col-md-4 col-xs-12">
+                  <div class="venta-producto-preview" aria-label="Previsualización del producto">
+                    <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                    <span>Previsualización del producto</span>
+                  </div>
                 </div>
                 <?php } ?>
                 <div class="col-md-2 col-xs-12">
@@ -833,6 +844,41 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
               </div>
             </div>
           </form>
+          <div class="modal fade" id="venta-cobro-modal" tabindex="-1" aria-labelledby="venta-cobro-titulo" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content venta-cobro">
+                <div class="modal-header">
+                  <div class="venta-cobro-encabezado">
+                    <span class="venta-cobro-icono" aria-hidden="true"><i class="fa-solid fa-cash-register"></i></span>
+                    <div><span class="venta-cobro-seccion">Punto de venta</span><h2 class="modal-title" id="venta-cobro-titulo">Cobrar venta</h2></div>
+                  </div>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                  <div class="venta-cobro-total">
+                    <span>Total a cobrar</span>
+                    <strong id="venta-cobro-total">$0.00</strong>
+                  </div>
+                  <div class="venta-cobro-efectivo">
+                    <label for="venta-efectivo" class="form-label">Efectivo recibido</label>
+                    <div class="input-group venta-cobro-entrada">
+                      <span class="input-group-text" aria-hidden="true">$</span>
+                      <input type="number" id="venta-efectivo" class="form-control" min="0" step="0.01" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="venta-cobro-aviso">
+                    </div>
+                    <div id="venta-cobro-aviso" class="form-text" role="status" aria-live="polite"></div>
+                  </div>
+                  <div class="venta-cobro-cambio">
+                    <span><i class="fa-solid fa-coins" aria-hidden="true"></i> Cambio a entregar</span>
+                    <strong id="venta-cambio" aria-live="polite">$0.00</strong>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn venta-cobro-volver" data-bs-dismiss="modal">Volver</button>
+                  <button type="button" class="btn venta-cobro-confirmar" id="venta-confirmar-cobro" disabled><i class="fa-solid fa-check" aria-hidden="true"></i> Confirmar venta</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -853,7 +899,8 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
               <th>Categoria</th>
               <th>Fecha</th>
               <th>Editar</th>
-              <th>Eliminar</th>
+              <th>Cancelar</th>
+              <th>Ticket</th>
             </tr>
           </thead>
 
@@ -877,11 +924,21 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
                 <td><?php echo $mostrar['seccion'] ?></td>
                 <td><?php echo $mostrar['fecha_venta'] ?></td>
                 <td>
-                  <a href="editarVentas.php?updVenta=<?= $mostrar['id_venta'] ?>"><i class="fa-solid fa-pen"></i></a>
+                  <?php if (!(int) $mostrar['cancelada']) { ?><a href="editarVentas.php?updVenta=<?= (int) $mostrar['id_venta'] ?>" title="Editar venta" aria-label="Editar venta"><i class="fa-solid fa-pen"></i></a><?php } ?>
                 </td>
                 <td>
-                  <a href="#"><i class="fa-solid fa-trash"></i></a>
+                  <?php if ((int) $mostrar['cancelada']) { ?>
+                    <span>Cancelada</span>
+                  <?php } else { ?>
+                    <form action="acciones/ventaAcciones.php" method="post" data-confirmar="¿Cancelar la venta completa? Se devolverán los productos al inventario.">
+                      <input type="hidden" name="token_csrf" value="<?= $escaparVenta(token_csrf()) ?>">
+                      <input type="hidden" name="accion" value="cancelar">
+                      <input type="hidden" name="id" value="<?= (int) $mostrar['id_venta'] ?>">
+                      <button type="submit" class="btn btn-link text-danger p-0" title="Cancelar venta" aria-label="Cancelar venta"><i class="fa-solid fa-ban" aria-hidden="true"></i></button>
+                    </form>
+                  <?php } ?>
                 </td>
+                <td><a href="ticketVenta.php?id=<?= (int) $mostrar['id_venta'] ?>" target="_blank" rel="noopener" title="Imprimir ticket" aria-label="Imprimir ticket"><i class="fa-solid fa-print" aria-hidden="true"></i></a></td>
               </tr>
               <?php
             }
@@ -899,12 +956,12 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
     <div class="ventas-graficas-controles">
       <h2>Gráficos de ventas</h2>
       <button id="ventas-graficas-toggle" class="ventas-graficas-toggle" type="button"
-        aria-expanded="false" aria-controls="ventas-graficas-contenedor"
-        aria-label="Mostrar gráficos de ventas">
+        aria-expanded="true" aria-controls="ventas-graficas-contenedor"
+        aria-label="Ocultar gráficos de ventas">
         <span aria-hidden="true"></span>
       </button>
     </div>
-    <div id="ventas-graficas-contenedor" class="ventas-graficas-contenedor" hidden>
+    <div id="ventas-graficas-contenedor" class="ventas-graficas-contenedor">
     <div class="ventas-semana-card ventas-pdf-card">
       <div class="ventas-semana-encabezado">
         <div>

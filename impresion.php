@@ -38,8 +38,13 @@
                 <input type="number" value="1" name="cantidad" class="form-control" />
               </div>
               <div class="col-md-7 col-xs-12">
-                <label for="">Descripción</label>
-                <input type="text" name="descripcion" class="form-control" />
+                <label for="impresion-descripcion">Descripción</label>
+                <select id="impresion-descripcion" name="descripcion" class="form-control text-center" required>
+                  <option value="" selected disabled>Selecciona una opción</option>
+                  <option value="Impresiones">Impresiones</option>
+                  <option value="Copias">Copias</option>
+                  <option value="Escaneo">Escaneo</option>
+                </select>
               </div>
               <div class="col-md-3 col-xs-12">
                 <label for="">Costo</label>

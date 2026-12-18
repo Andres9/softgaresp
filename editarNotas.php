@@ -73,8 +73,9 @@ if (canalSeguroNota()) {
 
   <!-- FUENTES -->
   <link rel="stylesheet" href="fontawesome-free-6.5.1-web/fontawesome-free-6.5.1-web/css/all.min.css" />
+  <link rel="stylesheet" href="css/sistema.css?v=<?= (int) @filemtime(__DIR__ . '/css/sistema.css') ?>" />
 </head>
-<body>
+<body class="sistema-app sistema-edicion">
 <h2 style="  text-align: center;">Edición Notas </h2>
 
 

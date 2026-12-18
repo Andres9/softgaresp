@@ -18,6 +18,7 @@
             ?>
         </strong>
         <p class="reportes-resumen-detalle">Clientes registrados</p>
+      </article>
     </div>
 
     <div class="row">

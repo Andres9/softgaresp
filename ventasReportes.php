@@ -70,7 +70,7 @@ require_once __DIR__ . '/includes/ventas_db.php';
           <th>Seccion</th>
           <th>Factura</th>
           <th>fecha_venta</th>
-          <th>PDF</th>
+          <th>Ticket</th>
           <th>Editar</th>
           <th>Eliminar</th>
         </tr>
@@ -80,10 +80,9 @@ require_once __DIR__ . '/includes/ventas_db.php';
         <?php
         $consulta = "SELECT v.*, s.descripcionSeccion, COALESCE(g.total_grupo, v.costo) AS total_grupo
                             FROM ventas v
-                            JOIN seccion s ON v.seccion = s.id_seccion
+                            LEFT JOIN seccion s ON v.seccion = s.id_seccion
                             LEFT JOIN (SELECT id_grupo, SUM(costo) AS total_grupo FROM ventas WHERE id_grupo IS NOT NULL GROUP BY id_grupo) g
-                              ON g.id_grupo = v.id_grupo
-                            WHERE YEAR(v.fecha_venta) = 2026";
+                              ON g.id_grupo = v.id_grupo";
 
         $resultado = mysqli_query($conn, $consulta);
         while ($mostrar = mysqli_fetch_array($resultado)) {
@@ -113,7 +112,7 @@ require_once __DIR__ . '/includes/ventas_db.php';
               <?php echo $mostrar['fecha_venta'] ?>
             </td>
             <td>
-              <a href="#" target="_blank"><i class="fa-solid fa-file-pdf"></i></a>
+              <a href="ticketVenta.php?id=<?= (int) $mostrar['id_venta'] ?>" target="_blank" rel="noopener" title="Imprimir ticket" aria-label="Imprimir ticket"><i class="fa-solid fa-print" aria-hidden="true"></i></a>
             </td>
             <td>
               <a href="editarVentas.php?updVenta=<?= $mostrar['id_venta'] ?>"><i class="fa-solid fa-pen"></i></a>

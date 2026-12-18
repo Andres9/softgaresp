@@ -159,7 +159,15 @@ include_once __DIR__ . '/includes/encabezado.php';
     <input type="hidden" name="mes" value="<?= $escaparCierre($mes) ?>">
     <input type="hidden" name="borrador_revision" value="">
 
-    <section class="movimiento-panel cierre-panel cierre-cuentas">
+    <nav class="cierre-menu" role="tablist" aria-label="Secciones del cierre" hidden>
+      <button type="button" id="cierre-tab-cuentas" role="tab" aria-controls="cierre-panel-cuentas" aria-selected="true" data-cierre-tab="cuentas"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Cuentas</button>
+      <button type="button" id="cierre-tab-local" role="tab" aria-controls="cierre-panel-local" aria-selected="false" tabindex="-1" data-cierre-tab="local"><i class="fa-solid fa-store" aria-hidden="true"></i> Local</button>
+      <button type="button" id="cierre-tab-fondo" role="tab" aria-controls="cierre-panel-fondo" aria-selected="false" tabindex="-1" data-cierre-tab="fondo"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Fondo</button>
+      <button type="button" id="cierre-tab-deuda" role="tab" aria-controls="cierre-panel-deuda" aria-selected="false" tabindex="-1" data-cierre-tab="deuda"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Deuda</button>
+      <button type="button" id="cierre-tab-inventario" role="tab" aria-controls="cierre-panel-inventario" aria-selected="false" tabindex="-1" data-cierre-tab="inventario"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventario</button>
+    </nav>
+
+    <section class="movimiento-panel cierre-panel cierre-cuentas" id="cierre-panel-cuentas" role="tabpanel" aria-labelledby="cierre-tab-cuentas" data-cierre-panel="cuentas">
       <div class="cierre-panel-cabecera">
         <div>
           <span class="cierre-panel-icono"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
@@ -224,7 +232,7 @@ include_once __DIR__ . '/includes/encabezado.php';
                 + (float) $importePatricia - (float) $patriciaAnterior;
         }
     ?>
-    <section class="movimiento-panel cierre-panel" data-cierre-seccion="<?= $escaparCierre($seccion) ?>">
+    <section class="movimiento-panel cierre-panel" id="cierre-panel-<?= $escaparCierre($seccion) ?>" role="tabpanel" aria-labelledby="cierre-tab-<?= $escaparCierre($seccion) ?>" data-cierre-panel="<?= $escaparCierre($seccion) ?>" data-cierre-seccion="<?= $escaparCierre($seccion) ?>">
       <div class="cierre-panel-cabecera">
         <div>
           <span class="cierre-panel-icono"><i class="fa-solid <?= $escaparCierre($etiquetas[$seccion][2]) ?>" aria-hidden="true"></i></span>
@@ -282,7 +290,7 @@ include_once __DIR__ . '/includes/encabezado.php';
     </section>
     <?php } ?>
 
-    <section class="movimiento-panel cierre-panel cierre-inventario">
+    <section class="movimiento-panel cierre-panel cierre-inventario" id="cierre-panel-inventario" role="tabpanel" aria-labelledby="cierre-tab-inventario" data-cierre-panel="inventario">
       <div class="cierre-panel-cabecera">
         <div>
           <span class="cierre-panel-icono"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span>

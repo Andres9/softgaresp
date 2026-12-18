@@ -26,6 +26,20 @@
 </div>
 <?php } ?>
 
+<div class="modal fade" id="modal-edicion-registro" tabindex="-1" aria-labelledby="modal-edicion-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="modal-edicion-titulo">Editar registro</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body p-0">
+        <iframe id="modal-edicion-contenido" title="Formulario de edición" style="display:block;width:100%;height:min(75vh, 900px);border:0"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 
 <!-- SCRIPTS -->
@@ -33,6 +47,7 @@
 
 <script src="js/bootstrap.min.js"></script>
 <script src="js/confirmar.js?v=<?= (int) @filemtime(__DIR__ . '/../js/confirmar.js') ?>"></script>
+<script src="js/editar-modal.js?v=<?= (int) @filemtime(__DIR__ . '/../js/editar-modal.js') ?>"></script>
 
 <script src="js/datatables.min.js"></script>
 <script src="js/dataTables.responsive.js"></script>
@@ -57,7 +72,7 @@
 <script src="js/inventario.js"></script>
 <?php } ?>
 <?php if ($pagina_actual === 'cierre_mensual.php') { ?>
-<script src="js/cierre-mensual.js"></script>
+<script src="js/cierre-mensual.js?v=<?= (int) @filemtime(__DIR__ . '/../js/cierre-mensual.js') ?>"></script>
 <?php } ?>
 <?php if (in_array($pagina_actual, array('notaCliente.php', 'reportesnotas.php', 'consultas.php'), true)) { ?>
 <script src="js/nota-eliminar.js"></script>

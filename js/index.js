@@ -2,6 +2,8 @@
 
 $(document).ready(function () {
 
+    $.extend(true, $.fn.dataTable.defaults, { responsive: true, scrollX: false });
+
     $('#tablaclientes,#tablaventas,#myTable,#myTable2,#tablacontabilidad,#tabla-catalogo-servicios,#tabla-notas-cliente').DataTable({
         language:{
             "processing": "Procesando...",

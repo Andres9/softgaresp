@@ -1695,6 +1695,27 @@ table th {
 }
 
 
+/* DESPLEGABLES CORPORATIVOS */
+#impresion-descripcion {
+    height: 42px;
+    min-height: 42px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background-color: #FFF;
+    color: #0F172A;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    text-align-last: center;
+}
+
+#impresion-descripcion:focus,
+#impresion-descripcion:focus-visible {
+    border-color: #1E3A8A;
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    outline: 0;
+}
+
 /* CONFIGURACION */
 .configuracion-page {
     width: min(1500px, calc(100% - 32px));
@@ -2158,7 +2179,7 @@ table th {
 
 .venta-total-importe {
     color: #FBBF24;
-    font-size: clamp(2.15rem, 3vw, 2.75rem);
+    font-size: 2.2em;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     line-height: 1;
@@ -2216,6 +2237,504 @@ table th {
     }
 
     .ventas-registrar-boton {
+        width: 100%;
+    }
+}
+
+/* VENTAS - DISENO POS REFERENCIA */
+body:has(.ventas-operacion) {
+    background: #F1F5F9;
+}
+
+.ventas-operacion {
+    width: min(1380px, calc(100% - 32px));
+    margin: 18px auto 36px;
+}
+
+.ventas-operacion-encabezado {
+    min-height: 68px;
+    margin: 0 0 18px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 100%);
+    box-shadow: 0 8px 22px rgba(30, 58, 138, 0.12);
+}
+
+.ventas-operacion-encabezado > div:first-child span,
+.ventas-operacion-encabezado h1,
+.ventas-operacion-fecha i,
+.ventas-operacion-fecha span {
+    color: #FFF;
+}
+
+.ventas-operacion-encabezado h1 {
+    font-size: 1.35rem;
+}
+
+.ventas-encabezado-buscar {
+    position: relative;
+    display: flex;
+    width: min(300px, 32vw);
+    height: 40px;
+    align-items: center;
+    margin: 0 10px 0 auto;
+}
+
+.ventas-encabezado-buscar i {
+    position: absolute;
+    left: 14px;
+    z-index: 1;
+    color: #94A3B8;
+}
+
+.ventas-encabezado-buscar input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 12px 8px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.10);
+    color: #FFF;
+}
+
+.ventas-operacion-fecha {
+    min-height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.ventas-operacion-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: #FFF;
+    color: #0F172A;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.ventas-operacion-layout {
+    gap: 16px;
+}
+
+.ventas-operacion-layout > .ventas-operacion-panel {
+    width: calc(50% - 8px);
+    flex-basis: calc(50% - 8px);
+    border: 1px solid #CBD5E1;
+    border-radius: 12px;
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.06);
+}
+
+.ventas-panel-cabecera {
+    min-height: 58px;
+    padding: 12px 16px;
+}
+
+.ventas-panel-cabecera h2 {
+    color: #0F172A;
+    font-size: 1.05rem;
+}
+
+.ventas-operacion #registro {
+    padding: 16px;
+}
+
+.ventas-operacion #registro .venta-producto {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    background: #F8FAFC;
+}
+
+.ventas-operacion #registro legend {
+    background: #EEF6FF;
+    color: #1E3A8A;
+}
+
+.venta-producto-preview {
+    display: flex;
+    height: 86px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background: #F1F5F9;
+    color: #64748B;
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+.venta-producto-preview i {
+    color: #94A3B8;
+    font-size: 1.25rem;
+}
+
+.ventas-operacion #registro input,
+.ventas-operacion #registro select,
+.ventas-operacion #registro .form-control,
+.ventas-operacion #registro output {
+    height: 42px;
+    min-height: 42px;
+    border-color: #CBD5E1;
+    border-radius: 8px;
+    background: #FFF;
+    color: #0F172A;
+}
+
+.ventas-operacion #registro .venta-ganancia {
+    border: 0;
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.ventas-operacion #registro .venta-subtotal {
+    display: flex;
+    align-items: center;
+    background: #EEF6FF;
+    color: #0F172A;
+    font-weight: 800;
+}
+
+.ventas-operacion #registro .ventas-agregar-boton {
+    min-height: 40px;
+    margin: 14px 0;
+    border: 1px dashed #1E3A8A;
+    background: #FFF;
+    color: #1E3A8A;
+}
+
+.ventas-operacion #registro .venta-quitar {
+    min-height: 36px;
+    border: 1px solid #F3A7A7;
+    background: #FFF;
+    color: #DC2626;
+}
+
+.ventas-checkout-bar {
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.venta-total-panel {
+    min-height: 96px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1E3A8A 0%, #1E3A8A 100%);
+}
+
+.venta-total-etiqueta,
+.venta-total-importe {
+    color: #FFF;
+}
+
+.venta-total-etiqueta {
+    font-size: 0.66rem;
+}
+
+.venta-total-importe {
+    font-size: 2.2em;
+    line-height: 1;
+}
+
+#total-venta {
+    font-size: 2.2em !important;
+    line-height: 1;
+}
+
+.ventas-operacion #registro .ventas-registrar-boton {
+    min-width: 180px;
+    min-height: 46px;
+    border: 0;
+    background: #1E3A8A;
+    color: #FFF;
+}
+
+.ventas-movimientos-panel #tablaventas_wrapper {
+    padding: 14px;
+}
+
+.ventas-movimientos-panel #tablaventas thead th {
+    background: #EFF6FF;
+    color: #64748B;
+    font-size: 0.72rem;
+}
+
+.ventas-movimientos-panel #tablaventas tbody td {
+    color: #334155;
+}
+
+.ventas-movimientos-panel .dt-container .dt-search input,
+.ventas-movimientos-panel .dt-container .dt-length select {
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: #FFF;
+}
+
+.venta-cobro {
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.22);
+    text-align: left;
+}
+
+.venta-cobro .modal-header {
+    padding: 22px 24px;
+    border-bottom: 1px solid #E5EAF0;
+}
+
+.venta-cobro-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.venta-cobro-icono {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 8px;
+    background: #EAF1FF;
+    color: #1E3A8A;
+    font-size: 1.05rem;
+}
+
+.venta-cobro-seccion {
+    display: block;
+    color: #64748B;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.venta-cobro .modal-title {
+    margin: 2px 0 0;
+    padding: 0;
+    background: transparent;
+    color: #17243A;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-align: left;
+    text-transform: none;
+}
+
+.ventas-operacion #registro .venta-cobro .btn-close {
+    width: 1em;
+    height: 1em;
+    border: 0;
+}
+
+.venta-cobro .modal-body {
+    padding: 24px;
+}
+
+.venta-cobro-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 18px;
+    border-radius: 8px;
+    background: #1E3A8A;
+    color: #FFF;
+}
+
+.venta-cobro-total span {
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.venta-cobro-total strong,
+.venta-cobro-cambio strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 1.7rem;
+    line-height: 1.15;
+}
+
+.venta-cobro-efectivo {
+    margin: 24px 0;
+}
+
+.ventas-operacion #registro .venta-cobro label {
+    display: block;
+    margin-bottom: 8px;
+    color: #24334A;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.venta-cobro-entrada {
+    border: 1px solid #B9C8D9;
+    border-radius: 8px;
+    background: #FFF;
+}
+
+.venta-cobro-entrada:focus-within {
+    border-color: #315DB5;
+    box-shadow: 0 0 0 3px rgba(49, 93, 181, 0.14);
+}
+
+.venta-cobro-entrada .input-group-text {
+    padding-left: 16px;
+    border: 0;
+    background: transparent;
+    color: #64748B;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.ventas-operacion #registro .venta-cobro-entrada input {
+    height: 54px;
+    width: 1%;
+    min-width: 0;
+    padding-left: 4px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.venta-cobro #venta-cobro-aviso:not(:empty) {
+    margin-top: 8px;
+    color: #A33A29;
+}
+
+.venta-cobro-cambio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 16px 18px;
+    border-left: 3px solid #2B8A68;
+    background: #EDF8F2;
+    color: #175E45;
+}
+
+.venta-cobro-cambio span {
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.venta-cobro-cambio i {
+    margin-right: 6px;
+}
+
+.venta-cobro .modal-footer {
+    gap: 10px;
+    padding: 16px 24px 24px;
+    border: 0;
+}
+
+.venta-cobro .modal-footer > * {
+    margin: 0;
+}
+
+.venta-cobro .venta-cobro-volver,
+.venta-cobro .venta-cobro-confirmar {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.ventas-operacion #registro .venta-cobro .modal-footer button {
+    width: auto;
+    text-align: center;
+}
+
+.venta-cobro .venta-cobro-volver {
+    border: 1px solid #CBD5E1;
+    background: #FFF;
+    color: #334155;
+}
+
+.venta-cobro .venta-cobro-confirmar,
+.venta-cobro .venta-cobro-confirmar:hover {
+    border: 1px solid #1E3A8A;
+    background: #1E3A8A;
+    color: #FFF;
+}
+
+.venta-cobro .venta-cobro-confirmar:disabled {
+    border-color: #94A3B8;
+    background: #94A3B8;
+    color: #FFF;
+}
+
+@media (max-width: 480px) {
+    .venta-cobro .modal-header,
+    .venta-cobro .modal-body {
+        padding: 18px;
+    }
+
+    .venta-cobro .modal-footer {
+        padding: 12px 18px 18px;
+    }
+
+    .venta-cobro .venta-cobro-volver,
+    .venta-cobro .venta-cobro-confirmar {
+        flex: 1 1 auto;
+    }
+}
+
+@media (max-width: 992px) {
+    .ventas-operacion-layout {
+        display: block;
+    }
+
+    .ventas-operacion-layout > .ventas-operacion-panel {
+        width: 100%;
+        flex-basis: 100%;
+        margin-bottom: 14px;
+    }
+
+    .ventas-encabezado-buscar {
+        width: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ventas-operacion-encabezado {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .ventas-encabezado-buscar {
+        order: 4;
+        width: 100%;
+        margin: 0;
+    }
+
+    .ventas-operacion-layout {
+        display: block;
+    }
+
+    .ventas-checkout-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .venta-total-panel {
+        min-height: 82px;
+        flex-wrap: wrap;
+    }
+
+    .ventas-operacion #registro .ventas-registrar-boton {
         width: 100%;
     }
 }

@@ -50,71 +50,71 @@ if (!$consulta || !mysqli_stmt_bind_param($consulta, 'ss', $inicio, $fin) ||
 }
 mysqli_stmt_close($consulta);
 $escaparReinversion = function ($valor) { return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8'); };
-$reinversionAbierta = isset($_GET['reinversion_desde']) || isset($_GET['reinversion_hasta']);
+ob_start();
+define('SOFTGARESP_REPORTE_GRAFICOS_VENTAS', true);
+include_once __DIR__ . '/ventas.php';
+$graficosConsultas = ob_get_clean();
 include_once __DIR__ . '/includes/encabezado.php';
 ?>
 
-<section>
-
-  <h2>Consultas Personalizadas</h2>
-
-  <?php
-  define('SOFTGARESP_REPORTE_GRAFICOS_VENTAS', true);
-  include_once 'ventas.php';
-  ?>
-
-  <section id="reinversion">
-    <div class="ventas-graficas-controles">
-      <h2>Reinvertir</h2>
-      <button id="reinversion-toggle" class="ventas-graficas-toggle" type="button"
-        aria-expanded="<?= $reinversionAbierta ? 'true' : 'false' ?>" aria-controls="reinversion-contenedor"
-        aria-label="<?= $reinversionAbierta ? 'Ocultar' : 'Mostrar' ?> reinversión">
-        <span aria-hidden="true"></span>
-      </button>
+<main class="consultas-page">
+  <header class="consultas-header">
+    <div>
+      <span class="consultas-eyebrow">Análisis financiero</span>
+      <h1>Consultas</h1>
+      <p>Ventas, servicios y reinversión</p>
     </div>
-    <div id="reinversion-contenedor"<?= $reinversionAbierta ? '' : ' hidden' ?>>
-      <div class="card p-3 mt-3 mb-4">
-        <div class="card-body">
-          <h3 class="h4">Reinversión de ventas</h3>
-          <p>Consulta la compra total registrada de los productos vendidos en el periodo.</p>
-          <form method="get" action="consultas.php#reinversion" class="row g-3 align-items-end">
-            <div class="col-sm-5 col-lg-3">
-              <label for="reinversion-desde" class="form-label">Desde</label>
-              <input id="reinversion-desde" type="date" name="reinversion_desde" class="form-control" value="<?= $escaparReinversion($desde) ?>" required>
-            </div>
-            <div class="col-sm-5 col-lg-3">
-              <label for="reinversion-hasta" class="form-label">Hasta</label>
-              <input id="reinversion-hasta" type="date" name="reinversion_hasta" class="form-control" value="<?= $escaparReinversion($hasta) ?>" required>
-            </div>
-            <div class="col-sm-auto"><button type="submit" class="btn btn-primary"><i class="fa-solid fa-filter" aria-hidden="true"></i> Consultar</button></div>
-          </form>
-          <div class="mt-4" aria-live="polite">
-            <span class="d-block text-muted">Compra registrada para reinvertir</span>
-            <strong class="h3" id="reinversion-total">$<?= number_format((float) $totalReinversion, 2, '.', ',') ?></strong>
-            <p class="mb-1"><?= (int) $productos ?> productos registrados en el periodo.</p>
-            <?php if ((int) $sinCosto > 0 || (int) $costoCero > 0 || (int) $costoNegativo > 0) { ?>
-            <p class="alert alert-warning mt-3" role="status">
-              Revisa los costos: <?= (int) $sinCosto ?> sin costo registrado, <?= (int) $costoCero ?> con costo cero y <?= (int) $costoNegativo ?> con costo negativo.
-              Los costos sin registrar no se incluyen en el importe.
-            </p>
-            <?php } ?>
-            <small class="text-muted">El importe usa la compra total capturada en ventas; no representa el efectivo disponible y no incluye cotizaciones ni salidas independientes.</small>
-          </div>
-        </div>
+    <div class="consultas-header-actions">
+      <span class="consultas-fecha"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <?= $hoy->format('d/m/Y') ?></span>
+      <a href="reportesventas.php" class="consultas-report-link"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Reporte de ventas</a>
+    </div>
+  </header>
+
+  <section class="consultas-resumen" aria-label="Resumen de indicadores">
+    <div class="consultas-indicador"><span>Ventas de la semana</span><strong>$<?= number_format($totalSemanal, 2, '.', ',') ?></strong><small><?= number_format($cantidadSemanal) ?> ventas</small></div>
+    <div class="consultas-indicador"><span>Ventas del mes</span><strong>$<?= number_format($totalVentasMes, 2, '.', ',') ?></strong><small><?= number_format($cantidadVentasMes) ?> ventas</small></div>
+    <div class="consultas-indicador"><span>Servicios de la semana</span><strong>$<?= number_format($montoServiciosSemana, 2, '.', ',') ?></strong><small><?= number_format($totalServiciosSemana) ?> servicios</small></div>
+    <div class="consultas-indicador consultas-indicador-reinversion"><span>Compra registrada</span><strong>$<?= number_format((float) $totalReinversion, 2, '.', ',') ?></strong><small>Periodo seleccionado</small></div>
+  </section>
+
+  <nav class="consultas-accesos" aria-label="Secciones de consultas">
+    <a href="#reinversion"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Reinversión</a>
+    <a href="#ventas-graficas-toggle" data-abrir-grafica="ventas-graficas-toggle"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Ventas</a>
+    <a href="#servicios-graficas-toggle" data-abrir-grafica="servicios-graficas-toggle"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Servicios</a>
+  </nav>
+
+  <section id="reinversion" class="consultas-reinversion">
+    <div class="consultas-section-heading">
+      <div class="consultas-heading-title"><span class="consultas-heading-icon" aria-hidden="true"><i class="fa-solid fa-rotate"></i></span><div><span class="consultas-section-kicker">Costos de venta</span><h2>Reinversión</h2></div></div>
+      <span class="consultas-periodo"><?= $fechaDesde->format('d/m/Y') ?> - <?= $fechaHasta->format('d/m/Y') ?></span>
+    </div>
+    <div class="consultas-reinversion-content">
+      <form method="get" action="consultas.php#reinversion" class="consultas-filtros">
+        <div><label for="reinversion-desde">Desde</label><input id="reinversion-desde" type="date" name="reinversion_desde" class="form-control" value="<?= $escaparReinversion($desde) ?>" required></div>
+        <div><label for="reinversion-hasta">Hasta</label><input id="reinversion-hasta" type="date" name="reinversion_hasta" class="form-control" value="<?= $escaparReinversion($hasta) ?>" required></div>
+        <button type="submit" class="btn consultas-filter-button"><i class="fa-solid fa-filter" aria-hidden="true"></i> Consultar</button>
+      </form>
+      <div class="consultas-reinversion-resultado" aria-live="polite">
+        <div><span>Compra registrada para reinvertir</span><strong id="reinversion-total">$<?= number_format((float) $totalReinversion, 2, '.', ',') ?></strong></div>
+        <div class="consultas-productos"><strong><?= (int) $productos ?></strong><span>productos en el periodo</span></div>
       </div>
+      <?php if ((int) $sinCosto > 0 || (int) $costoCero > 0 || (int) $costoNegativo > 0) { ?>
+      <p class="consultas-aviso" role="status"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Revisa los costos: <?= (int) $sinCosto ?> sin costo registrado, <?= (int) $costoCero ?> con costo cero y <?= (int) $costoNegativo ?> con costo negativo. Los costos sin registrar no se incluyen en el importe.</p>
+      <?php } ?>
+      <p class="consultas-nota">La compra registrada no representa efectivo disponible; no incluye cotizaciones ni salidas independientes.</p>
     </div>
   </section>
-</section>
+
+  <div class="consultas-graficas"><?= $graficosConsultas ?></div>
+</main>
 
 <?php include_once 'includes/footer.php' ?>
 <script src="busquedaReporte.js"></script>
 <script>
-  const botonReinversion = document.getElementById('reinversion-toggle');
-  const contenedorReinversion = document.getElementById('reinversion-contenedor');
-  botonReinversion.addEventListener('click', function () {
-    const mostrar = botonReinversion.getAttribute('aria-expanded') !== 'true';
-    botonReinversion.setAttribute('aria-expanded', String(mostrar));
-    botonReinversion.setAttribute('aria-label', mostrar ? 'Ocultar reinversión' : 'Mostrar reinversión');
-    contenedorReinversion.hidden = !mostrar;
+  document.querySelectorAll('[data-abrir-grafica]').forEach(function (enlace) {
+    enlace.addEventListener('click', function () {
+      var boton = document.getElementById(enlace.dataset.abrirGrafica);
+      if (boton && boton.getAttribute('aria-expanded') === 'false') boton.click();
+    });
   });
 </script>

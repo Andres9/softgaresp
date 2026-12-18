@@ -44,7 +44,7 @@ try {
     exit('No se pudo preparar el registro de movimientos.');
 }
 
-$ganancia = '0.00';
+$ganancia = $esRecarga ? '0.00' : ($tipo === 'ingreso' ? $importe : '-' . $importe);
 $usuario = isset($_SESSION['usuario']) ? (string) $_SESSION['usuario'] : '';
 $consulta = mysqli_prepare(
     $conn,

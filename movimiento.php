@@ -69,7 +69,10 @@ $registrosMovimiento = "
            'Impresiones', i.concepto, COALESCE(i.cant, 0), ABS(i.precio), 0, 'Impresión', 0, 1, 0, 0
     FROM impresion i
     UNION ALL
-    SELECT m.fecha_movimiento, m.tipo, m.categoria, m.concepto, m.cantidad, m.importe, m.ganancia,
+    SELECT m.fecha_movimiento, m.tipo, m.categoria, m.concepto, m.cantidad, m.importe,
+           CASE WHEN m.fuente = 'manual' AND m.categoria <> 'Recargas'
+                THEN CASE WHEN m.tipo = 'ingreso' THEN m.importe ELSE -m.importe END
+                ELSE m.ganancia END AS ganancia,
            CASE WHEN m.fuente = 'excel' THEN 'Excel' ELSE 'Manual' END, m.fecha_estimada,
            CASE WHEN m.categoria = 'Impresiones' AND m.concepto = 'Impresiones del día' THEN 1 ELSE 0 END, 0,
            CASE WHEN m.fuente = 'excel' AND m.categoria = 'Servicios' AND m.fecha_movimiento >= '2026-11-01' THEN 1 ELSE 0 END

@@ -85,7 +85,7 @@ if ($esAdministradorMenu) {
   <!-- ARCHIVOS PERSONALIZADOS -->
   <link rel="stylesheet" href="css/style.css?v=<?= (int) @filemtime(__DIR__ . '/../css/style.css') ?>" />
   <?php if (in_array($pagina_actual,   array('movimiento.php', 'cierre_mensual.php', 'recargas.php', 'inventario.php'), true)) { ?>
-  <link rel="stylesheet" href="css/movimiento.css" />
+  <link rel="stylesheet" href="css/movimiento.css?v=<?= (int) @filemtime(__DIR__ . '/../css/movimiento.css') ?>" />
   <?php } ?>
   <!-- BOOTSTRAP -->
   <link href="css/bootstrap.min.css" rel="stylesheet" />
@@ -94,6 +94,9 @@ if ($esAdministradorMenu) {
   <?php } ?>
   <?php if ($pagina_actual === 'facturacion.php') { ?>
   <link rel="stylesheet" href="css/facturacion.css?v=<?= (int) @filemtime(__DIR__ . '/../css/facturacion.css') ?>" />
+  <?php } ?>
+  <?php if ($pagina_actual === 'consultas.php') { ?>
+  <link rel="stylesheet" href="css/consultas.css?v=<?= (int) @filemtime(__DIR__ . '/../css/consultas.css') ?>" />
   <?php } ?>
 
   <!-- DATATABLES -->
@@ -125,14 +128,17 @@ if ($esAdministradorMenu) {
 
   <!-- FUENTES -->
   <link rel="stylesheet" href="fontawesome-free-6.5.1-web/fontawesome-free-6.5.1-web/css/all.min.css" />
+  <link rel="stylesheet" href="css/modales.css?v=<?= (int) @filemtime(__DIR__ . '/../css/modales.css') ?>" />
+  <link rel="stylesheet" href="css/sistema.css?v=<?= (int) @filemtime(__DIR__ . '/../css/sistema.css') ?>" />
   <script src="js/menu.js?v=<?= (int) @filemtime(__DIR__ . '/../js/menu.js') ?>" defer></script>
 </head>
 
-<body>
+<body class="sistema-app">
   <header class="site-header">
     <div class="header-top">
       <a class="brand-link" href="<?= pagina_inicio_usuario() ?>">
-        <img src="img/logos.jpg" alt="logotipo" id="logo"/>
+        <img src="img/logos.jpg" alt="Garesp Servicio Informático" id="logo"/>
+        <span class="brand-producto">SoftGaresp</span>
       </a>
       <div class="user-info">
         <?php if (usuario_es_administrador()) { ?>
@@ -151,9 +157,10 @@ if ($esAdministradorMenu) {
           <input type="hidden" name="token_csrf" value="<?= htmlspecialchars(token_csrf(), ENT_QUOTES, 'UTF-8') ?>">
           <button type="submit" class="btn btn-outline-primary btn-sm">Cerrar sesión</button>
         </form>
+        <button type="button" class="menu-movil-boton" aria-expanded="false" aria-controls="navegacion-principal" aria-label="Abrir menú de navegación" title="Menú de navegación"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
       </div>
     </div>
-    <nav class="main-nav<?= $esAdministradorMenu ? '' : ' nav-invitado' ?>" aria-label="Navegación principal">
+    <nav id="navegacion-principal" class="main-nav<?= $esAdministradorMenu ? '' : ' nav-invitado' ?>" aria-label="Navegación principal">
       <ul class="nav-list">
         <?php foreach ($gruposMenu as $grupoMenu) {
             if (isset($grupoMenu['url'])) { ?>

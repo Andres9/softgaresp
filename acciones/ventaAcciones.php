@@ -40,25 +40,44 @@ try {
     $devuelve = !(int) $cancelada && $idProducto !== null;
 
     if ($accion === 'cancelar') {
-        if ((int) $cancelada) {
+        $sqlLineas = $grupo === null
+            ? 'SELECT id_venta, cantidad, costo, preciocosto, ganancia, id_producto, cancelada FROM ventas WHERE id_venta = ? FOR UPDATE'
+            : 'SELECT id_venta, cantidad, costo, preciocosto, ganancia, id_producto, cancelada FROM ventas WHERE id_grupo = ? ORDER BY id_venta FOR UPDATE';
+        $identificador = $grupo === null ? $id : $grupo;
+        $consultaLineas = mysqli_prepare($conn, $sqlLineas);
+        if (!$consultaLineas || !mysqli_stmt_bind_param($consultaLineas, 'i', $identificador) || !mysqli_stmt_execute($consultaLineas) ||
+            !($resultadoLineas = mysqli_stmt_get_result($consultaLineas))) {
+            throw new RuntimeException($consultaLineas ? mysqli_stmt_error($consultaLineas) : mysqli_error($conn));
+        }
+        $lineas = mysqli_fetch_all($resultadoLineas, MYSQLI_ASSOC);
+        mysqli_stmt_close($consultaLineas);
+        $lineasActivas = array_filter($lineas, function ($linea) { return !(int) $linea['cancelada']; });
+        if (!$lineasActivas) {
             mysqli_rollback($conn);
             responder_venta('error', 'La venta ya estaba cancelada.');
         }
         $usuario = isset($_SESSION['usuario']) ? (string) $_SESSION['usuario'] : '';
         $motivo = mb_substr(campo_post('motivo'), 0, 150, 'UTF-8');
         $guardar = mysqli_prepare($conn, 'INSERT INTO ventas_cancelaciones (id_venta, cantidad, costo, preciocosto, ganancia, motivo, usuario) VALUES (?, ?, ?, ?, ?, ?, ?)');
-        if (!$guardar || !mysqli_stmt_bind_param($guardar, 'iisssss', $id, $cantidad, $costo, $compra, $ganancia, $motivo, $usuario) || !mysqli_stmt_execute($guardar)) {
-            throw new RuntimeException($guardar ? mysqli_stmt_error($guardar) : mysqli_error($conn));
+        $anular = mysqli_prepare($conn, 'UPDATE ventas SET cancelada = 1, cantidad = 0, costo = 0, preciocosto = 0, ganancia = 0 WHERE id_venta = ?');
+        if (!$guardar || !$anular) {
+            throw new RuntimeException(mysqli_error($conn));
+        }
+        $devuelve = false;
+        foreach ($lineasActivas as $linea) {
+            $idLinea = (int) $linea['id_venta'];
+            $cantidadLinea = (int) $linea['cantidad'];
+            if (!mysqli_stmt_bind_param($guardar, 'iisssss', $idLinea, $cantidadLinea, $linea['costo'], $linea['preciocosto'], $linea['ganancia'], $motivo, $usuario) || !mysqli_stmt_execute($guardar) ||
+                !mysqli_stmt_bind_param($anular, 'i', $idLinea) || !mysqli_stmt_execute($anular)) {
+                throw new RuntimeException(mysqli_stmt_error($guardar) . ' ' . mysqli_stmt_error($anular));
+            }
+            if ($linea['id_producto'] !== null) {
+                moverInventarioVenta($conn, (int) $linea['id_producto'], $cantidadLinea, $idLinea, 'Cancelación de venta ' . $idLinea);
+                $devuelve = true;
+            }
         }
         mysqli_stmt_close($guardar);
-        $anular = mysqli_prepare($conn, 'UPDATE ventas SET cancelada = 1, cantidad = 0, costo = 0, preciocosto = 0, ganancia = 0 WHERE id_venta = ?');
-        if (!$anular || !mysqli_stmt_bind_param($anular, 'i', $id) || !mysqli_stmt_execute($anular)) {
-            throw new RuntimeException($anular ? mysqli_stmt_error($anular) : mysqli_error($conn));
-        }
         mysqli_stmt_close($anular);
-        if ($devuelve) {
-            moverInventarioVenta($conn, (int) $idProducto, (int) $cantidad, $id, 'Cancelación de venta ' . $id);
-        }
         $mensaje = 'Venta cancelada' . ($devuelve ? ' y existencia devuelta al inventario.' : '.');
     } else {
         if ($devuelve) {

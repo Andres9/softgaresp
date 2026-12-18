@@ -120,6 +120,49 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   const formulario = document.querySelector('.cierre-formulario');
+  const menuCierre = formulario.querySelector('.cierre-menu');
+  const pestanasCierre = Array.from(formulario.querySelectorAll('[data-cierre-tab]'));
+  const panelesCierre = Array.from(formulario.querySelectorAll('[data-cierre-panel]'));
+  let validandoCierre = false;
+
+  const mostrarSeccionCierre = function (nombre) {
+    pestanasCierre.forEach(function (pestana) {
+      const activa = pestana.dataset.cierreTab === nombre;
+      pestana.setAttribute('aria-selected', activa ? 'true' : 'false');
+      pestana.tabIndex = activa ? 0 : -1;
+    });
+    panelesCierre.forEach(function (panel) {
+      panel.hidden = panel.dataset.cierrePanel !== nombre;
+    });
+  };
+
+  if (menuCierre && pestanasCierre.length && pestanasCierre.length === panelesCierre.length) {
+    formulario.classList.add('cierre-formulario-con-menu');
+    mostrarSeccionCierre(pestanasCierre[0].dataset.cierreTab);
+    menuCierre.hidden = false;
+    menuCierre.addEventListener('click', function (evento) {
+      const pestana = evento.target.closest('[data-cierre-tab]');
+      if (pestana) mostrarSeccionCierre(pestana.dataset.cierreTab);
+    });
+    menuCierre.addEventListener('keydown', function (evento) {
+      const indice = pestanasCierre.indexOf(evento.target);
+      if (indice < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(evento.key)) return;
+      evento.preventDefault();
+      const siguiente = evento.key === 'Home' ? 0 : evento.key === 'End' ? pestanasCierre.length - 1 :
+        (indice + (evento.key === 'ArrowRight' ? 1 : -1) + pestanasCierre.length) % pestanasCierre.length;
+      mostrarSeccionCierre(pestanasCierre[siguiente].dataset.cierreTab);
+      pestanasCierre[siguiente].focus();
+    });
+    formulario.addEventListener('invalid', function (evento) {
+      if (validandoCierre) return;
+      const panel = evento.target.closest('[data-cierre-panel]');
+      if (panel) {
+        validandoCierre = true;
+        mostrarSeccionCierre(panel.dataset.cierrePanel);
+        window.setTimeout(function () { validandoCierre = false; }, 0);
+      }
+    }, true);
+  }
   const estadoBorrador = document.getElementById('cierre-borrador-estado');
   const descartarBorrador = document.getElementById('cierre-descartar-borrador');
   const revisionInput = formulario.querySelector('[name="borrador_revision"]');

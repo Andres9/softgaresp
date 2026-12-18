@@ -37,8 +37,9 @@ $dataCliente     = mysqli_fetch_array($queryCliente);
 
   <!-- FUENTES -->
   <link rel="stylesheet" href="fontawesome-free-6.5.1-web/fontawesome-free-6.5.1-web/css/all.min.css" />
-</head>vvvvvvvvvvvvvvvvvvvvvvv
-<body>
+  <link rel="stylesheet" href="css/sistema.css?v=<?= (int) @filemtime(__DIR__ . '/css/sistema.css') ?>" />
+</head>
+<body class="sistema-app sistema-edicion">
 <h2 style="  text-align: center;">Editar Cliente</h2>
         <div id="registro" class="container">
             <form action="acciones/actualizarClientes.php" method="post">

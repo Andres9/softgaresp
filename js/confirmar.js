@@ -7,7 +7,7 @@
 
     function crearModal() {
         modalElemento = document.createElement('div');
-        modalElemento.className = 'modal fade';
+        modalElemento.className = 'modal fade modal-confirmacion';
         modalElemento.tabIndex = -1;
         modalElemento.setAttribute('aria-hidden', 'true');
         modalElemento.innerHTML =
