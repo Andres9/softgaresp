@@ -57,7 +57,7 @@ foreach ($secciones as $seccion => $nombreSeccion) {
     $importes = isset($datosSeccion['importe']) && is_array($datosSeccion['importe'])
         ? $datosSeccion['importe']
         : array();
-    $limiteConceptos = $seccion === 'fondo' ? 33 : 30;
+    $limiteConceptos = $seccion === 'fondo' ? 34 : 30;
     if (count($conceptos) > $limiteConceptos || count($conceptos) !== count($importes)) {
         rechazarCierreMensual('Revisa los conceptos de la sección "' . $nombreSeccion . '".');
     }
@@ -110,7 +110,7 @@ foreach ($cuentasValidadas as $cuenta) {
     $totalCuentasCentavos += (int) str_replace('.', '', $cuenta['saldo']);
 }
 if (abs($totalCuentasCentavos) > 9999999999999) {
-    rechazarCierreMensual('El total de cuentas supera el límite permitido para el fondo.');
+    rechazarCierreMensual('El total de cuentas supera el límite permitido.');
 }
 $fondoEncontrado = false;
 foreach ($itemsValidados['fondo'] as &$itemFondo) {
@@ -132,6 +132,7 @@ if (!$fondoEncontrado) {
 try {
     prepararTablasCierreMensual($conn);
     date_default_timezone_set('America/Mexico_City');
+    $importeFondoActual = consultarImporteInvertidoCierre($conn);
     $inventarioActualCapturado = consultarValorInventarioActual($conn);
     $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
     $importePatricia = consultarImportePatriciaCierre($conn);
@@ -139,6 +140,20 @@ try {
     error_log($error->getMessage());
     http_response_code(500);
     exit('No se pudo preparar el cierre mensual o consultar los importes automáticos.');
+}
+$invertidoEncontrado = false;
+foreach ($itemsValidados['fondo'] as &$itemFondo) {
+    if (strcasecmp($itemFondo['concepto'], 'Invertido') === 0) {
+        if ($invertidoEncontrado) {
+            rechazarCierreMensual('Solo puede haber un concepto llamado Invertido en el fondo.');
+        }
+        $invertidoEncontrado = true;
+        $itemFondo['importe'] = $importeFondoActual;
+    }
+}
+unset($itemFondo);
+if (!$invertidoEncontrado) {
+    rechazarCierreMensual('Falta el concepto Invertido. Recarga el formulario e inténtalo nuevamente.');
 }
 $inventarioActual = validarImporteCierreMensual($inventarioActualCapturado);
 if ($inventarioActual === null) {

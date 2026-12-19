@@ -39,6 +39,7 @@ try {
     $cierres = listarCierresMensuales($conn);
     $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
     $importePatricia = consultarImportePatriciaCierre($conn);
+    $importeFondoActual = consultarImporteInvertidoCierre($conn);
     $inventarioActual = validarImporteCierreMensual(consultarValorInventarioActual($conn));
     if ($inventarioActual === null) {
         throw new RuntimeException('El valor actual del inventario supera el límite permitido para el cierre.');
@@ -215,6 +216,7 @@ include_once __DIR__ . '/includes/encabezado.php';
         $fondoAnterior = null;
         $recargasAnterior = null;
         $patriciaAnterior = null;
+        $invertidoAnterior = null;
         if ($seccion === 'fondo') {
             foreach ($filas as $indice => $fila) {
                 if ($fondoAnterior === null && strcasecmp(trim($fila['concepto']), 'Fondo') === 0) {
@@ -226,10 +228,13 @@ include_once __DIR__ . '/includes/encabezado.php';
                 } elseif ($patriciaAnterior === null && strcasecmp(trim($fila['concepto']), 'Patricia') === 0) {
                     $patriciaAnterior = $fila['importe'];
                     unset($filas[$indice]);
+                } elseif ($invertidoAnterior === null && strcasecmp(trim($fila['concepto']), 'Invertido') === 0) {
+                    $invertidoAnterior = $fila['importe'];
+                    unset($filas[$indice]);
                 }
             }
             $totalSeccion += $totalCuentas - (float) $fondoAnterior + (float) $importeRecargas - (float) $recargasAnterior
-                + (float) $importePatricia - (float) $patriciaAnterior;
+                + (float) $importePatricia - (float) $patriciaAnterior + (float) $importeFondoActual - (float) $invertidoAnterior;
         }
     ?>
     <section class="movimiento-panel cierre-panel" id="cierre-panel-<?= $escaparCierre($seccion) ?>" role="tabpanel" aria-labelledby="cierre-tab-<?= $escaparCierre($seccion) ?>" data-cierre-panel="<?= $escaparCierre($seccion) ?>" data-cierre-seccion="<?= $escaparCierre($seccion) ?>">
@@ -262,6 +267,10 @@ include_once __DIR__ . '/includes/encabezado.php';
         <div class="cierre-renglon cierre-renglon-fondo" data-fondo-patricia>
           <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Patricia" readonly></label>
           <label><span>Ventas de Patricia</span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" value="<?= $escaparCierre($importePatricia) ?>" readonly></div></label>
+        </div>
+        <div class="cierre-renglon cierre-renglon-fondo" data-fondo-invertido>
+          <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Invertido" readonly></label>
+          <label><span>Importe automático (sin Patricia)</span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" value="<?= $escaparCierre($importeFondoActual) ?>" readonly></div></label>
         </div>
         <?php } ?>
         <?php foreach ($filas as $fila) { ?>

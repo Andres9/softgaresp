@@ -209,7 +209,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let contenedorFondo = null;
     Array.prototype.forEach.call(secciones, function (contenedor) {
       const filas = borrador.secciones[contenedor.dataset.renglones];
-      const limite = contenedor.dataset.renglones === 'fondo' ? 33 : 30;
+      const limite = contenedor.dataset.renglones === 'fondo' ? 34 : 30;
       if (!Array.isArray(filas) || filas.length > limite || filas.some(function (fila) {
         return !fila || typeof fila.concepto !== 'string' || typeof fila.importe !== 'string';
       })) {
@@ -221,6 +221,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const fondoCuentas = contenedor.querySelector('[data-fondo-cuentas]');
       const fondoRecargas = contenedor.querySelector('[data-fondo-recargas]');
       const fondoPatricia = contenedor.querySelector('[data-fondo-patricia]');
+      const fondoInvertido = contenedor.querySelector('[data-fondo-invertido]');
       if (fondoCuentas) {
         contenedorFondo = contenedor;
       }
@@ -234,9 +235,13 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fondoPatricia) {
         contenedor.appendChild(fondoPatricia);
       }
+      if (fondoInvertido) {
+        contenedor.appendChild(fondoInvertido);
+      }
       let fondoRestaurado = false;
       let recargasRestauradas = false;
       let patriciaRestaurada = false;
+      let invertidoRestaurado = false;
       borrador.secciones[seccion].forEach(function (fila) {
         if (fondoCuentas && !fondoRestaurado && fila.concepto.trim().toLowerCase() === 'fondo') {
           fondoRestaurado = true;
@@ -249,6 +254,10 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (fondoPatricia && !patriciaRestaurada && fila.concepto.trim().toLowerCase() === 'patricia') {
           patriciaRestaurada = true;
+          return;
+        }
+        if (fondoInvertido && !invertidoRestaurado && fila.concepto.trim().toLowerCase() === 'invertido') {
+          invertidoRestaurado = true;
           return;
         }
         const renglon = crearRenglon(seccion);
@@ -402,7 +411,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (agregar) {
       const seccion = agregar.dataset.agregar;
       const contenedor = document.querySelector('[data-renglones="' + seccion + '"]');
-      const limite = seccion === 'fondo' ? 33 : 30;
+      const limite = seccion === 'fondo' ? 34 : 30;
       if (contenedor && contenedor.children.length < limite) {
         const renglon = crearRenglon(seccion);
         contenedor.appendChild(renglon);

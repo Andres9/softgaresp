@@ -112,6 +112,26 @@ function consultarImportePatriciaCierre($conn)
     return (float) $importe == 0.0 ? '0.00' : '-' . $importe;
 }
 
+function consultarImporteInvertidoCierre($conn)
+{
+    $resultado = mysqli_query($conn, 'SELECT COALESCE(SUM(preciocosto), 0) AS total FROM ventas WHERE seccion <> 2 OR seccion IS NULL');
+    if (!$resultado) {
+        throw new RuntimeException('No fue posible consultar el total invertido: ' . mysqli_error($conn));
+    }
+
+    $fila = mysqli_fetch_assoc($resultado);
+    mysqli_free_result($resultado);
+    $importe = $fila ? validarImporteCierreMensual((string) $fila['total']) : null;
+    if ($importe === null) {
+        throw new RuntimeException('El total invertido supera el límite permitido para el fondo.');
+    }
+    if (preg_match('/^-?0+(?:\.0+)?$/D', $importe)) {
+        return '0.00';
+    }
+
+    return isset($importe[0]) && $importe[0] === '-' ? substr($importe, 1) : '-' . $importe;
+}
+
 function consultarCierreMensual($conn, $periodo)
 {
     $consulta = mysqli_prepare(
