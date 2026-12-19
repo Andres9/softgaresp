@@ -180,20 +180,6 @@ html.modal-enmarcado .sistema-edicion #registro { width: 100% !important; paddin
 .sistema-app .ventas-operacion #registro #total-venta { height: auto; min-height: 0; border: 0; background: transparent; color: #fff; font-size: 1.65rem !important; overflow-wrap: anywhere; }
 .sistema-app .ventas-operacion #registro .ventas-registrar-boton { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 145px; margin: 0; padding: 8px 10px; background: #173c66; font-size: .72rem; }
 .sistema-app .ventas-registrar-boton :is(i, span) { font-size: inherit; }
-.sistema-app .reporte-reposicion { width: 100%; margin: 20px 0; padding: 22px; border: 1px solid #d5e1e8; border-radius: 8px; background: #fff; }
-.reporte-reposicion-cabecera { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.reporte-reposicion h3 { margin: 0 0 6px; color: #203b4d; font-size: 1.05rem; }
-.reporte-reposicion-cabecera p, .reporte-reposicion-nota { margin: 0 0 14px; color: #526674; font-size: .78rem; line-height: 1.5; }
-.reporte-reposicion-scroll { max-height: 480px; overflow: auto; margin-bottom: 22px; }
-.reporte-reposicion-scroll th { position: sticky; top: 0; z-index: 1; }
-.reporte-reposicion-tabla { margin-bottom: 22px; font-size: .8rem; }
-.reporte-reposicion-tabla th, .reporte-reposicion-tabla td { padding: 10px; vertical-align: middle; }
-.reporte-reposicion-tabla th { color: #365266; background: #eff6fa; white-space: nowrap; }
-.reporte-reposicion-tabla td strong, .reporte-reposicion-tabla td small { display: block; font-size: inherit; }
-.reporte-reposicion-tabla td small { color: #607986; }
-.reporte-reposicion-estado { display: inline-block; padding: 4px 8px; border-radius: 5px; background: #edf2f4; color: #405963; font-size: .72rem; font-weight: 700; }
-.reporte-reposicion-comprar { background: #fff0dd; color: #804900; }
-.reporte-reposicion-configurar { background: #fff6d8; color: #715400; }
 
 @media (max-width: 1200px) {
     .sistema-app .main-nav .nav-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
