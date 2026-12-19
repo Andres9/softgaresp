@@ -1,19 +1,19 @@
 {
     "font awesome 6 brands": {
-        "normal": "font_awesome_6_brands_normal_1072e0c6273c12a8894bb030e955457c"
+        "normal": "font_awesome_6_brands_normal_bfad2003ba717f4cf6077056b3a29a28"
     },
     "font awesome 6 free": {
-        "normal": "font_awesome_6_free_normal_01fa29dd38a02a33548b49128e0ca50a",
-        "900": "C:\\xampp\\htdocs\\softgaresp\\dompdf\\vendor\\dompdf\\dompdf\/lib\/fonts\/font_awesome_6_free_900_9f3696696df1b219c5bdb211883930e5"
+        "normal": "C:\\xampp\\htdocs\\softgaresp\\dompdf\\vendor\\dompdf\\dompdf\/lib\/fonts\/font_awesome_6_free_normal_db45ff8f3c3de5e643b8aff0fc280adb",
+        "900": "font_awesome_6_free_900_6dae48cfc4d9c616834c39b05e9b7ffe"
     },
     "font awesome 5 brands": {
-        "normal": "font_awesome_5_brands_normal_1072e0c6273c12a8894bb030e955457c"
+        "normal": "font_awesome_5_brands_normal_bfad2003ba717f4cf6077056b3a29a28"
     },
     "font awesome 5 free": {
-        "900": "font_awesome_5_free_900_9f3696696df1b219c5bdb211883930e5",
-        "normal": "C:\\xampp\\htdocs\\softgaresp\\dompdf\\vendor\\dompdf\\dompdf\/lib\/fonts\/font_awesome_5_free_normal_01fa29dd38a02a33548b49128e0ca50a"
+        "900": "C:\\xampp\\htdocs\\softgaresp\\dompdf\\vendor\\dompdf\\dompdf\/lib\/fonts\/font_awesome_5_free_900_6dae48cfc4d9c616834c39b05e9b7ffe",
+        "normal": "font_awesome_5_free_normal_db45ff8f3c3de5e643b8aff0fc280adb"
     },
     "fontawesome": {
-        "normal": "fontawesome_normal_15db82d5bc7ac3db6a06f7ff035d0da5"
+        "normal": "fontawesome_normal_e6b6021f4f6f8bc3d2f3bf1042820164"
     }
 }

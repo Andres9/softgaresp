@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo de Integración - SoftGaresp</title>
+    
+    <!-- Estilos del Sistema de Diseño -->
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Bootstrap (opcional, para grid) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="fontawesome-free-6.5.1-web/css/all.min.css">
+    
+    <style>
+        /* Estilos personalizados específicos de tu aplicación */
+        body.sistema-app {
+            background: var(--color-neutral-50);
+        }
+    </style>
+</head>
+<body class="sistema-app">
+    
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-top">
+            <a href="#" class="brand-link">
+                <img id="logo" src="img/logonegro.png" alt="SoftGaresp Logo">
+                <span class="brand-producto">Sistema de Gestión</span>
+            </a>
+            
+            <div class="user-info">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <a href="#" class="user-profile-link">Juan Díaz</a>
+                    <button class="btn btn-sm" title="Logout">Salir</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NAVEGACIÓN -->
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li>
+                    <a href="#" class="active">
+                        <i class="fas fa-home"></i>
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-users"></i>
+                        Clientes
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ventas
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-box"></i>
+                        Inventario
+                    </a>
+                </li>
+                <li>
+                    <details>
+                        <summary class="nav-grupo-titulo">
+                            <i class="fas fa-cog"></i>
+                            Administración
+                        </summary>
+                        <ul class="nav-submenu">
+                            <li><a href="#">Usuarios</a></li>
+                            <li><a href="#">Configuración</a></li>
+                            <li><a href="#">Reportes</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="sistema-app">
+        <section>
+            <h2>Panel de Control</h2>
+            
+            <!-- Alertas de ejemplo -->
+            <div class="alert alert-success" role="alert">
+                <i class="fas fa-check-circle"></i>
+                <span>¡Cambios guardados exitosamente!</span>
+            </div>
+            
+            <!-- Grid de Cards -->
+            <div class="row" style="margin-bottom: 2rem;">
+                <div class="col-md-6 col-lg-3" style="margin-bottom: 1rem;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-users" style="color: var(--color-primary-600); margin-right: 0.5rem;"></i>
+                                Clientes
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--color-primary-600);">
+                                245
+                            </div>
+                            <p style="color: var(--color-neutral-500); margin: 0.5rem 0 0;">Clientes activos</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" style="margin-bottom: 1rem;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-shopping-cart" style="color: var(--color-success); margin-right: 0.5rem;"></i>
+                                Ventas del Mes
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--color-success);">
+                                $12,450
+                            </div>
+                            <p style="color: var(--color-neutral-500); margin: 0.5rem 0 0;">Total facturado</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" style="margin-bottom: 1rem;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-box" style="color: var(--color-warning); margin-right: 0.5rem;"></i>
+                                Inventario
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--color-warning);">
+                                1,852
+                            </div>
+                            <p style="color: var(--color-neutral-500); margin: 0.5rem 0 0;">Productos en stock</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3" style="margin-bottom: 1rem;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-chart-line" style="color: var(--color-info); margin-right: 0.5rem;"></i>
+                                Crecimiento
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--color-info);">
+                                +18.5%
+                            </div>
+                            <p style="color: var(--color-neutral-500); margin: 0.5rem 0 0;">Este mes vs anterior</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tabla de ejemplo -->
+            <div class="dt-container">
+                <table class="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Monto</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#1001</td>
+                            <td>Juan Pérez</td>
+                            <td>$2,450.00</td>
+                            <td><span class="badge badge-success">Completado</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Editar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#1002</td>
+                            <td>María García</td>
+                            <td>$3,200.00</td>
+                            <td><span class="badge">Pendiente</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Editar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#1003</td>
+                            <td>Carlos López</td>
+                            <td>$1,800.00</td>
+                            <td><span class="badge badge-warning">En Proceso</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary">Editar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>&copy; 2024 SoftGaresp. Todos los derechos reservados.</p>
+    </footer>
+    
+    <!-- Scripts (opcional) -->
+    <script src="js/bootstrap.min.js"></script>
+    <script src="fontawesome-free-6.5.1-web/js/all.min.js"></script>
+</body>
+</html>

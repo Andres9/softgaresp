@@ -40,6 +40,37 @@ body:has(.consultas-page) { background: #f3f6f7; }
 .consultas-aviso, .consultas-nota { grid-column: 1 / -1; margin: 0; font-size: .78rem; line-height: 1.5; }
 .consultas-aviso { padding: 10px 12px; border-left: 3px solid #d6a247; background: #fff8e9; color: #74531a; }
 .consultas-nota { color: #71818a; }
+.consultas-page .consultas-ganancias { width: 100%; margin: 16px 0 0; padding: 22px; border: 1px solid #d5e1e8; border-radius: 10px; background: #fff; box-shadow: 0 4px 16px rgba(20, 54, 80, .05); scroll-margin-top: 16px; }
+.consultas-ganancias .consultas-nota { max-width: 100ch; color: #536b78; }
+.consultas-ganancias-lista { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+.consultas-ganancias-fila { min-width: 0; padding: 14px 16px; border: 1px solid #e1eaef; border-radius: 8px; background: #f8fbfd; }
+.consultas-ganancias-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #203342; }
+.consultas-ganancias-total strong { font-size: .95rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.consultas-ganancias-total strong:last-child { color: #145789; }
+.consultas-ganancias-total strong.consultas-resultado-negativo { color: #a52c2c; }
+.consultas-ganancias-barra { height: 14px; margin: 10px 0; overflow: hidden; border-radius: 7px; background: #dce8f0; }
+.consultas-ganancias-barra span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #145789, #2482bb); }
+.consultas-balance-leyenda { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin: 20px 16px 0; color: #526674; font-size: .7rem; font-weight: 700; }
+.consultas-balance-leyenda span:last-child { text-align: right; }
+.consultas-balance-barra { position: relative; height: 14px; margin: 10px 0; border-radius: 7px; background: #dce8f0; }
+.consultas-balance-barra::after { position: absolute; top: -3px; bottom: -3px; left: 50%; width: 2px; transform: translateX(-50%); background: #526674; content: ""; }
+.consultas-balance-barra span { position: absolute; height: 100%; }
+.consultas-balance-positivo { left: 50%; border-radius: 0 6px 6px 0; background: #145789; }
+.consultas-balance-negativo { right: 50%; border-radius: 6px 0 0 6px; background: #b73838; }
+.consultas-ganancias-detalle, .consultas-ganancias-vacia { color: #526674; font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+.consultas-ganancias-fila .consultas-aviso { margin-top: 10px; }
+.consultas-ganancias-vacia { margin: 18px 0 0; }
+.consultas-balance-filtro label { display: block; margin-bottom: 4px; color: #526674; font-size: .76rem; font-weight: 700; }
+.consultas-balance-filtro select { min-width: 110px; font-size: .85rem; }
+.consultas-balance-mensual-vista[hidden] { display: none; }
+.consultas-mensual-indicadores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.consultas-mensual-indicador > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; color: #526674; font-size: .75rem; }
+.consultas-mensual-indicador strong { color: #203342; font-size: inherit; overflow-wrap: anywhere; }
+.consultas-mensual-barra { height: 8px; margin-top: 5px; overflow: hidden; border-radius: 4px; background: #dce8f0; }
+.consultas-mensual-barra span { display: block; height: 100%; border-radius: inherit; }
+.consultas-mensual-ganancias { background: #145789; }
+.consultas-mensual-perdidas { background: #b73838; }
+.consultas-mensual-gastos { background: #a96813; }
 .consultas-page .consultas-graficas > section { width: 100%; margin: 0; }
 .consultas-page .ventas-graficas-controles { max-width: none; min-height: 62px; margin-top: 24px; padding: 12px 0; border-bottom: 1px solid #d5dfe2; border-radius: 0; background: transparent; }
 .consultas-page .ventas-graficas-controles h2 { margin: 0; padding: 0; background: none; color: #203342; font-size: 1.12rem; text-align: left; text-transform: none; }
@@ -49,10 +80,10 @@ body:has(.consultas-page) { background: #f3f6f7; }
 .consultas-page .ventas-graficas-toggle:hover { background: #eaf3fa; }
 .consultas-page .ventas-graficas-contenedor, .consultas-page .servicios-graficas-contenedor { max-width: none; margin-top: 16px; gap: 14px; }
 .consultas-page .ventas-graficas-contenedor[hidden], .consultas-page .servicios-graficas-contenedor[hidden] { display: none; }
-.consultas-page :is(.ventas-semana-card, .ventas-mes-card, .ventas-categoria-card, .ventas-productos-card, .ventas-anual-card, .servicios-semana-card) { border-color: #dbe5e7; border-radius: 6px; box-shadow: none; }
-.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) { border-bottom: 1px solid #e4eced; border-radius: 6px 6px 0 0; background: #f8faf9; }
+.consultas-page :is(.ventas-semana-card, .ventas-mes-card, .ventas-categoria-card, .ventas-productos-card, .ventas-anual-card, .servicios-semana-card) { min-width: 0; border-color: #d5e1e8; border-radius: 10px; box-shadow: 0 4px 16px rgba(20, 54, 80, .05); }
+.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) { border-bottom: 1px solid #dce8ef; border-radius: 10px 10px 0 0; background: #f1f7fb; }
 .consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) h2 { margin: 0 0 4px; padding: 0; background: transparent; color: #233b48; font-size: 1rem; text-align: left; text-transform: none; }
-.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) p { color: #70818a; font-size: .78rem; }
+.consultas-page :is(.ventas-semana-encabezado, .servicios-semana-encabezado, .ventas-categoria-encabezado, .ventas-productos-encabezado, .ventas-anual-encabezado) p { color: #526b79; font-size: .78rem; line-height: 1.5; }
 .consultas-page :is(.ventas-semana-total, .servicios-semana-resumen) { color: #70818a; }
 .consultas-page :is(.ventas-semana-total, .servicios-semana-resumen) strong { color: #145789; font-size: 1.2rem; }
 .consultas-page :is(.ventas-anual-filtro, .ventas-productos-filtros) label { color: #526674; }
@@ -73,4 +104,8 @@ body:has(.consultas-page) { background: #f3f6f7; }
   .consultas-indicador strong { font-size: .88rem; }
   .consultas-filtros > div { flex-basis: 100%; }
   .consultas-filtros .consultas-filter-button { width: 100%; }
+  .consultas-page .consultas-ganancias { padding: 16px; }
+  .consultas-ganancias-fila { padding: 12px; }
+  .consultas-balance-leyenda { margin-right: 12px; margin-left: 12px; }
+  .consultas-mensual-indicadores { grid-template-columns: 1fr; }
 }

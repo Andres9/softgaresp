@@ -7,20 +7,21 @@
     --sistema-surface: #fff;
 }
 
-body.sistema-app {
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Trebuchet MS", sans-serif;
     background: #f3f6f5;
     color: var(--sistema-ink);
 }
 
 .sistema-app :where(:not(i):not([class*="fa-"])) {
-    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    font-family: "Roboto", "Lato", "Segoe UI", "Inter", sans-serif;
     letter-spacing: 0;
 }
 .sistema-app :is(code, pre, kbd, samp) { font-family: Consolas, monospace; }
 
 .sistema-app .site-header {
     border-bottom: 1px solid var(--sistema-line);
-    background: #fff;
+    background: linear-gradient(110deg, #0d3d6b, #145b96);
     box-shadow: 0 3px 14px rgba(28, 57, 55, .06);
 }
 
@@ -45,32 +46,35 @@ body.sistema-app {
 
 .sistema-app .brand-producto {
     padding-left: 16px;
-    border-left: 1px solid var(--sistema-line);
-    color: #647a7b;
+    border-left: 1px solid rgba(255, 255, 255, .4);
+    color: #fff;
     font-size: .76rem;
     font-weight: 700;
 }
 
-.sistema-app .user-info { color: #40575c; }
+.sistema-app .user-info { color: #fff; }
 .sistema-app .user-avatar { width: 34px; height: 34px; background: #e6f0f8; color: #145789; }
-.sistema-app .user-profile-link:hover { color: var(--sistema-accent); }
-.sistema-app .user-info .btn { border-color: #cbd9d7; color: #40575c; font-size: .75rem; }
-.sistema-app .user-info .btn:hover { border-color: #8ab3d0; background: #edf5fb; color: #145789; }
-.sistema-app .main-nav { border-top: 1px solid #edf2f0; background: #fff; }
+.sistema-app .user-profile-link:hover { color: #fff; }
+.sistema-app .user-info .btn { border-color: rgba(255, 255, 255, .65); color: #fff; font-size: .75rem; }
+.sistema-app .user-info .btn:hover { border-color: #fff; background: #fff; color: #145789; }
+.sistema-app .main-nav { border-top: 1px solid rgba(255, 255, 255, .2); background: linear-gradient(110deg, #0d3d6b, #145b96); }
 .sistema-app .main-nav .nav-list { justify-content: flex-start; gap: 3px; padding: 4px 20px; }
 .sistema-app .main-nav .nav-list > li { flex: 0 1 auto; }
 .sistema-app .main-nav a,
-.sistema-app .main-nav .nav-grupo-titulo { min-height: 42px; padding: 8px 11px; border-radius: 5px; color: #536a6f; font-size: .7rem; }
+.sistema-app .main-nav .nav-grupo-titulo { min-height: 42px; padding: 8px 11px; border-radius: 5px; color: #fff; font-size: .7rem; }
 .sistema-app .main-nav a i,
-.sistema-app .main-nav .nav-grupo-titulo i { color: #648ca8; }
+.sistema-app .main-nav .nav-grupo-titulo i { color: inherit; }
 .sistema-app .main-nav a:hover,
+.sistema-app .main-nav a:focus-visible,
 .sistema-app .main-nav .nav-grupo-titulo:hover,
+.sistema-app .main-nav .nav-grupo-titulo:focus-visible,
 .sistema-app .main-nav details[open] .nav-grupo-titulo,
 .sistema-app .main-nav a.active,
 .sistema-app .main-nav .nav-grupo-titulo.active { border-color: transparent; background: var(--sistema-accent-soft); color: #145789; }
 .sistema-app .main-nav .nav-submenu { border: 1px solid var(--sistema-line); border-radius: 6px; box-shadow: 0 14px 28px rgba(28, 57, 55, .16); }
 .sistema-app .main-nav .nav-submenu a { justify-content: flex-start; color: #40575c; background: #fff; }
 .sistema-app .main-nav .nav-submenu a:hover,
+.sistema-app .main-nav .nav-submenu a:focus-visible,
 .sistema-app .main-nav .nav-submenu a.active { background: #eaf3fa; color: #145789; }
 .sistema-app .main-nav :is(a, summary):focus-visible,
 .sistema-app .menu-movil-boton:focus-visible { outline: 3px solid #80b2d8; outline-offset: 2px; }
@@ -171,9 +175,25 @@ html.modal-enmarcado .sistema-edicion #registro { width: 100% !important; paddin
 .sistema-app .ventas-operacion-fecha { border-color: #dce8e2; background: #f7faf8; }
 .sistema-app .ventas-operacion-avatar { background: #e6f0f8; color: #145789; }
 .sistema-app .ventas-operacion-layout > .ventas-operacion-panel { border-color: #dce7e1; border-radius: 8px; box-shadow: 0 3px 12px rgba(28, 57, 55, .04); }
-.sistema-app .venta-total-panel { border-radius: 8px; background: #145789; }
+.sistema-app .venta-total-panel { flex-wrap: wrap; gap: 10px; border-radius: 8px; background: #145789; }
+.sistema-app .venta-total-panel > div { flex: 1 1 140px; min-width: 0; }
 .sistema-app .ventas-operacion #registro #total-venta { height: auto; min-height: 0; border: 0; background: transparent; color: #fff; font-size: 1.65rem !important; overflow-wrap: anywhere; }
-.sistema-app .ventas-operacion #registro .ventas-registrar-boton { background: #173c66; }
+.sistema-app .ventas-operacion #registro .ventas-registrar-boton { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 145px; margin: 0; padding: 8px 10px; background: #173c66; font-size: .72rem; }
+.sistema-app .ventas-registrar-boton :is(i, span) { font-size: inherit; }
+.sistema-app .reporte-reposicion { width: 100%; margin: 20px 0; padding: 22px; border: 1px solid #d5e1e8; border-radius: 8px; background: #fff; }
+.reporte-reposicion-cabecera { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.reporte-reposicion h3 { margin: 0 0 6px; color: #203b4d; font-size: 1.05rem; }
+.reporte-reposicion-cabecera p, .reporte-reposicion-nota { margin: 0 0 14px; color: #526674; font-size: .78rem; line-height: 1.5; }
+.reporte-reposicion-scroll { max-height: 480px; overflow: auto; margin-bottom: 22px; }
+.reporte-reposicion-scroll th { position: sticky; top: 0; z-index: 1; }
+.reporte-reposicion-tabla { margin-bottom: 22px; font-size: .8rem; }
+.reporte-reposicion-tabla th, .reporte-reposicion-tabla td { padding: 10px; vertical-align: middle; }
+.reporte-reposicion-tabla th { color: #365266; background: #eff6fa; white-space: nowrap; }
+.reporte-reposicion-tabla td strong, .reporte-reposicion-tabla td small { display: block; font-size: inherit; }
+.reporte-reposicion-tabla td small { color: #607986; }
+.reporte-reposicion-estado { display: inline-block; padding: 4px 8px; border-radius: 5px; background: #edf2f4; color: #405963; font-size: .72rem; font-weight: 700; }
+.reporte-reposicion-comprar { background: #fff0dd; color: #804900; }
+.reporte-reposicion-configurar { background: #fff6d8; color: #715400; }
 
 @media (max-width: 1200px) {
     .sistema-app .main-nav .nav-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -190,6 +210,7 @@ html.modal-enmarcado .sistema-edicion #registro { width: 100% !important; paddin
     .sistema-app .main-nav a,
     .sistema-app .main-nav .nav-grupo-titulo { min-height: 44px; justify-content: flex-start; font-size: .72rem; text-align: left; }
     .sistema-app .main-nav .nav-submenu { margin: 4px 12px 0; }
+    .sistema-app .ventas-operacion #registro .ventas-registrar-boton { width: 100%; }
 }
 
 @media (max-width: 480px) {

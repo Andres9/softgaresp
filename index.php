@@ -36,8 +36,10 @@ unset($_SESSION['login_error']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión | SoftGaresp</title>
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/login.css?v=<?= (int) @filemtime(__DIR__ . '/css/login.css') ?>">
+    <link rel="stylesheet" href="css/design-system.css?v=<?= (int) @filemtime(__DIR__ . '/css/design-system.css') ?>">
+    <link rel="stylesheet" href="css/components.css?v=<?= (int) @filemtime(__DIR__ . '/css/components.css') ?>">
+    <link rel="stylesheet" href="css/login-modern.css?v=<?= (int) @filemtime(__DIR__ . '/css/login-modern.css') ?>">
+    <link rel="stylesheet" href="fontawesome-free-6.5.1-web/css/all.min.css?v=6.5.1">
 </head>
 <body>
     <main class="login-shell">

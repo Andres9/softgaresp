@@ -1,0 +1,438 @@
+/* Icon System Integration - SoftGaresp */
+/* Integración profesional de Font Awesome 6 en la interfaz */
+
+/* ============= ESTILOS BASE PARA ICONOS ============= */
+
+/* Iconos en botones */
+.btn i,
+.btn .fas,
+.btn .far,
+.btn .fal,
+.btn .fab {
+    font-size: 1em;
+    vertical-align: -2px;
+}
+
+.btn-sm i,
+.btn-sm .fas,
+.btn-sm .far,
+.btn-sm .fal,
+.btn-sm .fab {
+    font-size: 0.95em;
+}
+
+.btn-lg i,
+.btn-lg .fas,
+.btn-lg .far,
+.btn-lg .fal,
+.btn-lg .fab {
+    font-size: 1.1em;
+}
+
+/* Iconos en inputs y labels */
+.form-group label i,
+.login-field label i,
+.input-group-addon i {
+    margin-right: 0.5rem;
+    color: var(--color-primary-600, #2082c3);
+}
+
+.login-field label i {
+    font-size: 1.05rem;
+    color: var(--login-primary, #145789);
+}
+
+/* ============= ICONOS EN NAVEGACIÓN ============= */
+
+/* Header Navigation Icons */
+.nav-list a i,
+.nav-grupo-titulo i,
+.nav-submenu a i {
+    display: inline-block;
+    width: 1.3em;
+    text-align: center;
+    margin-right: 0.6rem;
+    font-size: 1.1em;
+    color: inherit;
+    transition: color var(--transition-base, 0.3s ease);
+}
+
+.nav-list a:hover i,
+.nav-list a.active i {
+    color: var(--color-primary-600, #2082c3);
+}
+
+.nav-grupo-titulo i {
+    font-size: 1.1em;
+}
+
+/* ============= ICONOS EN USUARIO/HEADER ============= */
+
+.user-info-icons {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-neutral-600, #3d4556);
+    font-size: 1.3rem;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all var(--transition-base, 0.3s ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background: var(--color-primary-50, #eaf3fa);
+    color: var(--color-primary-600, #2082c3);
+    transform: scale(1.1);
+}
+
+.icon-btn.active {
+    background: var(--color-primary-100, #d5e8f7);
+    color: var(--color-primary-800, #145789);
+}
+
+/* ============= ICONOS EN ALERTAS ============= */
+
+.alert i,
+.alert-icon {
+    margin-right: 0.75rem;
+    font-size: 1.2rem;
+    vertical-align: -1px;
+}
+
+.alert-success i { color: var(--color-success, #10b981); }
+.alert-warning i { color: var(--color-warning, #f59e0b); }
+.alert-danger i { color: var(--color-danger, #ef4444); }
+.alert-info i { color: var(--color-info, #3b82f6); }
+
+.login-alert i {
+    color: var(--login-danger, #ef4444);
+    font-size: 1.1rem;
+    margin-right: 0.5rem;
+}
+
+/* ============= ICONOS EN TABLAS ============= */
+
+table i,
+.table i {
+    margin-right: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.table-action-icons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.table-action-icons a,
+.table-action-icons button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-primary-50, #eaf3fa);
+    color: var(--color-primary-600, #2082c3);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-base, 0.3s ease);
+    text-decoration: none;
+}
+
+.table-action-icons a:hover,
+.table-action-icons button:hover {
+    background: var(--color-primary-200, #a8d4f1);
+    color: var(--color-primary-800, #145789);
+    transform: scale(1.1);
+}
+
+.table-action-icons a.delete,
+.table-action-icons button.delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger, #ef4444);
+}
+
+.table-action-icons a.delete:hover,
+.table-action-icons button.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--color-danger, #ef4444);
+}
+
+/* ============= ICONOS EN CARDS ============= */
+
+.card-header i,
+.card-title i {
+    margin-right: 0.5rem;
+    color: var(--color-primary-600, #2082c3);
+}
+
+.card-header-icon {
+    font-size: 1.3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--color-primary-50, #eaf3fa);
+    border-radius: 50%;
+    margin-right: 1rem;
+    color: var(--color-primary-600, #2082c3);
+}
+
+/* ============= ICONOS DE ESTADO ============= */
+
+.status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    margin-right: 0.5rem;
+}
+
+.status-icon.active {
+    background: var(--color-success, #10b981);
+    color: white;
+}
+
+.status-icon.inactive {
+    background: var(--color-neutral-300, #9ca4b2);
+    color: white;
+}
+
+.status-icon.pending {
+    background: var(--color-warning, #f59e0b);
+    color: white;
+}
+
+.status-icon.error {
+    background: var(--color-danger, #ef4444);
+    color: white;
+}
+
+/* ============= ICONOS EN BADGES ============= */
+
+.badge i,
+.badge .fas,
+.badge .far {
+    margin-right: 0.4rem;
+    font-size: 0.85em;
+}
+
+/* ============= ICONOS DE CARGA ============= */
+
+.spinner-icon,
+.icon-loading {
+    display: inline-block;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============= ICONOS FLOTANTES ============= */
+
+.icon-floating {
+    position: fixed;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--gradient-primary, linear-gradient(135deg, #145789 0%, #2082c3 100%));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 12px rgba(20, 87, 137, 0.3);
+    cursor: pointer;
+    transition: all var(--transition-base, 0.3s ease);
+    z-index: var(--z-floating, 999);
+}
+
+.icon-floating:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(20, 87, 137, 0.4);
+}
+
+.icon-floating.bottom-right {
+    bottom: 2rem;
+    right: 2rem;
+}
+
+.icon-floating.bottom-left {
+    bottom: 2rem;
+    left: 2rem;
+}
+
+.icon-floating.top-right {
+    top: 2rem;
+    right: 2rem;
+}
+
+/* ============= ICONOS EN MODALES ============= */
+
+.modal-header-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary-600, #2082c3);
+}
+
+.modal-header-icon.success { color: var(--color-success, #10b981); }
+.modal-header-icon.warning { color: var(--color-warning, #f59e0b); }
+.modal-header-icon.danger { color: var(--color-danger, #ef4444); }
+
+/* ============= ICONOS EN INPUTS ============= */
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-left {
+    position: absolute;
+    left: 1rem;
+    color: var(--color-neutral-500, #5a6376);
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.input-with-icon .login-control,
+.input-with-icon input[type="text"],
+.input-with-icon input[type="email"],
+.input-with-icon input[type="password"],
+.input-with-icon select {
+    padding-left: 2.75rem;
+}
+
+/* ============= ICONOS EN LISTAS ============= */
+
+.list-with-icons li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.list-with-icons li:before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary-600, #2082c3);
+}
+
+.list-with-icons li i {
+    min-width: 1.2rem;
+    text-align: center;
+}
+
+/* ============= TAMAÑOS DE ICONOS ============= */
+
+.icon-xs { font-size: 0.75rem; }
+.icon-sm { font-size: 0.95rem; }
+.icon-base { font-size: 1rem; }
+.icon-lg { font-size: 1.3rem; }
+.icon-xl { font-size: 1.6rem; }
+.icon-2xl { font-size: 2rem; }
+
+/* ============= COLORES DE ICONOS ============= */
+
+.icon-primary { color: var(--color-primary-600, #2082c3); }
+.icon-success { color: var(--color-success, #10b981); }
+.icon-warning { color: var(--color-warning, #f59e0b); }
+.icon-danger { color: var(--color-danger, #ef4444); }
+.icon-info { color: var(--color-info, #3b82f6); }
+.icon-neutral { color: var(--color-neutral-500, #5a6376); }
+.icon-white { color: white; }
+
+/* ============= TRANSICIONES DE ICONOS ============= */
+
+.icon-animated {
+    transition: all var(--transition-base, 0.3s ease);
+}
+
+.icon-animated:hover {
+    transform: translateY(-3px);
+    color: var(--color-primary-600, #2082c3);
+}
+
+.icon-bounce {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-0.5rem); }
+}
+
+/* ============= RESPONSIVE ============= */
+
+@media (max-width: 768px) {
+    .nav-list a i,
+    .nav-grupo-titulo i {
+        font-size: 1rem;
+        margin-right: 0.5rem;
+    }
+
+    .icon-floating {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.3rem;
+        bottom: 1.5rem;
+        right: 1.5rem;
+    }
+
+    .table-action-icons a,
+    .table-action-icons button {
+        width: 1.75rem;
+        height: 1.75rem;
+        font-size: 0.8rem;
+    }
+
+    .card-header-icon {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-list a i,
+    .nav-grupo-titulo i {
+        font-size: 0.95rem;
+    }
+
+    .icon-floating {
+        width: 2.75rem;
+        height: 2.75rem;
+        font-size: 1.2rem;
+        bottom: 1rem;
+        right: 1rem;
+    }
+
+    .table-action-icons {
+        gap: 0.25rem;
+    }
+
+    .table-action-icons a,
+    .table-action-icons button {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.7rem;
+    }
+}

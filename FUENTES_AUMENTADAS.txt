@@ -1,0 +1,128 @@
+📝 ACTUALIZACIÓN: TAMAÑOS DE FUENTE AUMENTADOS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ ¿QUÉ SE CAMBIÓ?
+
+Se han aumentado significativamente los tamaños de fuente en toda la interfaz 
+para mejor legibilidad según tu solicitud.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 COMPARACIÓN ANTES Y DESPUÉS
+
+COMPONENTE              ANTES              DESPUÉS           AUMENTO
+─────────────────────────────────────────────────────────────────────────
+Body Text              1rem               1.1rem            +10%
+Botones                0.875rem           1.05rem           +20%
+Inputs/Selects         1rem               1.05rem           +5%
+Labels                 0.875rem           1.05rem           +20%
+Tablas (th/td)         0.8rem - 0.72rem   1.05rem           +40%
+Badges                 0.75rem            1rem              +33%
+Alerts                 (sin especificar)  1.05rem           +definido
+H1 Titles              1.875rem           2.8rem            +49%
+H2 Titles              1.5rem             2.2rem            +47%
+H3 Titles              1.25rem            1.75rem           +40%
+H4 Titles              1.125rem           1.5rem            +33%
+Login H1               1.75rem            2.2rem            +26%
+Navegación             0.7rem             0.95rem           +36%
+Submenu                0.72rem            1rem              +39%
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 ARCHIVOS ACTUALIZADOS
+
+✅ css/design-system.css
+   - Escala de fuentes base aumentada
+   - H1-H6 con nuevos tamaños más legibles
+
+✅ css/components.css
+   - Botones: 1.05rem
+   - Inputs: 1.05rem
+   - Labels: 1.05rem
+   - Card titles: 1.35rem
+   - Badges: 1rem
+   - Alerts: 1.05rem
+   - Tablas: 1.05rem
+
+✅ css/layout.css
+   - Navegación: 0.95rem
+   - Submenu: 1rem
+   - Secciones h2: 2rem
+
+✅ css/login-modern.css
+   - Login H1: 2.2rem
+   - Labels: 1.05rem
+   - Inputs: 1.05rem
+   - Botón: 1.1rem
+
+✅ css/dashboard.css
+   - Secciones h2: 2rem
+   - Card h2: 1.35rem
+   - Submenu: 1rem
+   - Hero h1: 2rem
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 RESULTADO
+
+La interfaz ahora es:
+   ✅ Mucho más legible
+   ✅ Más cómoda de usar
+   ✅ Mejor contraste visual
+   ✅ Especialmente útil en pantallas pequeñas
+   ✅ Más accesible para todos
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 CÓMO PERSONALIZAR AÚN MÁS
+
+Si deseas aumentar o disminuir más los tamaños, edita estas líneas en 
+css/design-system.css:
+
+```css
+:root {
+    --font-size-xs: 0.95rem;    ← Cambiar para textos muy pequeños
+    --font-size-sm: 1.05rem;    ← Cambiar para textos pequeños
+    --font-size-base: 1.1rem;   ← Cambiar para texto normal
+    --font-size-lg: 1.35rem;    ← Cambiar para textos grandes
+    --font-size-xl: 1.55rem;    ← Cambiar para títulos medianos
+    --font-size-2xl: 1.95rem;   ← Cambiar para títulos grandes
+    --font-size-3xl: 2.4rem;    ← Cambiar para títulos muy grandes
+}
+```
+
+También puedes editar directamente en cada componente CSS para más control.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📱 NOTA SOBRE RESPONSIVE
+
+Los tamaños se mantienen proporcionales en:
+   • Desktop (1200px+)
+   • Tablet (768px - 1199px)
+   • Mobile (< 480px)
+
+Algunos tamaños pueden ajustarse automáticamente en dispositivos pequeños 
+para mantener la legibilidad.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ PRÓXIMAS ACCIONES
+
+1. Recarga tu navegador (Ctrl+F5)
+2. Limpia caché (Ctrl+Shift+Delete) si es necesario
+3. Revisa ejemplo-integracion.html para ver los cambios
+4. Verifica login en index.php
+
+═══════════════════════════════════════════════════════════════════════════════
+
+¿Necesitas más cambios?
+
+   - Mayor tamaño: Modifica los valores en design-system.css
+   - Componente específico: Edita directamente el archivo CSS
+   - Ayuda: Consulta CHEAT_SHEET.md o GUIA_INTEGRACION.md
+
+═══════════════════════════════════════════════════════════════════════════════
+
+¡Disfruta de los textos más grandes y legibles! 🎨

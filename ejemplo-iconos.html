@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Iconos - SoftGaresp</title>
+    
+    <!-- Estilos del Sistema de Diseño -->
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/icons-system.css">
+    
+    <!-- Bootstrap (opcional, para grid) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="fontawesome-free-6.5.1-web/css/all.min.css">
+    
+    <style>
+        body.demo-app {
+            background: var(--color-neutral-50);
+        }
+        
+        .demo-section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .demo-section h2 {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-primary-100);
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .demo-item {
+            padding: 1.5rem;
+            background: var(--color-neutral-50);
+            border-radius: 8px;
+            border: 1px solid var(--color-neutral-200);
+        }
+        
+        .demo-item-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--color-neutral-700);
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .demo-item code {
+            font-size: 0.85rem;
+            color: #d73a49;
+            background: var(--color-neutral-100);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .demo-flex {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .container-demo {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+    </style>
+</head>
+<body class="demo-app">
+    
+    <!-- HEADER CON ICONOS -->
+    <header class="site-header">
+        <div class="header-top">
+            <a href="#" class="brand-link">
+                <i class="fas fa-cube" style="font-size: 2rem; color: var(--color-primary-800);"></i>
+                <span class="brand-producto">SoftGaresp</span>
+            </a>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <a href="#" class="user-profile-link">
+                        <i class="fas fa-user-circle"></i> Juan Díaz
+                    </a>
+                    <button class="btn btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NAVEGACIÓN CON ICONOS -->
+        <nav class="main-nav">
+            <ul class="nav-list">
+                <li>
+                    <a href="#" class="active">
+                        <i class="fas fa-home"></i>
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-users"></i>
+                        Clientes
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-shopping-cart"></i>
+                        Ventas
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-box"></i>
+                        Inventario
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-file-invoice"></i>
+                        Facturas
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-chart-bar"></i>
+                        Reportes
+                    </a>
+                </li>
+                <li>
+                    <details>
+                        <summary class="nav-grupo-titulo">
+                            <i class="fas fa-cog"></i>
+                            Administración
+                        </summary>
+                        <ul class="nav-submenu">
+                            <li><a href="#"><i class="fas fa-user-tie"></i> Usuarios</a></li>
+                            <li><a href="#"><i class="fas fa-sliders-h"></i> Configuración</a></li>
+                            <li><a href="#"><i class="fas fa-database"></i> Base de Datos</a></li>
+                        </ul>
+                    </details>
+                </li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container-demo">
+        
+        <!-- ============= ALERTAS CON ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-bell icon-primary"></i> Alertas y Notificaciones</h2>
+            
+            <div class="alert alert-success" role="alert">
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Éxito:</strong> Los cambios se guardaron correctamente.</span>
+            </div>
+            
+            <div class="alert alert-warning" role="alert">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span><strong>Advertencia:</strong> Este campo es obligatorio.</span>
+            </div>
+            
+            <div class="alert alert-danger" role="alert">
+                <i class="fas fa-times-circle"></i>
+                <span><strong>Error:</strong> Ocurrió un problema al procesar tu solicitud.</span>
+            </div>
+            
+            <div class="alert alert-info" role="alert">
+                <i class="fas fa-info-circle"></i>
+                <span><strong>Información:</strong> Tienes 3 nuevas notificaciones pendientes.</span>
+            </div>
+        </section>
+        
+        <!-- ============= BOTONES CON ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-hand-pointer icon-primary"></i> Botones con Iconos</h2>
+            
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Crear Nuevo
+                    </button>
+                    <div class="demo-item-title"><code>.btn-primary</code></div>
+                </div>
+                
+                <div class="demo-item">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Descargar
+                    </button>
+                    <div class="demo-item-title"><code>.btn-secondary</code></div>
+                </div>
+                
+                <div class="demo-item">
+                    <button class="btn btn-outline-primary">
+                        <i class="fas fa-edit"></i> Editar
+                    </button>
+                    <div class="demo-item-title"><code>.btn-outline</code></div>
+                </div>
+                
+                <div class="demo-item">
+                    <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-check"></i> Guardar
+                    </button>
+                    <div class="demo-item-title"><code>.btn-sm</code></div>
+                </div>
+                
+                <div class="demo-item">
+                    <button class="btn btn-primary btn-lg">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                    <div class="demo-item-title"><code>.btn-lg</code></div>
+                </div>
+                
+                <div class="demo-item">
+                    <button class="btn btn-primary" disabled>
+                        <i class="fas fa-lock"></i> Deshabilitado
+                    </button>
+                    <div class="demo-item-title"><code>disabled</code></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============= FORMULARIOS CON ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-form icon-primary"></i> Formularios con Iconos</h2>
+            
+            <form>
+                <div class="form-group">
+                    <label for="user-input">
+                        <i class="fas fa-user"></i> Nombre de Usuario
+                    </label>
+                    <input type="text" id="user-input" class="form-control" placeholder="Ingresa tu usuario">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email-input">
+                        <i class="fas fa-envelope"></i> Correo Electrónico
+                    </label>
+                    <input type="email" id="email-input" class="form-control" placeholder="correo@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone-input">
+                        <i class="fas fa-phone"></i> Teléfono
+                    </label>
+                    <input type="tel" id="phone-input" class="form-control" placeholder="+1 (555) 000-0000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="role-select">
+                        <i class="fas fa-user-tag"></i> Rol
+                    </label>
+                    <select id="role-select" class="form-control">
+                        <option>Selecciona un rol</option>
+                        <option>Administrador</option>
+                        <option>Vendedor</option>
+                        <option>Cliente</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+        
+        <!-- ============= ACCIONES DE TABLA ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-table icon-primary"></i> Acciones en Tablas</h2>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#001</td>
+                        <td><i class="fas fa-user-circle"></i> Juan Díaz</td>
+                        <td>juan@example.com</td>
+                        <td><span class="badge badge-success"><i class="fas fa-check"></i> Activo</span></td>
+                        <td>
+                            <div class="table-action-icons">
+                                <a href="#" title="Ver"><i class="fas fa-eye"></i></a>
+                                <a href="#" title="Editar"><i class="fas fa-edit"></i></a>
+                                <button class="delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#002</td>
+                        <td><i class="fas fa-user-circle"></i> María González</td>
+                        <td>maria@example.com</td>
+                        <td><span class="badge badge-success"><i class="fas fa-check"></i> Activo</span></td>
+                        <td>
+                            <div class="table-action-icons">
+                                <a href="#" title="Ver"><i class="fas fa-eye"></i></a>
+                                <a href="#" title="Editar"><i class="fas fa-edit"></i></a>
+                                <button class="delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#003</td>
+                        <td><i class="fas fa-user-circle"></i> Carlos López</td>
+                        <td>carlos@example.com</td>
+                        <td><span class="badge badge-warning"><i class="fas fa-clock"></i> Pendiente</span></td>
+                        <td>
+                            <div class="table-action-icons">
+                                <a href="#" title="Ver"><i class="fas fa-eye"></i></a>
+                                <a href="#" title="Editar"><i class="fas fa-edit"></i></a>
+                                <button class="delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <!-- ============= CARDS CON ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-layer-group icon-primary"></i> Cards con Iconos</h2>
+            
+            <div class="demo-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Ventas</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-value">$125,430</p>
+                        <p class="card-text">Ventas del mes actual</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Clientes</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-value">842</p>
+                        <p class="card-text">Clientes registrados</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <h3>Productos</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-value">234</p>
+                        <p class="card-text">Productos en inventario</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Crecimiento</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-value">+32%</p>
+                        <p class="card-text">Crecimiento vs. mes anterior</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============= BADGES CON ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-tags icon-primary"></i> Badges y Estados</h2>
+            
+            <div class="demo-flex">
+                <span class="badge badge-success"><i class="fas fa-check-circle"></i> Activo</span>
+                <span class="badge badge-danger"><i class="fas fa-ban"></i> Inactivo</span>
+                <span class="badge badge-warning"><i class="fas fa-hourglass-half"></i> Pendiente</span>
+                <span class="badge badge-info"><i class="fas fa-info-circle"></i> Información</span>
+                <span class="badge badge-primary"><i class="fas fa-star"></i> Premium</span>
+            </div>
+        </section>
+        
+        <!-- ============= TAMAÑOS DE ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-ruler-vertical icon-primary"></i> Tamaños de Iconos</h2>
+            
+            <div class="demo-flex" style="gap: 2rem;">
+                <div>
+                    <i class="fas fa-star icon-xs" style="color: var(--color-primary-600);"></i>
+                    <div class="demo-item-title">XS (.icon-xs)</div>
+                </div>
+                <div>
+                    <i class="fas fa-star icon-sm" style="color: var(--color-primary-600);"></i>
+                    <div class="demo-item-title">SM (.icon-sm)</div>
+                </div>
+                <div>
+                    <i class="fas fa-star icon-base" style="color: var(--color-primary-600);"></i>
+                    <div class="demo-item-title">Base (.icon-base)</div>
+                </div>
+                <div>
+                    <i class="fas fa-star icon-lg" style="color: var(--color-primary-600);"></i>
+                    <div class="demo-item-title">LG (.icon-lg)</div>
+                </div>
+                <div>
+                    <i class="fas fa-star icon-xl" style="color: var(--color-primary-600);"></i>
+                    <div class="demo-item-title">XL (.icon-xl)</div>
+                </div>
+                <div>
+                    <i class="fas fa-star icon-2xl" style="color: var(--color-primary-600);"></i>
+                    <div class="demo-item-title">2XL (.icon-2xl)</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============= COLORES DE ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-palette icon-primary"></i> Colores de Iconos</h2>
+            
+            <div class="demo-flex" style="gap: 1.5rem;">
+                <div style="text-align: center;">
+                    <i class="fas fa-circle icon-lg icon-primary"></i>
+                    <div class="demo-item-title">.icon-primary</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-circle icon-lg icon-success"></i>
+                    <div class="demo-item-title">.icon-success</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-circle icon-lg icon-warning"></i>
+                    <div class="demo-item-title">.icon-warning</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-circle icon-lg icon-danger"></i>
+                    <div class="demo-item-title">.icon-danger</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-circle icon-lg icon-info"></i>
+                    <div class="demo-item-title">.icon-info</div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-circle icon-lg icon-neutral"></i>
+                    <div class="demo-item-title">.icon-neutral</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ============= LISTAS CON ICONOS ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-list icon-primary"></i> Listas con Iconos</h2>
+            
+            <ul class="list-with-icons">
+                <li>
+                    <i class="fas fa-check icon-success"></i>
+                    <span>Configuración completada correctamente</span>
+                </li>
+                <li>
+                    <i class="fas fa-check icon-success"></i>
+                    <span>Base de datos sincronizada</span>
+                </li>
+                <li>
+                    <i class="fas fa-check icon-success"></i>
+                    <span>Permisos de usuario asignados</span>
+                </li>
+                <li>
+                    <i class="fas fa-exclamation-triangle icon-warning"></i>
+                    <span>Algunas funciones requieren actualización</span>
+                </li>
+            </ul>
+        </section>
+        
+        <!-- ============= ICONOS COMUNES ============= -->
+        <section class="demo-section">
+            <h2><i class="fas fa-icons icon-primary"></i> Iconos Comunes Recomendados</h2>
+            
+            <div class="demo-grid">
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-home icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-home</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-users icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-users</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-shopping-cart icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-shopping-cart</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-box icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-box</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-chart-bar icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-chart-bar</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-cog icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-cog</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-file-invoice icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-file-invoice</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-dollar-sign icon-2xl icon-success"></i>
+                    <div class="demo-item-title"><code>fa-dollar-sign</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-search icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-search</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-download icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-download</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-trash icon-2xl icon-danger"></i>
+                    <div class="demo-item-title"><code>fa-trash</code></div>
+                </div>
+                <div class="demo-item" style="text-align: center;">
+                    <i class="fas fa-edit icon-2xl icon-primary"></i>
+                    <div class="demo-item-title"><code>fa-edit</code></div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+</body>
+</html>

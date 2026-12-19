@@ -1,0 +1,311 @@
+/* Dashboard & Modern Pages Enhancement */
+
+/* Sistema App Base */
+body.sistema-app {
+    background: var(--color-neutral-50);
+    color: var(--color-neutral-900);
+    font-family: "Roboto", "Lato", "Segoe UI", "Inter", sans-serif;
+}
+
+.sistema-app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Container and Sections */
+.sistema-app > section {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: var(--spacing-2xl) auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.sistema-app > section:not(.ventas-operacion) {
+    width: min(1380px, calc(100% - 32px));
+}
+
+/* Section Titles */
+.sistema-app > section > h2 {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+    margin: 0 0 var(--spacing-xl);
+    padding: 0 0 var(--spacing-lg);
+    border-bottom: 2px solid var(--color-primary-200);
+    text-transform: none;
+}
+
+.sistema-app > section > .row > [class*="col-"] > h2 {
+    font-size: 1.35rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-neutral-800);
+    margin: 0 0 var(--spacing-lg);
+    padding: 0 0 var(--spacing-md);
+    border-bottom: 1px solid var(--color-primary-100);
+}
+
+/* Hero Sections */
+.sistema-app :is(.comercial-hero, .pedido-hero, .cotizacion-intro, .movimiento-hero) {
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.sistema-app :is(.comercial-hero, .pedido-hero, .cotizacion-intro, .movimiento-hero) h1 {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+    margin: var(--spacing-md) 0;
+}
+
+.sistema-app :is(.comercial-hero, .pedido-hero, .cotizacion-intro, .movimiento-hero) p {
+    color: var(--color-neutral-600);
+    margin: var(--spacing-md) 0;
+    font-size: 1.1rem;
+}
+
+.sistema-app :is(.comercial-eyebrow, .pedido-eyebrow, .cotizacion-eyebrow, .movimiento-eyebrow) {
+    color: var(--color-primary-600);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.5px;
+}
+
+/* Panel Styles */
+.sistema-app :is(.comercial-opcion, .pedido-panel, .cotizacion-panel, .movimiento-panel) {
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+}
+
+.sistema-app :is(.comercial-opcion, .pedido-panel, .cotizacion-panel, .movimiento-panel):hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: var(--color-primary-300);
+}
+
+/* Subnav */
+.sistema-app :is(.comercial-subnav, .movimiento-subnav) {
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+}
+
+.sistema-app :is(.comercial-subnav, .movimiento-subnav) a {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    color: var(--color-neutral-600);
+    text-decoration: none;
+    font-weight: var(--font-weight-semibold);
+    font-size: 1rem;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+}
+
+.sistema-app :is(.comercial-subnav, .movimiento-subnav) a:hover {
+    background: var(--color-primary-50);
+    color: var(--color-primary-800);
+}
+
+.sistema-app :is(.comercial-subnav, .movimiento-subnav) a.active {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+/* Ventas Operation */
+.sistema-app .ventas-operacion-encabezado {
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    box-shadow: var(--shadow-sm);
+}
+
+.sistema-app .ventas-operacion-encabezado h1 {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+}
+
+.sistema-app .ventas-operacion-fecha {
+    background: var(--color-neutral-50);
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--color-neutral-700);
+    font-weight: var(--font-weight-semibold);
+}
+
+.sistema-app .ventas-operacion-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-weight-bold);
+}
+
+.sistema-app .ventas-operacion-layout > .ventas-operacion-panel {
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+}
+
+.sistema-app .venta-total-panel {
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-lg);
+}
+
+.sistema-app .ventas-operacion #registro #total-venta {
+    color: white;
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-bold);
+}
+
+.sistema-app .ventas-operacion #registro .ventas-registrar-boton {
+    background: var(--color-primary-900);
+    color: white;
+    border: none;
+    font-weight: var(--font-weight-semibold);
+    transition: all var(--transition-base);
+}
+
+.sistema-app .ventas-operacion #registro .ventas-registrar-boton:hover {
+    background: var(--color-primary-800);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Search Bar */
+.sistema-app .ventas-encabezado-buscar input {
+    background: white;
+    border: 1px solid var(--color-neutral-300);
+    border-radius: var(--radius-lg);
+    color: var(--color-neutral-900);
+    padding: var(--spacing-md);
+    transition: all var(--transition-base);
+}
+
+.sistema-app .ventas-encabezado-buscar input:focus {
+    border-color: var(--color-primary-500);
+    box-shadow: 0 0 0 3px rgba(32, 130, 195, 0.1);
+}
+
+.sistema-app .ventas-encabezado-buscar i {
+    color: var(--color-primary-600);
+}
+
+/* Chips */
+.sistema-app .cotizacion-folio-chip {
+    background: var(--color-primary-50);
+    color: var(--color-primary-800);
+    border: 1px solid var(--color-primary-200);
+    border-radius: var(--radius-full);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    display: inline-block;
+}
+
+/* Footer */
+.sistema-app .site-footer {
+    background: var(--gradient-dark);
+    color: white;
+    border-top: 1px solid var(--color-neutral-800);
+    padding: var(--spacing-3xl) var(--spacing-xl);
+    margin-top: auto;
+    text-align: center;
+}
+
+/* Modales */
+.modal-enmarcado .sistema-edicion #registro {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* Sistema Edicion */
+.sistema-edicion > h2 {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-neutral-900);
+    margin: var(--spacing-2xl) auto var(--spacing-xl);
+}
+
+.sistema-edicion #registro {
+    max-width: 900px !important;
+    width: min(900px, calc(100% - 32px)) !important;
+    background: white;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .sistema-app > section {
+        margin: var(--spacing-xl) auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .sistema-app > section {
+        padding: 0 var(--spacing-md);
+    }
+
+    .sistema-app > section > h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .sistema-app :is(.comercial-opcion, .pedido-panel, .cotizacion-panel, .movimiento-panel) {
+        padding: var(--spacing-lg);
+    }
+
+    .sistema-app :is(.comercial-subnav, .movimiento-subnav) {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .sistema-app > section > .row {
+        margin: 0 !important;
+    }
+
+    .sistema-app > section > .row > [class*="col-"] {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .sistema-app :is(.comercial-hero, .pedido-hero, .cotizacion-intro, .movimiento-hero) h1 {
+        font-size: var(--font-size-xl);
+    }
+
+    #registro,
+    #registro2 {
+        padding: var(--spacing-lg);
+    }
+}
