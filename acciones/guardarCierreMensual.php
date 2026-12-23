@@ -27,6 +27,7 @@ if ($mesValidado === null) {
     rechazarCierreMensual('Selecciona un periodo válido.');
 }
 $periodo = $mesValidado->format('Y-m-01');
+$aplicaReserva = $periodo >= '2026-12-01';
 
 $camposImporte = array(
     'local_adeudo_ganancia' => 'Adeudo o ganancia del local',
@@ -57,7 +58,7 @@ foreach ($secciones as $seccion => $nombreSeccion) {
     $importes = isset($datosSeccion['importe']) && is_array($datosSeccion['importe'])
         ? $datosSeccion['importe']
         : array();
-    $limiteConceptos = $seccion === 'fondo' ? 34 : 30;
+    $limiteConceptos = $seccion === 'fondo' ? ($aplicaReserva ? 35 : 34) : 30;
     if (count($conceptos) > $limiteConceptos || count($conceptos) !== count($importes)) {
         rechazarCierreMensual('Revisa los conceptos de la sección "' . $nombreSeccion . '".');
     }
@@ -75,6 +76,9 @@ foreach ($secciones as $seccion => $nombreSeccion) {
         if ($concepto === '' || !mb_check_encoding($concepto, 'UTF-8') ||
             mb_strlen($concepto, 'UTF-8') > 80) {
             rechazarCierreMensual('Cada importe debe tener un concepto válido en "' . $nombreSeccion . '".');
+        }
+        if ($aplicaReserva && $seccion === 'fondo' && strcasecmp($concepto, 'Reserva 40%') === 0 && $importeCapturado === '') {
+            rechazarCierreMensual('Captura el importe de la reserva de ganancias.');
         }
 
         $importe = $importeCapturado === '' ? '0.00' : validarImporteCierreMensual($importeCapturado);
@@ -133,6 +137,7 @@ try {
     prepararTablasCierreMensual($conn);
     date_default_timezone_set('America/Mexico_City');
     $importeFondoActual = consultarImporteInvertidoCierre($conn);
+    $reservaAutomatica = $aplicaReserva ? consultarReservaGananciasCierre($conn, new DateTimeImmutable('now')) : '0.00';
     $inventarioActualCapturado = consultarValorInventarioActual($conn);
     $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
     $importePatricia = consultarImportePatriciaCierre($conn);
@@ -154,6 +159,36 @@ foreach ($itemsValidados['fondo'] as &$itemFondo) {
 unset($itemFondo);
 if (!$invertidoEncontrado) {
     rechazarCierreMensual('Falta el concepto Invertido. Recarga el formulario e inténtalo nuevamente.');
+}
+$reservaManual = 0;
+if ($aplicaReserva) {
+    $modoReserva = isset($_POST['reserva_manual']) && is_string($_POST['reserva_manual']) ? $_POST['reserva_manual'] : '';
+    $reservaInicial = isset($_POST['reserva_inicial']) && is_string($_POST['reserva_inicial'])
+        ? validarImporteCierreMensual($_POST['reserva_inicial']) : null;
+    if (!in_array($modoReserva, array('0', '1'), true) || $reservaInicial === null) {
+        rechazarCierreMensual('Revisa la reserva de ganancias. Recarga el formulario si es necesario.');
+    }
+    $reservaEncontrada = false;
+    foreach ($itemsValidados['fondo'] as &$itemFondo) {
+        if (strcasecmp($itemFondo['concepto'], 'Reserva 40%') === 0) {
+            if ($reservaEncontrada) {
+                rechazarCierreMensual('Solo puede haber una reserva de ganancias en el fondo.');
+            }
+            $reservaEncontrada = true;
+            if ((float) $itemFondo['importe'] > 0) {
+                rechazarCierreMensual('La reserva de ganancias debe ser cero o negativa.');
+            }
+            $reservaManual = $modoReserva === '1' ||
+                (int) str_replace('.', '', $itemFondo['importe']) !== (int) str_replace('.', '', $reservaInicial) ? 1 : 0;
+            if (!$reservaManual) {
+                $itemFondo['importe'] = $reservaAutomatica;
+            }
+        }
+    }
+    unset($itemFondo);
+    if (!$reservaEncontrada) {
+        rechazarCierreMensual('Falta la reserva de ganancias. Recarga el formulario e inténtalo nuevamente.');
+    }
 }
 $inventarioActual = validarImporteCierreMensual($inventarioActualCapturado);
 if ($inventarioActual === null) {
@@ -205,25 +240,27 @@ if (!mysqli_begin_transaction($conn)) {
 $consultaCierre = mysqli_prepare(
     $conn,
     "INSERT INTO cierres_mensuales
-        (periodo, local_adeudo_ganancia, local_ganancia, inventario_actual, inventario_deuda, creado_por, actualizado_por)
-     VALUES (?, ?, ?, ?, ?, ?, ?)
+        (periodo, local_adeudo_ganancia, local_ganancia, inventario_actual, inventario_deuda, reserva_ganancias_manual, creado_por, actualizado_por)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
      ON DUPLICATE KEY UPDATE
         id_cierre = LAST_INSERT_ID(id_cierre),
         local_adeudo_ganancia = VALUES(local_adeudo_ganancia),
         local_ganancia = VALUES(local_ganancia),
         inventario_actual = VALUES(inventario_actual),
         inventario_deuda = VALUES(inventario_deuda),
+        reserva_ganancias_manual = VALUES(reserva_ganancias_manual),
         actualizado_por = VALUES(actualizado_por)"
 );
 $guardado = $consultaCierre &&
     mysqli_stmt_bind_param(
         $consultaCierre,
-        'sssssss',
+        'sssssiss',
         $periodo,
         $valoresImporte['local_adeudo_ganancia'],
         $valoresImporte['local_ganancia'],
         $valoresImporte['inventario_actual'],
         $valoresImporte['inventario_deuda'],
+        $reservaManual,
         $usuario,
         $usuario
     ) &&

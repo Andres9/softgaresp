@@ -112,7 +112,7 @@ require_once __DIR__ . '/includes/ventas_db.php';
               <?php echo $mostrar['fecha_venta'] ?>
             </td>
             <td>
-              <a href="ticketVenta.php?id=<?= (int) $mostrar['id_venta'] ?>" target="_blank" rel="noopener" title="Imprimir ticket" aria-label="Imprimir ticket"><i class="fa-solid fa-print" aria-hidden="true"></i></a>
+              <a href="ticketVenta.php?id=<?= (int) $mostrar['id_venta'] ?>" target="_blank" rel="noopener" title="Ver ticket" aria-label="Ver ticket"><i class="fa-solid fa-print" aria-hidden="true"></i></a>
             </td>
             <td>
               <a href="editarVentas.php?updVenta=<?= $mostrar['id_venta'] ?>"><i class="fa-solid fa-pen"></i></a>

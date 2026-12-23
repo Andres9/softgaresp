@@ -32,14 +32,40 @@ if (!$resultado) {
 }
 $productos = mysqli_fetch_all($resultado, MYSQLI_ASSOC);
 
-$totales = array('productos' => count($productos), 'unidades' => 0, 'inversion' => 0.0, 'venta' => 0.0, 'bajos' => 0);
+$totales = array(
+    'productos' => count($productos),
+    'unidades' => 0,
+    'inversion' => 0.0,
+    'inversion_patricia' => 0.0,
+    'venta' => 0.0,
+    'bajos' => 0,
+    'inversion_negocio' => 0.0,
+);
+
 foreach ($productos as $p) {
-    $totales['unidades'] += (int) $p['existencia'];
-    $totales['inversion'] += (int) $p['existencia'] * (float) $p['precio_costo'];
-    $totales['venta'] += (int) $p['existencia'] * (float) $p['precio_venta'];
-    if ((int) $p['inv_minimo'] > 0 && (int) $p['existencia'] <= (int) $p['inv_minimo']) {
+
+    $existencia = (int) $p['existencia'];
+    $costo = (float) $p['precio_costo'];
+    $venta = (float) $p['precio_venta'];
+    $categoria = (int) $p['id_categoria'];
+    
+
+    $totales['unidades'] += $existencia;
+    $totales['inversion'] += $existencia * $costo;
+    $totales['venta'] += $existencia * $venta;
+
+    // Sumar categorías 3 y 21 para Patricia
+    if (in_array($categoria, [3, 21], true)) {
+        $totales['inversion_patricia'] += $existencia * $costo;
+    }
+
+    if ((int) $p['inv_minimo'] > 0 && $existencia <= (int) $p['inv_minimo']) {
         $totales['bajos']++;
     }
+
+    if (!in_array($categoria, [3, 21], true)) {
+    $totales['inversion_negocio'] += $existencia * $costo;
+}
 }
 
 $mensaje = isset($_SESSION['inventario_mensaje']) && is_array($_SESSION['inventario_mensaje']) ? $_SESSION['inventario_mensaje'] : null;
@@ -70,6 +96,9 @@ include_once __DIR__ . '/includes/encabezado.php';
     <article class="movimiento-resumen-card movimiento-recargas"><span><i class="fa-solid fa-tags" aria-hidden="true"></i> Venta potencial (VentaTotal)</span><strong><?= $d($totales['venta']) ?></strong></article>
     <article class="movimiento-resumen-card movimiento-ganancia"><span><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Ganancia potencial</span><strong><?= $d($totales['venta'] - $totales['inversion']) ?></strong></article>
     <article class="movimiento-resumen-card movimiento-egresos"><span><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> En mínimo o por debajo</span><strong><?= number_format($totales['bajos']) ?></strong></article>
+    <article class="movimiento-resumen-card movimiento-ganancia"><span><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Patricia</span><strong><?= $d($totales['inversion_patricia']) ?></strong></article>
+    <article class="movimiento-resumen-card movimiento-ganancia"><span><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Negocio</span>    <strong><?= $d($totales['inversion_negocio']) ?></strong></article>
+
   </section>
 
   <ul class="nav nav-tabs mb-3" id="inv-pestanas" role="tablist">

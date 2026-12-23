@@ -25,6 +25,7 @@ function prepararTablasCierreMensual($conn)
             gastos_base DECIMAL(13,2) NOT NULL DEFAULT 0,
             inventario_actual DECIMAL(13,2) NOT NULL DEFAULT 0,
             inventario_deuda DECIMAL(13,2) NOT NULL DEFAULT 0,
+            reserva_ganancias_manual TINYINT(1) NOT NULL DEFAULT 0,
             creado_por VARCHAR(100) NOT NULL,
             actualizado_por VARCHAR(100) NOT NULL,
             creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -33,6 +34,16 @@ function prepararTablasCierreMensual($conn)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci";
         if (!mysqli_query($conn, $sqlCierres)) {
             throw new RuntimeException('No fue posible preparar los cierres mensuales: ' . mysqli_error($conn));
+        }
+
+        $columnaReserva = mysqli_query($conn, "SHOW COLUMNS FROM cierres_mensuales WHERE Field = 'reserva_ganancias_manual'");
+        if (!$columnaReserva) {
+            throw new RuntimeException('No fue posible revisar la reserva de ganancias: ' . mysqli_error($conn));
+        }
+        $existeReserva = mysqli_num_rows($columnaReserva) > 0;
+        mysqli_free_result($columnaReserva);
+        if (!$existeReserva && !mysqli_query($conn, 'ALTER TABLE cierres_mensuales ADD COLUMN reserva_ganancias_manual TINYINT(1) NOT NULL DEFAULT 0')) {
+            throw new RuntimeException('No fue posible preparar la reserva de ganancias: ' . mysqli_error($conn));
         }
 
         $sqlDetalles = "CREATE TABLE IF NOT EXISTS cierres_mensuales_detalle (
@@ -132,16 +143,38 @@ function consultarImporteInvertidoCierre($conn)
     return isset($importe[0]) && $importe[0] === '-' ? substr($importe, 1) : '-' . $importe;
 }
 
+function consultarReservaGananciasCierre($conn, DateTimeImmutable $ahora)
+{
+    $inicio = '2026-12-19 00:00:00';
+    $fin = $ahora->format('Y-m-d H:i:s');
+    $consulta = mysqli_prepare($conn, "SELECT -ROUND(COALESCE(SUM(ganancia), 0) * 0.40, 2)
+        FROM ventas WHERE fecha_venta >= ? AND fecha_venta <= ?
+        AND ganancia > 0 AND (seccion <> 2 OR seccion IS NULL)");
+    if (!$consulta || !mysqli_stmt_bind_param($consulta, 'ss', $inicio, $fin) ||
+        !mysqli_stmt_execute($consulta) || !mysqli_stmt_bind_result($consulta, $total) ||
+        !mysqli_stmt_fetch($consulta)) {
+        $error = $consulta ? mysqli_stmt_error($consulta) : mysqli_error($conn);
+        if ($consulta) mysqli_stmt_close($consulta);
+        throw new RuntimeException('No fue posible consultar la reserva de ganancias: ' . $error);
+    }
+    mysqli_stmt_close($consulta);
+    $importe = validarImporteCierreMensual((string) $total);
+    if ($importe === null) {
+        throw new RuntimeException('La reserva de ganancias supera el límite permitido para el fondo.');
+    }
+    return $importe;
+}
+
 function consultarCierreMensual($conn, $periodo)
 {
     $consulta = mysqli_prepare(
         $conn,
-        'SELECT id_cierre, local_adeudo_ganancia, local_ganancia, gastos_base, inventario_actual, inventario_deuda
+        'SELECT id_cierre, local_adeudo_ganancia, local_ganancia, gastos_base, inventario_actual, inventario_deuda, reserva_ganancias_manual
          FROM cierres_mensuales WHERE periodo = ?'
     );
     if (!$consulta || !mysqli_stmt_bind_param($consulta, 's', $periodo) ||
         !mysqli_stmt_execute($consulta) ||
-        !mysqli_stmt_bind_result($consulta, $idCierre, $adeudoLocal, $gananciaLocal, $gastosBase, $inventarioActual, $inventarioDeuda)) {
+        !mysqli_stmt_bind_result($consulta, $idCierre, $adeudoLocal, $gananciaLocal, $gastosBase, $inventarioActual, $inventarioDeuda, $reservaManual)) {
         $error = $consulta ? mysqli_stmt_error($consulta) : mysqli_error($conn);
         error_log('No fue posible consultar el cierre mensual: ' . $error);
         if ($consulta) {
@@ -165,6 +198,7 @@ function consultarCierreMensual($conn, $periodo)
             'gastos_base' => $gastosBase,
             'inventario_actual' => $inventarioActual,
             'inventario_deuda' => $inventarioDeuda,
+            'reserva_ganancias_manual' => (int) $reservaManual,
             'detalles' => array(),
             'cuentas' => array()
         );

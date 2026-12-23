@@ -124,6 +124,104 @@ include_once 'includes/encabezado.php';
     </div>
   </section>
 
+  <section class="contabilidad-panel" aria-labelledby="contabilidad-prestamo">
+    <div class="contabilidad-panel-heading">
+      <span class="contabilidad-panel-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+      <div>
+        <p>Ventas por categoría</p>
+        <h2 id="contabilidad-prestamo">Ventas de dulce</h2>
+      </div>
+    </div>
+    <div class="contabilidad-table-wrap">
+      <table class="table contabilidad-table">
+      <thead>
+        <tr>
+          <th scope="col">Categoría</th>
+          <th scope="col">Ventas</th>
+          <th scope="col">Invertido</th>
+          <th scope="col">Ganancia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+
+          <th scope="row">Dulces <small class="contabilidad-fecha-ajuste">Último ajuste: <?= $mostrarFechaAjuste(8) ?></small></th>
+          <th class="cantidad">
+           <?php
+            $ventasTotales = "SELECT SUM(costo) FROM ventas WHERE seccion=8";
+            $resultado = mysqli_query($conn, $ventasTotales);
+            while ($mostrar = mysqli_fetch_array($resultado)) {
+              $vt  = number_format($mostrar[0], 2, '.', ',');
+              echo ("$" . $vt . PHP_EOL . "");
+            }
+            ?>
+          </th>
+          <th class="cantidad">
+            <?php
+            $ventasTotales = "SELECT SUM(preciocosto) FROM ventas WHERE seccion=8";
+            $resultado = mysqli_query($conn, $ventasTotales);
+            while ($mostrar = mysqli_fetch_array($resultado)) {
+              $vt  = number_format($mostrar[0], 2, '.', ',');
+              echo ("$" . $vt . PHP_EOL . "");
+            }
+
+            ?>
+          </th>
+          <th class="cantidad">
+            <?php
+            $ventasTotales = "SELECT SUM(ganancia) FROM ventas WHERE seccion=8";
+            $resultado = mysqli_query($conn, $ventasTotales);
+            while ($mostrar = mysqli_fetch_array($resultado)) {
+              $vt  = number_format($mostrar[0], 2, '.', ',');
+              echo ("$" . $vt . PHP_EOL . "");
+            }
+
+            ?>
+          </th>
+        </tr>
+   
+
+        <tr class="contabilidad-total">
+          <th scope="row">Total</th>
+          <th class="cantidad_total">
+            <?php
+            $ventasTotales = "SELECT SUM(costo) FROM ventas WHERE seccion=8";
+            $resultado = mysqli_query($conn, $ventasTotales);
+            while ($mostrar = mysqli_fetch_array($resultado)) {
+              $vt  = number_format($mostrar[0], 2, '.', ',');
+              echo ("$" . $vt . PHP_EOL . "");
+            }
+
+            ?>
+          </th>
+          <th class="cantidad_total">
+            <?php
+            $ventasTotales = "SELECT SUM(preciocosto) FROM ventas WHERE seccion=8";
+            $resultado = mysqli_query($conn, $ventasTotales);
+            while ($mostrar = mysqli_fetch_array($resultado)) {
+              $vt  = number_format($mostrar[0], 2, '.', ',');
+              echo ("$" . $vt . PHP_EOL . "");
+            }
+
+            ?>
+          </th>
+          <th class="cantidad_total">
+            <?php
+            $ventasTotales = "SELECT SUM(ganancia) FROM ventas WHERE seccion=8";
+            $resultado = mysqli_query($conn, $ventasTotales);
+            while ($mostrar = mysqli_fetch_array($resultado)) {
+              $vt  = number_format($mostrar[0], 2, '.', ',');
+              echo ("$" . $vt . PHP_EOL . "");
+            }
+
+            ?>
+          </th>
+        </tr>
+      </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="contabilidad-panel" aria-labelledby="contabilidad-negocio">
     <div class="contabilidad-panel-heading">
       <span class="contabilidad-panel-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span>

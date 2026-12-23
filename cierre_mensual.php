@@ -33,6 +33,7 @@ if ($mesValidado === false ||
     exit('El periodo seleccionado no es válido.');
 }
 $periodo = $mesValidado->format('Y-m-01');
+$aplicaReserva = $periodo >= '2026-12-01';
 
 try {
     $cierre = consultarCierreMensual($conn, $periodo);
@@ -40,6 +41,7 @@ try {
     $vendidoRecargas = consultarVendidoDesdeUltimaCompra($conn, new DateTimeImmutable('now'));
     $importePatricia = consultarImportePatriciaCierre($conn);
     $importeFondoActual = consultarImporteInvertidoCierre($conn);
+    $reservaAutomatica = $aplicaReserva ? consultarReservaGananciasCierre($conn, new DateTimeImmutable('now')) : '0.00';
     $inventarioActual = validarImporteCierreMensual(consultarValorInventarioActual($conn));
     if ($inventarioActual === null) {
         throw new RuntimeException('El valor actual del inventario supera el límite permitido para el cierre.');
@@ -86,6 +88,8 @@ $plantillas = array(
     'deuda' => array('Teléfono', 'Papelería', 'Mamá', 'Pixal', 'Duracell', 'Copilot')
 );
 $detallesCierre = $cierre ? $cierre['detalles'] : array();
+$reservaManual = $aplicaReserva && $cierre && $cierre['reserva_ganancias_manual'] === 1;
+$importeReserva = $reservaAutomatica;
 $importeRecargas = $vendidoRecargas !== null && (float) $vendidoRecargas > 0
     ? '-' . $vendidoRecargas : '0.00';
 $cuentasCierre = $cierre ? $cierre['cuentas'] : array();
@@ -160,13 +164,12 @@ include_once __DIR__ . '/includes/encabezado.php';
     <input type="hidden" name="mes" value="<?= $escaparCierre($mes) ?>">
     <input type="hidden" name="borrador_revision" value="">
 
-    <nav class="cierre-menu" role="tablist" aria-label="Secciones del cierre" hidden>
-      <button type="button" id="cierre-tab-cuentas" role="tab" aria-controls="cierre-panel-cuentas" aria-selected="true" data-cierre-tab="cuentas"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Cuentas</button>
-      <button type="button" id="cierre-tab-local" role="tab" aria-controls="cierre-panel-local" aria-selected="false" tabindex="-1" data-cierre-tab="local"><i class="fa-solid fa-store" aria-hidden="true"></i> Local</button>
-      <button type="button" id="cierre-tab-fondo" role="tab" aria-controls="cierre-panel-fondo" aria-selected="false" tabindex="-1" data-cierre-tab="fondo"><i class="fa-solid fa-wallet" aria-hidden="true"></i> Fondo</button>
-      <button type="button" id="cierre-tab-deuda" role="tab" aria-controls="cierre-panel-deuda" aria-selected="false" tabindex="-1" data-cierre-tab="deuda"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Deuda</button>
-      <button type="button" id="cierre-tab-inventario" role="tab" aria-controls="cierre-panel-inventario" aria-selected="false" tabindex="-1" data-cierre-tab="inventario"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventario</button>
-    </nav>
+<nav class="cierre-menu" role="tablist" aria-label="Secciones del cierre" hidden>
+  <button type="button" id="cierre-tab-cuentas-fondos" role="tab" aria-controls="cierre-panel-cuentas" aria-selected="true" data-cierre-tab="cuentas-fondos"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Cuentas y fondos</button>
+  <button type="button" id="cierre-tab-local" role="tab" aria-controls="cierre-panel-local" aria-selected="false" tabindex="-1" data-cierre-tab="local"><i class="fa-solid fa-store" aria-hidden="true"></i> Local</button>
+  <button type="button" id="cierre-tab-deuda" role="tab" aria-controls="cierre-panel-deuda" aria-selected="false" tabindex="-1" data-cierre-tab="deuda"><i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i> Deuda</button>
+  <button type="button" id="cierre-tab-inventario" role="tab" aria-controls="cierre-panel-inventario" aria-selected="false" tabindex="-1" data-cierre-tab="inventario"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Inventario</button>
+</nav>
 
     <section class="movimiento-panel cierre-panel cierre-cuentas" id="cierre-panel-cuentas" role="tabpanel" aria-labelledby="cierre-tab-cuentas" data-cierre-panel="cuentas">
       <div class="cierre-panel-cabecera">
@@ -217,6 +220,7 @@ include_once __DIR__ . '/includes/encabezado.php';
         $recargasAnterior = null;
         $patriciaAnterior = null;
         $invertidoAnterior = null;
+        $reservaAnterior = null;
         if ($seccion === 'fondo') {
             foreach ($filas as $indice => $fila) {
                 if ($fondoAnterior === null && strcasecmp(trim($fila['concepto']), 'Fondo') === 0) {
@@ -231,10 +235,22 @@ include_once __DIR__ . '/includes/encabezado.php';
                 } elseif ($invertidoAnterior === null && strcasecmp(trim($fila['concepto']), 'Invertido') === 0) {
                     $invertidoAnterior = $fila['importe'];
                     unset($filas[$indice]);
+                } elseif ($aplicaReserva && $reservaAnterior === null && strcasecmp(trim($fila['concepto']), 'Reserva 40%') === 0) {
+                    $reservaAnterior = $fila['importe'];
+                    unset($filas[$indice]);
                 }
             }
+            if ($reservaManual && $reservaAnterior === null) {
+                error_log('Falta el importe manual de la reserva de ganancias del cierre.');
+                http_response_code(500);
+                exit('No se pudo cargar la reserva de ganancias del cierre.');
+            }
+            if ($reservaManual) {
+                $importeReserva = $reservaAnterior;
+            }
             $totalSeccion += $totalCuentas - (float) $fondoAnterior + (float) $importeRecargas - (float) $recargasAnterior
-                + (float) $importePatricia - (float) $patriciaAnterior + (float) $importeFondoActual - (float) $invertidoAnterior;
+                + (float) $importePatricia - (float) $patriciaAnterior + (float) $importeFondoActual - (float) $invertidoAnterior
+                + (float) $importeReserva - (float) $reservaAnterior;
         }
     ?>
     <section class="movimiento-panel cierre-panel" id="cierre-panel-<?= $escaparCierre($seccion) ?>" role="tabpanel" aria-labelledby="cierre-tab-<?= $escaparCierre($seccion) ?>" data-cierre-panel="<?= $escaparCierre($seccion) ?>" data-cierre-seccion="<?= $escaparCierre($seccion) ?>">
@@ -272,6 +288,14 @@ include_once __DIR__ . '/includes/encabezado.php';
           <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Invertido" readonly></label>
           <label><span>Importe automático (sin Patricia)</span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" value="<?= $escaparCierre($importeFondoActual) ?>" readonly></div></label>
         </div>
+        <?php if ($aplicaReserva) { ?>
+        <div class="cierre-renglon cierre-renglon-fondo" data-fondo-reserva>
+          <label><span>Concepto</span><input class="form-control" type="text" name="items[fondo][concepto][]" value="Reserva 40%" readonly></label>
+          <label><span data-reserva-estado><?= $reservaManual ? 'Importe manual' : '40 % de ganancias (sin Patricia)' ?></span><div class="cierre-importe-input"><span>$</span><input class="form-control" type="number" name="items[fondo][importe][]" step="0.01" max="0" required value="<?= $escaparCierre($importeReserva) ?>" data-reserva-importe></div></label>
+          <input type="hidden" name="reserva_manual" value="<?= $reservaManual ? '1' : '0' ?>">
+          <input type="hidden" name="reserva_inicial" value="<?= $escaparCierre($importeReserva) ?>">
+        </div>
+        <?php } ?>
         <?php } ?>
         <?php foreach ($filas as $fila) { ?>
         <div class="cierre-renglon">
@@ -287,6 +311,9 @@ include_once __DIR__ . '/includes/encabezado.php';
         </div>
         <?php } ?>
       </div>
+      <?php if ($seccion === 'fondo' && $aplicaReserva) { ?>
+      <p class="cierre-aviso-fondo">Reserva del 40 % de las ganancias positivas desde el 19/12/2026, sin Patricia. Al editarla y guardar, queda fija para este mes.</p>
+      <?php } ?>
       <button class="cierre-agregar-renglon" type="button" data-agregar="<?= $escaparCierre($seccion) ?>"><i class="fa-solid fa-plus" aria-hidden="true"></i> Agregar concepto</button>
       <?php if ($seccion === 'local') { ?>
       <div class="cierre-referencias">

@@ -4,12 +4,14 @@
     var modal = document.getElementById('modal-edicion-registro');
     var marco = document.getElementById('modal-edicion-contenido');
     var titulo = document.getElementById('modal-edicion-titulo');
-    if (!modal || !marco || !titulo || !window.bootstrap) return;
+    var dialogo = modal && modal.querySelector('.modal-dialog');
+    if (!modal || !marco || !titulo || !dialogo || !window.bootstrap) return;
 
     var editores = {
         'editarClientes.php': { titulo: 'Editar cliente', destino: 'clientes.php' },
         'editarNotas.php': { titulo: 'Editar nota', destino: 'notaCliente.php' },
         'editarVentas.php': { titulo: 'Editar venta', destino: 'ventas.php' },
+        'ticketVenta.php': { titulo: 'Ticket de venta', clase: 'ticket' },
         'pedido.php': { titulo: 'Editar pedido', parametro: 'editar', exito: 'actualizado', clase: 'pedido' },
         'cotizacion.php': { titulo: 'Editar cotización', parametro: 'editar', exito: 'actualizada', clase: 'cotizacion' },
         'usuarios.php': { titulo: 'Editar usuario', parametro: 'id', clase: 'usuario' },
@@ -30,6 +32,7 @@
         enviado = false;
         titulo.textContent = editorActual.titulo;
         marco.title = editorActual.titulo;
+        dialogo.classList.toggle('modal-xl', editorActual.clase !== 'ticket');
         marco.src = url.href;
         bootstrap.Modal.getOrCreateInstance(modal).show();
     });
@@ -50,6 +53,7 @@
             window.location.assign(ubicacion.href);
             return;
         }
+        if (editorActual.clase === 'ticket') return;
         var guardado = editorActual.destino && nombre === editorActual.destino;
         guardado = guardado || (editorActual.exito && direccion.searchParams.has(editorActual.exito));
         guardado = guardado || (editorActual.clase === 'usuario' && documento && documento.querySelector('main > .alert-success'));
@@ -90,6 +94,7 @@
     modal.addEventListener('hidden.bs.modal', function () {
         editorActual = null;
         enviado = false;
+        dialogo.classList.add('modal-xl');
         marco.src = 'about:blank';
     });
 }());

@@ -938,7 +938,7 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
                     </form>
                   <?php } ?>
                 </td>
-                <td><a href="ticketVenta.php?id=<?= (int) $mostrar['id_venta'] ?>" target="_blank" rel="noopener" title="Imprimir ticket" aria-label="Imprimir ticket"><i class="fa-solid fa-print" aria-hidden="true"></i></a></td>
+                <td><a href="ticketVenta.php?id=<?= (int) $mostrar['id_venta'] ?>" target="_blank" rel="noopener" title="Ver ticket" aria-label="Ver ticket"><i class="fa-solid fa-print" aria-hidden="true"></i></a></td>
               </tr>
               <?php
             }

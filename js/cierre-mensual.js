@@ -125,44 +125,67 @@ document.addEventListener('DOMContentLoaded', function () {
   const panelesCierre = Array.from(formulario.querySelectorAll('[data-cierre-panel]'));
   let validandoCierre = false;
 
+ 
   const mostrarSeccionCierre = function (nombre) {
     pestanasCierre.forEach(function (pestana) {
       const activa = pestana.dataset.cierreTab === nombre;
       pestana.setAttribute('aria-selected', activa ? 'true' : 'false');
       pestana.tabIndex = activa ? 0 : -1;
     });
+
     panelesCierre.forEach(function (panel) {
-      panel.hidden = panel.dataset.cierrePanel !== nombre;
+      const seccion = panel.dataset.cierrePanel;
+      const visible = nombre === 'cuentas-fondos'
+        ? seccion === 'cuentas' || seccion === 'fondo'
+        : seccion === nombre;
+
+      panel.hidden = !visible;
     });
   };
 
-  if (menuCierre && pestanasCierre.length && pestanasCierre.length === panelesCierre.length) {
+  if (menuCierre && pestanasCierre.length && panelesCierre.length) {
     formulario.classList.add('cierre-formulario-con-menu');
     mostrarSeccionCierre(pestanasCierre[0].dataset.cierreTab);
     menuCierre.hidden = false;
+
     menuCierre.addEventListener('click', function (evento) {
       const pestana = evento.target.closest('[data-cierre-tab]');
       if (pestana) mostrarSeccionCierre(pestana.dataset.cierreTab);
     });
+
     menuCierre.addEventListener('keydown', function (evento) {
       const indice = pestanasCierre.indexOf(evento.target);
       if (indice < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(evento.key)) return;
       evento.preventDefault();
+
       const siguiente = evento.key === 'Home' ? 0 : evento.key === 'End' ? pestanasCierre.length - 1 :
         (indice + (evento.key === 'ArrowRight' ? 1 : -1) + pestanasCierre.length) % pestanasCierre.length;
+
       mostrarSeccionCierre(pestanasCierre[siguiente].dataset.cierreTab);
       pestanasCierre[siguiente].focus();
     });
+
     formulario.addEventListener('invalid', function (evento) {
       if (validandoCierre) return;
+
       const panel = evento.target.closest('[data-cierre-panel]');
       if (panel) {
         validandoCierre = true;
-        mostrarSeccionCierre(panel.dataset.cierrePanel);
-        window.setTimeout(function () { validandoCierre = false; }, 0);
+
+        const seccion = panel.dataset.cierrePanel;
+        const pestana = seccion === 'cuentas' || seccion === 'fondo'
+          ? 'cuentas-fondos'
+          : seccion;
+
+        mostrarSeccionCierre(pestana);
+        window.setTimeout(function () {
+          validandoCierre = false;
+        }, 0);
       }
     }, true);
   }
+
+  
   const estadoBorrador = document.getElementById('cierre-borrador-estado');
   const descartarBorrador = document.getElementById('cierre-descartar-borrador');
   const revisionInput = formulario.querySelector('[name="borrador_revision"]');
@@ -209,7 +232,8 @@ document.addEventListener('DOMContentLoaded', function () {
     let contenedorFondo = null;
     Array.prototype.forEach.call(secciones, function (contenedor) {
       const filas = borrador.secciones[contenedor.dataset.renglones];
-      const limite = contenedor.dataset.renglones === 'fondo' ? 34 : 30;
+      const limite = contenedor.dataset.renglones === 'fondo'
+        ? (contenedor.querySelector('[data-fondo-reserva]') ? 35 : 34) : 30;
       if (!Array.isArray(filas) || filas.length > limite || filas.some(function (fila) {
         return !fila || typeof fila.concepto !== 'string' || typeof fila.importe !== 'string';
       })) {
@@ -222,6 +246,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const fondoRecargas = contenedor.querySelector('[data-fondo-recargas]');
       const fondoPatricia = contenedor.querySelector('[data-fondo-patricia]');
       const fondoInvertido = contenedor.querySelector('[data-fondo-invertido]');
+      const fondoReserva = contenedor.querySelector('[data-fondo-reserva]');
       if (fondoCuentas) {
         contenedorFondo = contenedor;
       }
@@ -238,10 +263,14 @@ document.addEventListener('DOMContentLoaded', function () {
       if (fondoInvertido) {
         contenedor.appendChild(fondoInvertido);
       }
+      if (fondoReserva) {
+        contenedor.appendChild(fondoReserva);
+      }
       let fondoRestaurado = false;
       let recargasRestauradas = false;
       let patriciaRestaurada = false;
       let invertidoRestaurado = false;
+      let reservaRestaurada = false;
       borrador.secciones[seccion].forEach(function (fila) {
         if (fondoCuentas && !fondoRestaurado && fila.concepto.trim().toLowerCase() === 'fondo') {
           fondoRestaurado = true;
@@ -258,6 +287,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (fondoInvertido && !invertidoRestaurado && fila.concepto.trim().toLowerCase() === 'invertido') {
           invertidoRestaurado = true;
+          return;
+        }
+        if (fondoReserva && !reservaRestaurada && fila.concepto.trim().toLowerCase() === 'reserva 40%') {
+          reservaRestaurada = true;
+          if (borrador.campos.reserva_manual === '1') {
+            fondoReserva.querySelector('[data-reserva-importe]').value = fila.importe;
+            fondoReserva.querySelector('[name="reserva_manual"]').value = '1';
+            fondoReserva.querySelector('[data-reserva-estado]').textContent = 'Importe manual';
+          }
           return;
         }
         const renglon = crearRenglon(seccion);
@@ -298,6 +336,10 @@ document.addEventListener('DOMContentLoaded', function () {
         campos: {},
         secciones: {}
       };
+      const reservaManual = formulario.querySelector('[name="reserva_manual"]');
+      if (reservaManual) {
+        borrador.campos.reserva_manual = reservaManual.value;
+      }
       if (existente) {
         ['movimientos', 'gastos'].forEach(function (seccion) {
           if (Object.prototype.hasOwnProperty.call(existente.secciones, seccion)) {
@@ -395,6 +437,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   document.addEventListener('input', function (evento) {
+    if (evento.target.matches('[data-reserva-importe]')) {
+      formulario.querySelector('[name="reserva_manual"]').value = '1';
+      formulario.querySelector('[data-reserva-estado]').textContent = 'Importe manual';
+    }
     if (evento.target.matches('.cierre-renglon input, [data-calculo], [data-cuenta-saldo]')) {
       actualizarTotales();
     }
@@ -411,7 +457,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (agregar) {
       const seccion = agregar.dataset.agregar;
       const contenedor = document.querySelector('[data-renglones="' + seccion + '"]');
-      const limite = seccion === 'fondo' ? 34 : 30;
+      const limite = seccion === 'fondo' ? (contenedor && contenedor.querySelector('[data-fondo-reserva]') ? 35 : 34) : 30;
       if (contenedor && contenedor.children.length < limite) {
         const renglon = crearRenglon(seccion);
         contenedor.appendChild(renglon);
