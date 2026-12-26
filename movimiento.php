@@ -69,6 +69,18 @@ $registrosMovimiento = "
            'Impresiones', i.concepto, COALESCE(i.cant, 0), ABS(i.precio), 0, 'Impresión', 0, 1, 0, 0
     FROM impresion i
     UNION ALL
+    SELECT t.fecha, 'ingreso', 'Impresiones',
+           CONCAT('Trabajo V2 #', t.id_trabajo, ' - ', COALESCE(NULLIF(TRIM(t.cliente), ''), 'Cliente general')),
+           COALESCE(d.cantidad_total, 0), COALESCE(t.total_cobrado, 0),
+           COALESCE(t.ganancia_disponible, 0), 'Impresion V2', 0, 1, 0, 0
+    FROM impresion_v2_trabajos t
+    LEFT JOIN (
+        SELECT id_trabajo, SUM(cantidad) AS cantidad_total
+        FROM impresion_v2_detalles
+        GROUP BY id_trabajo
+    ) d ON d.id_trabajo = t.id_trabajo
+    WHERE t.tipo = 'cliente'
+    UNION ALL
     SELECT m.fecha_movimiento, m.tipo, m.categoria, m.concepto, m.cantidad, m.importe,
            CASE WHEN m.fuente = 'manual' AND m.categoria <> 'Recargas'
                 THEN CASE WHEN m.tipo = 'ingreso' THEN m.importe ELSE -m.importe END

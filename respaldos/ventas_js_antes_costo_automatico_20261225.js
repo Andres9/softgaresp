@@ -1,0 +1,231 @@
+(function () {
+    'use strict';
+
+    var contenedor = document.getElementById('productos-venta');
+    var plantilla = document.getElementById('plantilla-producto-venta');
+    var agregar = document.getElementById('agregar-producto-venta');
+    var total = document.getElementById('total-venta');
+    if (!contenedor || !plantilla || !agregar || !total) return;
+
+    var siguienteIndice = contenedor.querySelectorAll('.venta-producto').length;
+    var formato = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+    var formulario = document.getElementById('formulario-venta');
+    var modalCobro = document.getElementById('venta-cobro-modal');
+    var totalCobro = document.getElementById('venta-cobro-total');
+    var efectivo = document.getElementById('venta-efectivo');
+    var cambio = document.getElementById('venta-cambio');
+    var avisoCobro = document.getElementById('venta-cobro-aviso');
+    var confirmarCobro = document.getElementById('venta-confirmar-cobro');
+    var totalCentavos = 0;
+
+    function actualizar() {
+        var suma = 0;
+        var productos = contenedor.querySelectorAll('.venta-producto');
+        productos.forEach(function (producto) {
+            var cantidad = Number(producto.querySelector('.venta-cantidad').value) || 0;
+            var precio = Number(producto.querySelector('.venta-precio').value) || 0;
+            var compra = Number(producto.querySelector('.venta-compra').value) || 0;
+            var subtotal = cantidad * Math.round(precio * 100);
+            suma += subtotal;
+            producto.querySelector('.venta-subtotal').textContent = formato.format(subtotal / 100);
+            producto.querySelector('.venta-ganancia').value =
+                (compra !== 0 ? (subtotal - Math.round(compra * 100)) / 100 : 0).toFixed(2);
+            producto.querySelector('.venta-quitar').disabled = productos.length === 1;
+        });
+        totalCentavos = suma;
+        total.textContent = formato.format(suma / 100);
+        agregar.disabled = productos.length >= 100;
+    }
+
+    function actualizarCobro() {
+        var texto = efectivo.value.trim();
+        var valido = /^(?:\d+)(?:\.\d{1,2})?$/.test(texto);
+        var recibido = valido ? Math.round(Number(texto) * 100) : 0;
+        valido = valido && Number.isSafeInteger(recibido);
+        var suficiente = valido && recibido >= Math.max(0, totalCentavos);
+        cambio.textContent = formato.format(suficiente ? (recibido - Math.max(0, totalCentavos)) / 100 : 0);
+        avisoCobro.textContent = totalCentavos < 0 ? 'Este registro es un ajuste con total negativo.' :
+            (texto !== '' && !suficiente ? 'Ingresa un importe válido que cubra el total.' : '');
+        confirmarCobro.disabled = !suficiente;
+    }
+
+    formulario.addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        actualizar();
+        totalCobro.textContent = formato.format(totalCentavos / 100);
+        efectivo.value = totalCentavos <= 0 ? '0.00' : '';
+        actualizarCobro();
+        bootstrap.Modal.getOrCreateInstance(modalCobro).show();
+    });
+    modalCobro.addEventListener('shown.bs.modal', function () { efectivo.focus(); });
+    efectivo.addEventListener('input', actualizarCobro);
+    confirmarCobro.addEventListener('click', function () {
+        actualizarCobro();
+        if (confirmarCobro.disabled) return;
+        confirmarCobro.disabled = true;
+        formulario.submit();
+    });
+
+    agregar.addEventListener('click', function () {
+        var fragmento = plantilla.content.cloneNode(true);
+        fragmento.querySelectorAll('[name]').forEach(function (campo) {
+            campo.name = campo.name.replace('__INDEX__', siguienteIndice);
+        });
+        siguienteIndice++;
+        var producto = fragmento.querySelector('.venta-producto');
+        contenedor.appendChild(fragmento);
+        if (window.inicializarSelectores) {
+            window.inicializarSelectores(producto.querySelectorAll('select.select'));
+        }
+        actualizar();
+        producto.querySelector('.venta-cantidad').focus();
+    });
+
+    contenedor.addEventListener('click', function (evento) {
+        var boton = evento.target.closest('.venta-quitar');
+        if (!boton || contenedor.querySelectorAll('.venta-producto').length <= 1) return;
+        var producto = boton.closest('.venta-producto');
+        if (window.jQuery && window.jQuery.fn.select2) {
+            window.jQuery(producto).find('select.select2-hidden-accessible').select2('destroy');
+        }
+        producto.remove();
+        actualizar();
+    });
+    contenedor.addEventListener('input', actualizar);
+    var reglasCategorias = {
+        '1': { seccion: '4', factura: 'factura' },
+        '2': { seccion: '4', factura: 'no' },
+        '3': { seccion: '2', factura: 'factura' },
+        '4': { seccion: '5', factura: 'no' },
+        '5': { seccion: '1', factura: 'factura' },
+        '6': { seccion: '1', factura: 'factura' },
+        '7': { seccion: '1', factura: 'factura' },
+        '8': { seccion: '1', factura: 'factura' },
+        '9': { seccion: '1', factura: 'factura' },
+        '10': { seccion: '1', factura: 'factura' },
+        '11': { seccion: '5', factura: 'factura' },
+        '12': { seccion: '4', factura: 'factura' },
+        '13': { seccion: '1', factura: 'factura' },
+        '14': { seccion: '1', factura: 'factura' },
+        '15': { seccion: '1', factura: 'factura' },
+        '16': { seccion: '1', factura: 'factura' },
+        '17': { seccion: '1', factura: 'factura' },
+        '18': { seccion: '1', factura: 'factura' },
+        '19': { seccion: '1', factura: 'factura' },
+        '20': { seccion: '1', factura: 'factura' },
+        '21': { seccion: '2', factura: 'no' },
+        '22': { seccion: '8', factura: 'no' }
+    };
+
+    function actualizarSelector(selector, valor, bloqueado) {
+        if (!selector) return;
+        selector.value = valor;
+        selector.disabled = bloqueado;
+
+        if (window.jQuery && window.jQuery.fn.select2) {
+            window.jQuery(selector).trigger('change.select2');
+        }
+    }
+
+    function aplicarProductoInventario(selector, cargarDatos) {
+        var producto = selector.closest('.venta-producto');
+        var opcion = selector.options[selector.selectedIndex];
+        if (!producto || !opcion) return;
+
+        var seccion = producto.querySelector('.venta-seccion');
+        var factura = producto.querySelector('.venta-factura');
+        var aviso = producto.querySelector('.venta-categoria-aviso');
+        var preview = producto.querySelector('.venta-producto-preview span');
+
+        var contenedorSeccion = seccion.closest('.col-md-6');
+        var contenedorFactura = factura.closest('.col-md-6');
+
+        if (contenedorSeccion) contenedorSeccion.hidden = !!selector.value;
+        if (contenedorFactura) contenedorFactura.hidden = !!selector.value;
+
+        if (!selector.value) {
+            actualizarSelector(seccion, seccion.value, false);
+            actualizarSelector(factura, factura.value, false);
+            if (aviso) {
+                aviso.hidden = true;
+                aviso.textContent = '';
+            }
+            if (preview) preview.textContent = 'Previsualización del producto';
+            return true;
+        }
+
+        var regla = reglasCategorias[opcion.dataset.categoria];
+
+        if (!regla) {
+            actualizarSelector(seccion, seccion.value, true);
+            actualizarSelector(factura, factura.value, true);
+
+            if (aviso) {
+                aviso.textContent = 'Este producto no tiene una categoría válida. Asígnale una categoría en el inventario o selecciona Venta libre para registrarlo manualmente.';
+                aviso.hidden = false;
+            }
+            return false;
+        }
+
+        actualizarSelector(seccion, regla.seccion, true);
+        actualizarSelector(factura, regla.factura, true);
+
+        if (aviso) {
+            aviso.hidden = true;
+            aviso.textContent = '';
+        }
+
+        if (cargarDatos) {
+            producto.querySelector('input[name$="[descripcion]"]').value =
+                (opcion.dataset.nombre || '').slice(0, 50);
+            producto.querySelector('.venta-precio').value =
+                Number(opcion.dataset.precio || 0).toFixed(2);
+
+            var cantidad = Number(producto.querySelector('.venta-cantidad').value) || 0;
+            producto.querySelector('.venta-compra').value =
+                (Math.round(Number(opcion.dataset.costo || 0) * 100) * cantidad / 100).toFixed(2);
+        }
+
+        if (preview) {
+            preview.textContent = opcion.dataset.nombre || 'Previsualización del producto';
+        }
+
+        actualizar();
+        return true;
+    }
+
+    if (window.jQuery) {
+        window.jQuery(contenedor).on('change', '.venta-inventario', function () {
+            aplicarProductoInventario(this, true);
+        });
+    } else {
+        contenedor.addEventListener('change', function (evento) {
+            var selector = evento.target.closest('.venta-inventario');
+            if (!selector) return;
+            aplicarProductoInventario(selector, true);
+        });
+    }
+
+    contenedor.querySelectorAll('.venta-inventario').forEach(function (selector) {
+        aplicarProductoInventario(selector, false);
+    });
+    var formulario = document.querySelector('#formulario-venta');
+
+    if (formulario) {
+        formulario.addEventListener('submit', function (evento) {
+            var productoInvalido = Array.from(
+                contenedor.querySelectorAll('.venta-inventario')
+            ).some(function (selector) {
+                if (!selector.value) return false;
+                var opcion = selector.options[selector.selectedIndex];
+                return !opcion || !reglasCategorias[opcion.dataset.categoria];
+            });
+
+            if (productoInvalido) {
+                evento.preventDefault();
+                alert('No se puede registrar la venta: hay un producto del inventario sin categoría válida. Asígnale una categoría o cambia ese renglón a Venta libre.');
+            }
+        });
+    }
+    actualizar();
+}());

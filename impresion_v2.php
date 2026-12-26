@@ -197,13 +197,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if ($tipo_impresion === 'blanco_negro') {
-                $clave = $tamano . '_' . $modalidad;
+                $clave = $tamano;
 
                 $hojas = $modalidad === 'duplex'
                     ? (int)ceil($cantidad / 2)
                     : $cantidad;
 
-                $hojas_bn[$clave] = ($hojas_bn[$clave] ?? 0) + $hojas;
+                $hojas_bn[$clave] = ($hojas_bn[$clave] ?? 0) + $cantidad;
             }
         }
 
@@ -255,12 +255,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Blanco y negro
                 if ($tipo_impresion === 'blanco_negro') {
 
-                    $clave = $tamano . '_' . $modalidad;
+                    $clave = $tamano;
+                    $clave_tarifa = $tamano . '_simple';
                     $acumulado = $hojas_bn[$clave] ?? 0;
 
                     $precio_unitario = null;
 
-                    foreach ($tarifas_bn[$clave] ?? [] as $tarifa) {
+                    foreach ($tarifas_bn[$clave_tarifa] ?? [] as $tarifa) {
 
                         $desde = (int)$tarifa['desde'];
                         $hasta = $tarifa['hasta'] !== null
@@ -278,7 +279,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
 
                     $importe = $tipo === 'cliente'
-                        ? $hojas * $precio_unitario
+                        ? $cantidad * $precio_unitario
                         : 0;
 
                     // Consumible por cada cara
@@ -1015,12 +1016,8 @@ include_once __DIR__ . '/includes/encabezado.php';
                 const cantidad = parseInt(concepto.querySelector('[name="cantidad[]"]').value) || 0;
 
                 if (operacion !== 'escaneo' && tipo === 'blanco_negro') {
-                    const clave = tamano + '_' + modalidad;
-                    const hojasFisicas = modalidad === 'duplex' ?
-                        Math.ceil(cantidad / 2) :
-                        cantidad;
-
-                    cantidades[clave] = (cantidades[clave] || 0) + hojasFisicas;
+                    const clave = tamano;
+                    cantidades[clave] = (cantidades[clave] || 0) + cantidad;
                 }
             });
 
@@ -1040,21 +1037,11 @@ include_once __DIR__ . '/includes/encabezado.php';
 
                 } else {
                     if (tipo === 'blanco_negro') {
-                        const clave = tamano + '_' + modalidad;
+                        const clave = tamano;
                         const acumulado = cantidades[clave] || 0;
 
-                        const tarifas = {
-                            carta_simple: acumulado <= 50 ? 1.00 : 0.70,
-                            carta_duplex: acumulado <= 50 ? 2.00 : 1.40,
-                            oficio_simple: acumulado <= 50 ? 1.50 : 1.20,
-                            oficio_duplex: acumulado <= 50 ? 3.00 : 2.40
-                        };
-
-                        const hojasFisicas = modalidad === 'duplex' ?
-                            Math.ceil(cantidad / 2) :
-                            cantidad;
-
-                        importe = hojasFisicas * (tarifas[clave] || 0);
+                        const precioUnitario = tamano === 'carta' ? (acumulado < 50 ? 1.00 : 0.70) : tamano === 'oficio' ? (acumulado < 50 ? 1.50 : 1.20) : 0;
+                        importe = cantidad * precioUnitario;
 
                     } else if (tipo === 'color') {
                         const frente = parseFloat(

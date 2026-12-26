@@ -2419,8 +2419,15 @@ body:has(.ventas-operacion) {
 }
 
 .ventas-checkout-bar {
-    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
     gap: 12px;
+}
+
+.ventas-checkout-bar .venta-total-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .venta-total-panel {
