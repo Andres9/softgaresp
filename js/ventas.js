@@ -266,16 +266,8 @@
         var indicadorExistencia = producto.querySelector('.venta-existencia-disponible');
 
         if (indicadorExistencia) {
-            if (selector.value) {
-                var disponible = Number(opcion.dataset.existencia) || 0;
-                indicadorExistencia.textContent =
-                    'Disponible: ' + disponible +
-                    (disponible === 1 ? ' unidad' : ' unidades');
-                indicadorExistencia.hidden = false;
-            } else {
-                indicadorExistencia.textContent = '';
-                indicadorExistencia.hidden = true;
-            }
+            indicadorExistencia.textContent = '';
+            indicadorExistencia.hidden = true;
         }
         var preview = producto.querySelector('.venta-producto-preview span');
         var compra = producto.querySelector('.venta-compra');
