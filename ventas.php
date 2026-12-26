@@ -719,9 +719,9 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
 
     <div class="row ventas-operacion-layout">
       <div class="col-md-6 ventas-operacion-panel ventas-formulario-panel">
-        <div class="ventas-panel-cabecera ventas-captura-cabecera">
-          <h2><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Registro de venta</h2>
-          <span class="venta-estado-activa"><i class="fa-solid fa-circle" aria-hidden="true"></i> Venta activa</span>
+        <div class="ventas-panel-cabecera">
+          <h2>Registro Ventas</h2>
+          <span>Venta activa</span>
         </div>
         <div id="registro" class="container">
           <?php
@@ -752,84 +752,60 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
               return $escaparVenta(isset($producto[$campo]) && is_scalar($producto[$campo]) ? $producto[$campo] : $defecto);
             };
             ?>
-            <div class="venta-producto">
-              <div class="venta-producto-titulo">Concepto de venta</div>
-
-              <div class="venta-datos-complementarios venta-datos-inventario">
+            <fieldset class="border rounded p-3 mb-3 venta-producto">
+              <legend class="float-none w-auto px-2 fs-6">Producto</legend>
+              <div class="row">
                 <?php if ($inventarioVenta) { ?>
-                <div class="row">
-                  <div class="col-md-8 col-xs-12">
-                    <label class="w-100">Producto del inventario (opcional)</label>
-                    <select name="productos[<?= $indice ?>][id_producto]" class="select venta-inventario">
-                      <option value="">Venta libre (sin inventario)</option>
-                      <?php foreach ($inventarioVenta as $itemInventario) { ?>
-                        <option value="<?= (int) $itemInventario['id_producto'] ?>"
-                          data-nombre="<?= $escaparVenta($itemInventario['nombre']) ?>" data-precio="<?= $escaparVenta($itemInventario['precio_venta']) ?>"
-                          data-costo="<?= $escaparVenta($itemInventario['precio_costo']) ?>" data-existencia="<?= (int) $itemInventario['existencia'] ?>" data-categoria="<?= (int) $itemInventario['id_categoria'] ?>"
-                          <?= isset($producto['id_producto']) && is_scalar($producto['id_producto']) && (string) $producto['id_producto'] === (string) $itemInventario['id_producto'] ? 'selected' : '' ?>><?= $escaparVenta($itemInventario['codigo'] . ' - ' . $itemInventario['nombre'] . ' (existencia: ' . $itemInventario['existencia'] . ')') ?></option>
-                      <?php } ?>
-                    </select>
-                  </div>
-                  <div class="col-md-4 col-xs-12">
-                    <div class="venta-producto-preview" aria-label="Previsualización del producto">
-                      <i class="fa-solid fa-camera" aria-hidden="true"></i>
-                      <span>Previsualización del producto</span>
-                    </div>
-                  </div>
-                  <div class="col-12">
-                    <div class="alert alert-warning venta-categoria-aviso" role="alert" hidden></div>
-                    <div class="alert alert-danger venta-existencia-aviso" role="alert" hidden></div>
+                <div class="col-md-8 col-xs-12">
+                  <label class="w-100">Producto del inventario (opcional)</label>
+                  <select name="productos[<?= $indice ?>][id_producto]" class="select venta-inventario">
+                    <option value="">Venta libre (sin inventario)</option>
+                    <?php foreach ($inventarioVenta as $itemInventario) { ?>
+                      <option value="<?= (int) $itemInventario['id_producto'] ?>"
+                        data-nombre="<?= $escaparVenta($itemInventario['nombre']) ?>" data-precio="<?= $escaparVenta($itemInventario['precio_venta']) ?>"
+                        data-costo="<?= $escaparVenta($itemInventario['precio_costo']) ?>" data-existencia="<?= (int) $itemInventario['existencia'] ?>" data-categoria="<?= (int) $itemInventario['id_categoria'] ?>"
+                        <?= isset($producto['id_producto']) && is_scalar($producto['id_producto']) && (string) $producto['id_producto'] === (string) $itemInventario['id_producto'] ? 'selected' : '' ?>><?= $escaparVenta($itemInventario['codigo'] . ' - ' . $itemInventario['nombre'] . ' (existencia: ' . $itemInventario['existencia'] . ')') ?></option>
+                    <?php } ?>
+                  </select>
+                </div>
+                <div class="col-md-4 col-xs-12">
+                  <div class="venta-producto-preview" aria-label="Previsualización del producto">
+                    <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                    <span>Previsualización del producto</span>
                   </div>
                 </div>
+                <div class="col-12">
+                  <div class="alert alert-warning venta-categoria-aviso" role="alert" hidden></div>
+                  <div class="alert alert-danger venta-existencia-aviso" role="alert" hidden></div>
+                </div>
                 <?php } ?>
-              </div>
-
-              <div class="row venta-fila-principal">
-                <div class="col-md-2 col-xs-12 venta-campo-cantidad">
+                <div class="col-md-2 col-xs-12">
                   <label>Cant.
                     <input type="number" min="1" max="2147483647" step="1" required name="productos[<?= $indice ?>][cantidad]" value="<?= $valor('cantidad', '1') ?>" class="form-control venta-cantidad">
                   </label>
                   <small class="venta-existencia-disponible text-muted" hidden></small>
                 </div>
-
-                <div class="col-md-10 col-xs-12 venta-campo-descripcion">
+                <div class="col-md-10 col-xs-12">
                   <label class="w-100">Descripción
                     <input type="text" maxlength="50" required name="productos[<?= $indice ?>][descripcion]" value="<?= $valor('descripcion') ?>" class="form-control">
                   </label>
                 </div>
-
-                <div class="col-md-4 col-xs-12 venta-campo-precio">
+                <div class="col-md-4 col-xs-12">
                   <label class="w-100">Precio unitario
                     <input type="number" step="0.01" required name="productos[<?= $indice ?>][precio]" value="<?= $valor('precio') ?>" class="form-control venta-precio">
                   </label>
                 </div>
-
-                <div class="col-md-4 col-xs-12 venta-campo-ganancia">
-                  <label class="w-100">Ganancia total
-                    <input type="number" step="0.01" name="productos[<?= $indice ?>][ganancia]" value="<?= $valor('ganancia') ?>" class="form-control venta-ganancia" readonly>
-                  </label>
-                </div>
-
-                <div class="col-md-4 col-xs-12 venta-campo-subtotal">
-                  <label>Subtotal</label>
-                  <output class="form-control venta-subtotal">$0.00</output>
-                </div>
-
-                <div class="venta-campo-acciones">
-                  <button type="button" class="btn btn-outline-danger btn-sm venta-quitar" aria-label="Quitar concepto">
-                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
-                  </button>
-                </div>
-              </div>
-
-              <div class="row venta-datos-complementarios venta-datos-manuales">
-                <div class="col-md-4 col-xs-12 venta-campo-compra">
+                <div class="col-md-4 col-xs-12">
                   <label class="w-100">Compra total
                     <input type="number" step="0.01" required name="productos[<?= $indice ?>][pc]" value="<?= $valor('pc') ?>" class="form-control venta-compra">
                   </label>
                 </div>
-
-                <div class="col-md-6 col-xs-12 venta-campo-seccion">
+                <div class="col-md-4 col-xs-12">
+                  <label class="w-100">Ganancia total
+                    <input type="number" step="0.01" name="productos[<?= $indice ?>][ganancia]" value="<?= $valor('ganancia') ?>" class="form-control venta-ganancia" readonly>
+                  </label>
+                </div>
+                <div class="col-md-6 col-xs-12">
                   <label>Sección</label>
                   <select name="productos[<?= $indice ?>][seccion]" class="select venta-seccion">
                     <option value="">Selecciona una opción</option>
@@ -838,31 +814,28 @@ $anchoBarraMes = min(48, $anchoSemanaMes * 0.55);
                     <?php } ?>
                   </select>
                 </div>
-
-                <div class="col-md-6 col-xs-12 venta-campo-factura">
+                <div class="col-md-6 col-xs-12">
                   <label>Factura</label>
                   <select name="productos[<?= $indice ?>][factura]" class="select venta-factura">
                     <option value="no" <?= !isset($producto['factura']) || $producto['factura'] !== 'factura' ? 'selected' : '' ?>>No</option>
                     <option value="factura" <?= isset($producto['factura']) && $producto['factura'] === 'factura' ? 'selected' : '' ?>>Sí</option>
                   </select>
                 </div>
+                <div class="col-md-4 col-xs-12">
+                  <label>Subtotal</label>
+                  <output class="form-control venta-subtotal">$0.00</output>
+                </div>
               </div>
-            </div>  <?php
+              <button type="button" class="btn btn-outline-danger btn-sm mt-2 venta-quitar">Quitar producto</button>
+            </fieldset>
+            <?php
           };
           ?>
           <?php if ($errorVenta !== '') { ?><div class="alert alert-danger" role="alert"><?= $escaparVenta($errorVenta) ?></div><?php } ?>
           <?php if ($mensajeVenta !== '') { ?><div class="alert alert-success" role="status"><?= $escaparVenta($mensajeVenta) ?></div><?php } ?>
           <form action="acciones/functions.php" method="post" id="formulario-venta">
             <input type="hidden" name="token_csrf" value="<?= $escaparVenta(token_csrf()) ?>">
-            <div class="ventas-tabla-encabezados" aria-hidden="true">
-    <span>Cant.</span>
-    <span>Descripción</span>
-    <span>Precio unitario</span>
-    <span>Ganancia</span>
-    <span>Subtotal</span>
-    <span>Acciones</span>
-</div>
-<div id="productos-venta">
+            <div id="productos-venta">
               <?php foreach (array_values($productosVenta) as $indice => $producto) { $mostrarProductoVenta($indice, is_array($producto) ? $producto : array()); } ?>
             </div>
             <template id="plantilla-producto-venta"><?php $mostrarProductoVenta('__INDEX__', array('cantidad' => '1')); ?></template>
